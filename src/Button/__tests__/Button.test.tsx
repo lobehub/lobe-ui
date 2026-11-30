@@ -325,26 +325,42 @@ describe('Button', () => {
   });
 
   test.each(['small', 'middle', 'large'] as const)(
-    'outdent on a text button cancels %s padding-inline',
+    'a %s text button carries no surface and no inline padding',
     (size) => {
       renderButton(
-        <Button outdent size={size} type={'text'}>
+        <Button size={size} type={'text'}>
           Attach
         </Button>,
       );
 
       const style = getComputedStyle(screen.getByRole('button', { name: 'Attach' }));
 
-      expect(style.getPropertyValue('--button-padding-inline').trim()).toBe(
-        `${buttonPaddingInline[size]}px`,
-      );
-      expect(style.marginInlineStart.replaceAll(' ', '')).toBe(
-        'calc(var(--button-padding-inline)*-1)',
-      );
+      expect(style.paddingInline).toBe('0px');
+      expect(style.getPropertyValue('--button-padding-inline').trim()).toBe('0px');
+      expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      expect(style.color).toBe(cssVar.colorTextSecondary);
     },
   );
 
-  test('outdent="end" cancels padding on the end edge', () => {
+  test.each(['small', 'middle', 'large'] as const)(
+    'a %s ghost button keeps its padding for the hover wash',
+    (size) => {
+      renderButton(
+        <Button ghost size={size}>
+          Edit
+        </Button>,
+      );
+
+      const style = getComputedStyle(screen.getByRole('button', { name: 'Edit' }));
+
+      expect(style.getPropertyValue('--button-padding-inline').trim()).toBe(
+        `${buttonPaddingInline[size]}px`,
+      );
+      expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    },
+  );
+
+  test('deprecated outdent no longer shifts a text button', () => {
     renderButton(
       <Button outdent={'end'} type={'text'}>
         Next
@@ -353,9 +369,9 @@ describe('Button', () => {
 
     const style = getComputedStyle(screen.getByRole('button', { name: 'Next' }));
 
-    expect(style.marginInlineEnd.replaceAll(' ', '')).toBe('calc(var(--button-padding-inline)*-1)');
-    expect(style.marginInlineStart.replaceAll(' ', '')).not.toContain('--button-padding-inline');
+    expect(style.getPropertyValue('--button-padding-inline').trim()).toBe('0px');
   });
+
   test('solid primary button shows its active fill while its popup is open', () => {
     renderButton(
       <Button data-popup-open type={'primary'}>
@@ -395,7 +411,7 @@ describe('Button', () => {
     expect(classOf('Solid')).toContain(firstClass('dangerSolid'));
     expect(classOf('Outlined')).toContain(firstClass('dangerOutlined'));
     expect(classOf('Fill')).toContain(firstClass('dangerFill'));
-    expect(classOf('Text')).toContain(firstClass('dangerText'));
+    expect(classOf('Text')).toContain(firstClass('dangerInline'));
     expect(classOf('Ghost')).toContain(firstClass('ghostDanger'));
   });
 });

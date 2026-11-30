@@ -106,10 +106,10 @@ const OverlayWorkspaceDemo = () => {
     dismissible: true,
     headerActions: (
       <Button
+        ghost
         data-no-drag=""
         icon={<X size={14} />}
         size="small"
-        type="text"
         onClick={() => setOpen(false)}
       />
     ),

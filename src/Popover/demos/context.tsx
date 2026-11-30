@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, Tag, usePopoverContext  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, Tag, usePopoverContext } from '@lobehub/ui';
 import { Check, Code2 } from 'lucide-react';
 
 const Content = () => {
@@ -48,7 +48,7 @@ const Content = () => {
       </Flexbox>
 
       <Flexbox horizontal gap={8} justify="flex-end">
-        <Button size="small" type="text" onClick={close}>
+        <Button ghost size="small" onClick={close}>
           Cancel
         </Button>
         <Button icon={<Check size={16} />} size="small" type="primary" onClick={close}>

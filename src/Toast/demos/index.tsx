@@ -145,7 +145,7 @@ export default () => {
         >
           Description Only
         </Button>
-        <Button type="text" onClick={() => toast.dismiss()}>
+        <Button ghost onClick={() => toast.dismiss()}>
           Dismiss All
         </Button>
       </Flexbox>

@@ -151,10 +151,10 @@ export default () => {
     dismissible: controls.dismissible,
     headerActions: controls.showHeaderActions ? (
       <Button
+        ghost
         data-no-drag=""
         icon={<X size={14} />}
         size="small"
-        type="text"
         onClick={() => {
           if (controls.controlled) {
             setControls({ open: false });

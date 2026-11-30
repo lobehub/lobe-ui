@@ -219,10 +219,15 @@ export const styles = stylex.create({
     color: cssVar.colorText,
   },
 
+  // Text only: no surface in any state and no inline padding, so the label sits
+  // flush with neighbouring copy. Hover and press only darken the text. A button
+  // that needs a hover wash as its hit area is `ghost`.
   variantText: {
-    borderColor: 'transparent',
-    backgroundColor: { default: 'transparent', [hover]: cssVar.colorFillSecondary },
-    color: cssVar.colorText,
+    '--button-padding-inline': '0px',
+    'borderColor': 'transparent',
+    'paddingInline': 0,
+    'backgroundColor': 'transparent',
+    'color': { default: cssVar.colorTextSecondary, [hover]: cssVar.colorText },
   },
 
   variantLink: {
@@ -265,15 +270,6 @@ export const styles = stylex.create({
       [active]: error22,
       default: error12,
       [hoverIdle]: error18,
-    },
-    color: cssVar.colorError,
-  },
-
-  dangerText: {
-    backgroundColor: {
-      [active]: error16,
-      default: 'transparent',
-      [hoverIdle]: error10,
     },
     color: cssVar.colorError,
   },
@@ -441,7 +437,6 @@ export const buttonStyles = {
   dangerOutlined: stylex.props(styles.dangerOutlined).className ?? '',
   dangerSolid: stylex.props(styles.dangerSolid).className ?? '',
   dangerFill: stylex.props(styles.dangerFill).className ?? '',
-  dangerText: stylex.props(styles.dangerText).className ?? '',
   dangerInline: stylex.props(styles.dangerInline).className ?? '',
   ghostDefault: stylex.props(styles.ghostDefault).className ?? '',
   ghostPrimary: stylex.props(styles.ghostPrimary).className ?? '',

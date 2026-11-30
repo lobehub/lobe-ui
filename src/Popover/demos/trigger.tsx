@@ -1,13 +1,14 @@
 import {
   ActionIcon,
   Avatar,
-Button, 
+  Button,
   cssVar,
   Flexbox,
   Header,
   Popover,
   PopoverGroup,
-  Tag} from '@lobehub/ui';
+  Tag,
+} from '@lobehub/ui';
 import { LobeHub } from '@lobehub/ui/brand';
 import {
   Bell,
@@ -79,7 +80,7 @@ const NavItem = ({
       </Flexbox>
     }
   >
-    <Button icon={Icon ? <Icon size={16} /> : undefined} style={{ gap: 6 }} type="text">
+    <Button ghost icon={Icon ? <Icon size={16} /> : undefined} style={{ gap: 6 }}>
       {children}
       <ChevronDown size={14} style={{ opacity: 0.6 }} />
     </Button>
@@ -104,7 +105,7 @@ export default () => {
                       <Bell size={18} style={{ color: cssVar.colorPrimary }} />
                       <span style={{ fontSize: 15, fontWeight: 600 }}>Notifications</span>
                     </Flexbox>
-                    <Button size="small" type="text">
+                    <Button ghost size="small">
                       Clear all
                     </Button>
                   </Flexbox>
@@ -207,17 +208,17 @@ export default () => {
                   />
                   <Button
                     block
+                    ghost
                     icon={<User size={16} />}
                     style={{ justifyContent: 'flex-start', padding: '10px 12px' }}
-                    type="text"
                   >
                     My Profile
                   </Button>
                   <Button
                     block
+                    ghost
                     icon={<Settings size={16} />}
                     style={{ justifyContent: 'flex-start', padding: '10px 12px' }}
-                    type="text"
                   >
                     Settings
                   </Button>
@@ -230,8 +231,8 @@ export default () => {
                   />
                   <Button
                     block
+                    ghost
                     icon={<LogOut size={16} />}
-                    type="text"
                     style={{
                       color: cssVar.colorError,
                       justifyContent: 'flex-start',

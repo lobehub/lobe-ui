@@ -1,4 +1,4 @@
-import { ActionIcon, Button, cssVar, Flexbox, Input,Popover, Tag  } from '@lobehub/ui';
+import { ActionIcon, Button, cssVar, Flexbox, Input, Popover, Tag } from '@lobehub/ui';
 import { AlertTriangle, Check, Edit3, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 
@@ -128,12 +128,7 @@ export default () => {
 
       {/* 外部控制 */}
       <Flexbox align="center" gap={12}>
-        <Button
-          icon={<Edit3 size={16} />}
-          size="large"
-          type="text"
-          onClick={() => setEditOpen(true)}
-        >
+        <Button ghost icon={<Edit3 size={16} />} size="large" onClick={() => setEditOpen(true)}>
           Edit Externally
         </Button>
         <Tag>External</Tag>

@@ -22,8 +22,9 @@ interface BaseButtonOwnProps {
   disabled?: boolean;
   /**
    * Strips the fill and the border, leaving only the type's semantic color and a hover
-   * wash. Unlike antd's `ghost`, this is not an on-dark-background variant. It is a no-op
-   * on `text` and `link`, which already carry no surface.
+   * wash. Unlike antd's `ghost`, this is not an on-dark-background variant. Use it for a
+   * borderless toolbar or menu button whose hover wash marks the hit area. It is a no-op
+   * on `text` and `link`, which carry no surface in any state.
    */
   ghost?: boolean;
   href?: string;
@@ -44,6 +45,8 @@ type TextOutdentProps<T extends ButtonType> = [T] extends ['text']
        * Cancels this size's `padding-inline` with a negative margin so a `text`
        * button lines up with adjacent copy. `true` / `'start'` outdent the start
        * edge; `'end'` outdents the end edge.
+       * @deprecated `text` buttons no longer carry inline padding, so this is a no-op.
+       * Remove it at call sites.
        */
       outdent?: ButtonOutdent;
       type?: T;
