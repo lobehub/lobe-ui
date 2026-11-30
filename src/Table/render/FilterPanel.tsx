@@ -224,7 +224,7 @@ const FilterPanel = <T,>({
         <Button disabled={resetDisabled} size="small" variant="link" onClick={() => onReset()}>
           {locale.filterReset}
         </Button>
-        <Button color="primary" size="small" variant="solid" onClick={onConfirm}>
+        <Button size="small" variant="primary" onClick={onConfirm}>
           {locale.filterConfirm}
         </Button>
       </div>

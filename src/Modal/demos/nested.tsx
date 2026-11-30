@@ -33,7 +33,7 @@ const NestedBody = () => {
       </Text>
       <Flexbox horizontal gap={8} justify="flex-end">
         <Button onClick={close}>Cancel</Button>
-        <Button color="danger" variant="solid" onClick={openConfirm}>
+        <Button variant="destructive" onClick={openConfirm}>
           Discard…
         </Button>
       </Flexbox>
@@ -58,7 +58,7 @@ export default () => (
           createModal → confirmModal — verify overlay order
         </Text>
       </Flexbox>
-      <Button color="primary" variant="solid" onClick={openParent}>
+      <Button variant="primary" onClick={openParent}>
         Open
       </Button>
     </Flexbox>

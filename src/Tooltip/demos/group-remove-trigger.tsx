@@ -122,9 +122,7 @@ export default () => {
                 openDelay={0}
                 title="Tooltip should be destroyed on unmount"
               >
-                <Button color="primary" variant="solid">
-                  Hover me
-                </Button>
+                <Button variant="primary">Hover me</Button>
               </Tooltip>
             )}
           </Flexbox>
@@ -141,9 +139,7 @@ export default () => {
             <TooltipGroup closeDelay={10_000} openDelay={0}>
               {groupMounted && (
                 <Tooltip title="Tooltip should be destroyed on unmount">
-                  <Button color="primary" variant="solid">
-                    Hover me
-                  </Button>
+                  <Button variant="primary">Hover me</Button>
                 </Tooltip>
               )}
             </TooltipGroup>
@@ -161,9 +157,7 @@ export default () => {
             <TooltipGroup closeDelay={10_000} openDelay={0}>
               <div style={{ display: groupHidden ? 'none' : 'block' }}>
                 <Tooltip title="Tooltip should be hidden on display:none">
-                  <Button color="primary" variant="solid">
-                    Hover me
-                  </Button>
+                  <Button variant="primary">Hover me</Button>
                 </Tooltip>
               </div>
             </TooltipGroup>

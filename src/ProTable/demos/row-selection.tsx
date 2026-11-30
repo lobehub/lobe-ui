@@ -49,7 +49,7 @@ export default () => {
                   <Button size="small" variant="link" onClick={onCleanSelected}>
                     Clear
                   </Button>
-                  <Button color="danger" disabled={!selectedRowKeys.length} size="small">
+                  <Button danger disabled={!selectedRowKeys.length} size="small">
                     Delete {selectedRowKeys.length}
                   </Button>
                 </>

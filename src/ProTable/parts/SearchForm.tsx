@@ -145,7 +145,7 @@ const SearchForm = ({
     </Button>
   );
   const submitDom = (
-    <Button color="primary" htmlType="submit" key="submit" loading={loading} variant="solid">
+    <Button htmlType="submit" key="submit" loading={loading} variant="primary">
       {config.searchText ?? config.submitText ?? locale.search}
     </Button>
   );

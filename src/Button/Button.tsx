@@ -44,43 +44,30 @@ const resolveIconOnlySizeCls = (size: ButtonProps['size']) => {
   return styles.iconOnlyMiddle;
 };
 
-const resolveVariantCls = ({ color, variant }: ButtonAppearance) => {
-  const danger = color === 'danger';
-  const primary = color === 'primary';
-
+const resolveVariantCls = ({ danger, primaryGhost, variant }: ButtonAppearance) => {
   switch (variant) {
-    case 'solid': {
-      if (danger) return styles.dangerSolid;
-      return primary ? styles.variantPrimary : styles.solidDefault;
+    case 'primary':
+    case 'destructive': {
+      return danger ? styles.dangerSolid : styles.variantPrimary;
     }
-    case 'filled': {
-      if (danger) return styles.dangerFill;
-      return primary ? styles.primaryFill : styles.variantFill;
+    case 'secondary': {
+      return danger ? styles.dangerFill : styles.variantFill;
     }
     case 'dashed': {
-      return [
-        styles.variantDashed,
-        danger && styles.dangerOutlined,
-        primary && styles.primaryOutlined,
-      ];
+      return [styles.variantDashed, danger && styles.dangerOutlined];
     }
-    case 'borderless': {
+    case 'ghost': {
       if (danger) return styles.ghostDanger;
-      return primary ? styles.ghostPrimary : styles.ghostDefault;
+      return primaryGhost ? styles.ghostPrimary : styles.ghostDefault;
     }
     case 'text': {
-      return [styles.variantText, danger && styles.dangerInline, primary && styles.primaryInline];
+      return [styles.variantText, danger && styles.dangerInline];
     }
     case 'link': {
-      // A link is already in the link color, so only `danger` changes it.
       return [styles.variantLink, danger && styles.dangerInline];
     }
     default: {
-      return [
-        styles.variantDefault,
-        danger && styles.dangerOutlined,
-        primary && styles.primaryOutlined,
-      ];
+      return [styles.variantDefault, danger && styles.dangerOutlined];
     }
   }
 };
@@ -105,7 +92,6 @@ const ButtonImpl = ({
   children,
   className,
   classNames,
-  color,
   danger,
   disabled,
   outdent,
@@ -153,7 +139,7 @@ const ButtonImpl = ({
 
   const isInteractionDisabled = disabled || loading;
   const sizeCls = resolveSizeCls(size);
-  const appearance = resolveButtonAppearance({ color, danger, ghost, type, variant });
+  const appearance = resolveButtonAppearance({ danger, ghost, type, variant });
   const variantCls = resolveVariantCls(appearance);
   const shapeCls =
     shape === 'circle' ? styles.shapeCircle : shape === 'round' ? styles.shapeRound : undefined;
@@ -164,7 +150,7 @@ const ButtonImpl = ({
   const iconOnly = !hasChildren && !!renderIcon;
   const iconOnlySizeCls = iconOnly ? resolveIconOnlySizeCls(size) : undefined;
 
-  // `outdent` belongs to the deprecated `type="text"`, which keeps its padding as `borderless`.
+  // `outdent` belongs to the deprecated `type="text"`, which keeps its padding as `ghost`.
   const outdentCls =
     type === 'text' && variant === undefined && outdent
       ? outdent === 'end'
@@ -188,14 +174,13 @@ const ButtonImpl = ({
     clsx(buttonClasses(), className),
   ).className;
 
-  // `type` / `ghost` / `danger` are only echoed while a call site is still on them, so
-  // selectors on them keep matching until that call site migrates to `variant` / `color`.
+  // `type` / `ghost` are only echoed while a call site is still on them, so selectors on them
+  // keep matching until that call site migrates to `variant`.
   const dataAttributes =
     stableData ??
     toDataAttributes({
       block,
-      color: appearance.color,
-      danger,
+      danger: appearance.danger,
       ghost,
       loading,
       shape,

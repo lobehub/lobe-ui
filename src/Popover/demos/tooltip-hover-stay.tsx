@@ -45,7 +45,7 @@ export default () => {
           }
           onOpenChange={setPopoverOpen}
         >
-          <Button color="primary" size="large" variant="solid">
+          <Button size="large" variant="primary">
             Hover to Open
           </Button>
         </Popover>

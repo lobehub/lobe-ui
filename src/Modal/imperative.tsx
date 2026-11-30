@@ -9,7 +9,7 @@ import { useIsClient } from '@/hooks/useIsClient';
 import { registerDevSingleton } from '@/utils/devSingleton';
 
 import { Button } from '../Button';
-import { withDefaultAppearance } from '../Button/appearance';
+import { withDefaultVariant } from '../Button/appearance';
 import {
   ModalBackdrop,
   ModalClose,
@@ -94,7 +94,7 @@ const ConfirmBody = ({ config }: { config: ModalConfirmConfig }) => {
         <Button
           loading={loading}
           {...okButtonProps}
-          {...withDefaultAppearance(okButtonProps, { color: 'primary', variant: 'solid' })}
+          {...withDefaultVariant(okButtonProps, 'primary')}
           onClick={handleOk}
         >
           {okText}

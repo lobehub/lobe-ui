@@ -46,10 +46,9 @@ export default () => {
                   Cancel
                 </Button>
                 <Button
-                  color="primary"
                   icon={<Trash2 size={16} />}
                   size="small"
-                  variant="solid"
+                  variant="primary"
                   onClick={() => {
                     setDeleteOpen(false);
                   }}
@@ -97,10 +96,9 @@ export default () => {
                   Cancel
                 </Button>
                 <Button
-                  color="primary"
                   icon={<Check size={16} />}
                   size="small"
-                  variant="solid"
+                  variant="primary"
                   onClick={() => setEditOpen(false)}
                 >
                   Save
@@ -133,7 +131,7 @@ export default () => {
         <Button
           icon={<Edit3 size={16} />}
           size="large"
-          variant="borderless"
+          variant="ghost"
           onClick={() => setEditOpen(true)}
         >
           Edit Externally

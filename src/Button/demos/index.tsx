@@ -1,35 +1,42 @@
-import { Button, type ButtonColor, type ButtonVariant, Flexbox } from '@lobehub/ui';
+import { Button, type ButtonVariant, Flexbox } from '@lobehub/ui';
 
 const variants: ButtonVariant[] = [
-  'solid',
-  'filled',
-  'outlined',
+  'primary',
+  'secondary',
+  'outline',
   'dashed',
-  'borderless',
+  'ghost',
   'text',
   'link',
+  'destructive',
 ];
-const colors: ButtonColor[] = ['default', 'primary', 'danger'];
 
 export default () => (
   <Flexbox gap={16} padding={16}>
-    {colors.map((color) => (
-      <Flexbox gap={8} key={color}>
-        <span style={{ fontSize: 12, opacity: 0.6 }}>color=&quot;{color}&quot;</span>
-        <Flexbox horizontal align={'center'} gap={12} style={{ flexWrap: 'wrap' }}>
-          {variants.map((variant) => (
-            <Button color={color} key={variant} variant={variant}>
+    <Flexbox horizontal align={'center'} gap={12} style={{ flexWrap: 'wrap' }}>
+      {variants.map((variant) => (
+        <Button key={variant} variant={variant}>
+          {variant}
+        </Button>
+      ))}
+    </Flexbox>
+    <Flexbox gap={8}>
+      <span style={{ fontSize: 12, opacity: 0.6 }}>danger</span>
+      <Flexbox horizontal align={'center'} gap={12} style={{ flexWrap: 'wrap' }}>
+        {variants
+          .filter((variant) => variant !== 'destructive' && variant !== 'primary')
+          .map((variant) => (
+            <Button danger key={variant} variant={variant}>
               {variant}
             </Button>
           ))}
-        </Flexbox>
       </Flexbox>
-    ))}
+    </Flexbox>
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>disabled</span>
       <Flexbox horizontal align={'center'} gap={12} style={{ flexWrap: 'wrap' }}>
         {variants.map((variant) => (
-          <Button disabled color={'primary'} key={variant} variant={variant}>
+          <Button disabled key={variant} variant={variant}>
             {variant}
           </Button>
         ))}

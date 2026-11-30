@@ -4,14 +4,13 @@ export const buttonClasses = stableClasses({
   block: 'button',
   dataAttributes: [
     'variant',
-    'color',
+    'danger',
     'size',
     'shape',
     'loading',
     'block',
     // Echoed only while a call site still passes the deprecated prop.
     'type',
-    'danger',
     'ghost',
   ],
   elements: ['icon', 'spinner'],
@@ -19,6 +18,6 @@ export const buttonClasses = stableClasses({
 
 export const splitButtonClasses = stableClasses({
   block: 'split-button',
-  dataAttributes: ['variant', 'color', 'size', 'loading', 'type', 'danger'],
+  dataAttributes: ['variant', 'danger', 'size', 'loading', 'type'],
   elements: ['main', 'menu'],
 });

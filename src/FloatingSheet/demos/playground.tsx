@@ -154,7 +154,7 @@ export default () => {
         data-no-drag=""
         icon={<X size={14} />}
         size="small"
-        variant="borderless"
+        variant="ghost"
         onClick={() => {
           if (controls.controlled) {
             setControls({ open: false });
@@ -217,18 +217,16 @@ export default () => {
             </Flexbox>
             {controls.controlled ? (
               <Button
-                color="primary"
                 size="small"
-                variant="solid"
+                variant="primary"
                 onClick={() => setControls({ open: !controls.open })}
               >
                 {controls.open ? 'Close Sheet' : 'Open Sheet'}
               </Button>
             ) : (
               <Button
-                color="primary"
                 size="small"
-                variant="solid"
+                variant="primary"
                 onClick={() => {
                   setControls({ open: controls.defaultOpen });
                   setRemountSeed((value) => value + 1);

@@ -23,7 +23,7 @@ export default () => {
                 </Button>
               </Tooltip>
               <Tooltip title="Explore advanced options and settings">
-                <Button color="primary" icon={<Sparkles size={16} />} size="small" variant="solid">
+                <Button icon={<Sparkles size={16} />} size="small" variant="primary">
                   Learn More
                 </Button>
               </Tooltip>
@@ -31,7 +31,7 @@ export default () => {
           </Flexbox>
         }
       >
-        <Button color="primary" size="large" variant="solid">
+        <Button size="large" variant="primary">
           Click to Open
         </Button>
       </Popover>

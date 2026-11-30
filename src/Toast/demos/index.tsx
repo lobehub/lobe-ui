@@ -67,9 +67,8 @@ export default () => {
       <ToastHost />
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
         <Button
-          color="primary"
           icon={CheckCircle}
-          variant="solid"
+          variant="primary"
           onClick={() =>
             showToast(
               'success',
@@ -82,7 +81,7 @@ export default () => {
           Success
         </Button>
         <Button
-          color="danger"
+          danger
           icon={XCircle}
           onClick={() =>
             showToast('error', 'Something went wrong!', 'Please try again later.', XCircle)
@@ -145,7 +144,7 @@ export default () => {
         >
           Description Only
         </Button>
-        <Button variant="borderless" onClick={() => toast.dismiss()}>
+        <Button variant="ghost" onClick={() => toast.dismiss()}>
           Dismiss All
         </Button>
       </Flexbox>

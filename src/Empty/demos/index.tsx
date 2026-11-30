@@ -51,11 +51,7 @@ export default () => {
   }
 
   if (control.showAction) {
-    emptyProps.action = (
-      <Button color="primary" variant="solid">
-        Create Item
-      </Button>
-    );
+    emptyProps.action = <Button variant="primary">Create Item</Button>;
   }
 
   return (

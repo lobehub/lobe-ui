@@ -212,7 +212,7 @@ const ConfirmLoadingDemo = () => {
               padding: '6px 10px',
             }}
           />
-          <Button color="primary" variant="solid" onClick={() => setOpen(true)}>
+          <Button variant="primary" onClick={() => setOpen(true)}>
             Sync now
           </Button>
         </Flexbox>

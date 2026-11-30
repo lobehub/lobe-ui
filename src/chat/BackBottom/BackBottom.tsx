@@ -40,7 +40,7 @@ const BackBottom = memo<BackBottomProps>(
         shape={'round'}
         size={'small'}
         style={style}
-        variant={'filled'}
+        variant={'secondary'}
         xstyle={[styles.root, visible ? styles.visible : styles.hidden]}
         onClick={scrollToBottom}
         {...toDataAttributes({ visible })}

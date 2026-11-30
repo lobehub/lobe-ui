@@ -32,7 +32,7 @@ export default () => (
           <Button icon={<ImagePlus size={14} />} size={'small'} variant={'text'}>
             Attach screenshot
           </Button>
-          <Button color={'danger'} size={'small'} variant={'text'}>
+          <Button danger size={'small'} variant={'text'}>
             Remove
           </Button>
         </Flexbox>
@@ -40,17 +40,17 @@ export default () => (
     </Flexbox>
     <Flexbox gap={8}>
       <Text fontSize={12} type={'secondary'}>
-        borderless: a hover wash marks the hit area
+        ghost: a hover wash marks the hit area
       </Text>
       <Card>
         <Flexbox horizontal gap={4}>
-          <Button icon={Pencil} size={'small'} variant={'borderless'}>
+          <Button icon={Pencil} size={'small'} variant={'ghost'}>
             Edit
           </Button>
-          <Button icon={Share2} size={'small'} variant={'borderless'}>
+          <Button icon={Share2} size={'small'} variant={'ghost'}>
             Share
           </Button>
-          <Button color={'danger'} icon={Trash2} size={'small'} variant={'borderless'} />
+          <Button danger icon={Trash2} size={'small'} variant={'ghost'} />
         </Flexbox>
       </Card>
     </Flexbox>

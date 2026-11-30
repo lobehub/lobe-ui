@@ -105,7 +105,7 @@ export default () => {
         data-no-drag=""
         icon={<Send size={14} />}
         size="small"
-        variant="borderless"
+        variant="ghost"
         onClick={() => setOpen((v) => !v)}
       >
         Reply

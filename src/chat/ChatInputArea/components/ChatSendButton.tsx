@@ -60,8 +60,7 @@ const ChatSendButton: FC<ChatSendButtonProps> = ({
         ) : (
           <Button
             className={chatChatSendButtonClasses('send')}
-            color={'primary'}
-            variant={'solid'}
+            variant={'primary'}
             onClick={onSend}
           >
             {texts?.send || 'Send'}

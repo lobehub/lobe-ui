@@ -50,12 +50,7 @@ export default () => {
           }
           onOpenChange={setHoverOpen}
         >
-          <Button
-            color="primary"
-            size="large"
-            variant="solid"
-            onClick={() => setClickCount((n) => n + 1)}
-          >
+          <Button size="large" variant="primary" onClick={() => setClickCount((n) => n + 1)}>
             Hover then click me
           </Button>
         </Popover>

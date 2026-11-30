@@ -23,7 +23,7 @@ export default () => {
         }
       >
         <Tooltip title="Hover: tooltip · Click: popover">
-          <Button color="primary" icon={<HelpCircle size={16} />} size="large" variant="solid">
+          <Button icon={<HelpCircle size={16} />} size="large" variant="primary">
             Hover for tooltip / Click for popover
           </Button>
         </Tooltip>

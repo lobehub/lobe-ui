@@ -107,13 +107,7 @@ export default () => {
     <StoryBook levaStore={store}>
       <Flexbox gap={16} style={{ width: '100%' }}>
         <Flexbox horizontal align="center" gap={16}>
-          <Button
-            color="primary"
-            disabled={!hasSelected}
-            loading={loading}
-            variant="solid"
-            onClick={reload}
-          >
+          <Button disabled={!hasSelected} loading={loading} variant="primary" onClick={reload}>
             Reload
           </Button>
           {hasSelected ? `Selected ${selectedRowKeys.length} items` : null}

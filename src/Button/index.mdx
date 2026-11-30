@@ -1,32 +1,33 @@
 ---
 title: Button
-description: Polished Button built on Base UI, with a variant (how it looks) and a color (what it means).
+description: Polished Button built on Base UI, with shadcn-style variants.
 category: General
 ---
 
 import DemoIndex from './demos/index.tsx?demo';
 import DemoSizes from './demos/sizes.tsx?demo';
 import DemoIcons from './demos/icons.tsx?demo';
-import DemoTextBorderless from './demos/text-borderless.tsx?demo';
+import DemoTextGhost from './demos/text-ghost.tsx?demo';
 import DemoSplit from './demos/split.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { buttonClasses, splitButtonClasses } from './stable';
 
-## Variant and color
+## Variants
 
-`variant` is how the button looks and `color` is what it means; any variant takes any color.
+The variant names follow [shadcn/ui](https://ui.shadcn.com/docs/components/base/button), with `outline` as the default and two additions, `text` and `dashed`.
 
-| `variant`    | Look                                                                           |
-| ------------ | ------------------------------------------------------------------------------ |
-| `solid`      | Filled with the color: the one main action                                     |
-| `filled`     | A neutral fill, or a tint of `primary` / `danger`                              |
-| `outlined`   | A container surface with a border (the default)                                |
-| `dashed`     | `outlined` with a dashed border                                                |
-| `borderless` | No fill or border at rest; a hover wash marks the hit area                     |
-| `text`       | Text only: no surface or inline padding in any state, so it lines up with copy |
-| `link`       | Text in the link color                                                         |
+| `variant` | Look |
+| --- | --- |
+| `primary` | Filled with the primary color: the one main action |
+| `secondary` | A neutral fill |
+| `outline` (default) | A container surface with a border |
+| `dashed` | `outline` with a dashed border |
+| `ghost` | No fill or border at rest; a hover wash marks the hit area |
+| `text` | Text only: no surface or inline padding in any state, so it lines up with copy |
+| `link` | Text in the link color |
+| `destructive` | Filled with the error color, for an irreversible action |
 
-`color` is `default`, `primary` or `danger`.
+`danger` turns any other variant red: a red border, fill, wash or text. A filled red button is `variant="destructive"`.
 
 <Demo of={DemoIndex} layout="bare" />
 
@@ -38,13 +39,13 @@ import { buttonClasses, splitButtonClasses } from './stable';
 
 <Demo of={DemoIcons} layout="bare" />
 
-## Text and borderless
+## Text and ghost
 
 `text` is text only: no fill, no border and no inline padding in any state, so the label lines up with the copy around it. Hover darkens the text from the secondary to the primary text color. Use it for an action that reads as part of the copy, such as **View details ›** in a card header.
 
-`borderless` keeps the size's padding and adds a hover wash. Use it for a toolbar or menu button, where the wash shows how big the hit area is.
+`ghost` keeps the size's padding and adds a hover wash. Use it for a toolbar or menu button, where the wash shows how big the hit area is.
 
-<Demo of={DemoTextBorderless} layout="bare" />
+<Demo of={DemoTextGhost} layout="bare" />
 
 ## Split button
 
@@ -60,37 +61,35 @@ The component forwards all standard `<button>` (or `<a>` when `href` is set) HTM
 
 `loading` preserves the native state of the underlying element while blocking new user activations. In particular, setting `loading` during the first click of an `htmlType="submit"` button does not cancel that form submission or remove its submitter data. Use `disabled` when native disabled semantics are required.
 
-## Migrating from type, ghost and danger
+## Migrating from type and ghost
 
-`type`, `ghost`, `danger` and `outdent` are deprecated and still work as before; they only decide what `variant` / `color` leave open. The codemod moves JSX call sites over:
+`type`, `ghost` and `outdent` are deprecated and still work as before; they only decide what `variant` leaves open. `danger` stays. The codemod moves JSX call sites over:
 
 ```bash
 npx --registry=https://registry.npmjs.org @lobehub/ui-codemod@latest button . --dry
 npx --registry=https://registry.npmjs.org @lobehub/ui-codemod@latest button .
 ```
 
-| Before                        | After                                  |
-| ----------------------------- | -------------------------------------- |
-| `type="primary"`              | `variant="solid" color="primary"`      |
-| (no `type`), `type="default"` | (nothing: `outlined` is the default)   |
-| `type="fill"`                 | `variant="filled"`                     |
-| `type="dashed"`               | `variant="dashed"`                     |
-| `type="link"`                 | `variant="link"`                       |
-| `type="text"`                 | `variant="borderless"`                 |
-| `type="text" outdent`         | `variant="text"`                       |
-| `ghost`                       | `variant="borderless"`                 |
-| `ghost type="primary"`        | `variant="borderless" color="primary"` |
-| `danger`                      | `color="danger"`                       |
+| Before                        | After                               |
+| ----------------------------- | ----------------------------------- |
+| `type="primary"`              | `variant="primary"`                 |
+| `type="primary" danger`       | `variant="destructive"`             |
+| (no `type`), `type="default"` | (nothing: `outline` is the default) |
+| `type="fill"`                 | `variant="secondary"`               |
+| `type="dashed"`               | `variant="dashed"`                  |
+| `type="link"`                 | `variant="link"`                    |
+| `type="text"`, `ghost`        | `variant="ghost"`                   |
+| `type="text" outdent`         | `variant="text"`                    |
 
-The old `type="text"` had a hover wash and inline padding, so it becomes `borderless` and looks the same. Only a text button that cancelled its padding with `outdent` to sit in a line of copy becomes the new surface-free `text`.
+The old `type="text"` had a hover wash and inline padding, so it becomes `ghost` and looks the same. Only a text button that cancelled its padding with `outdent` to sit in a line of copy becomes the new surface-free `text`. `ghost type="primary"` becomes `ghost` and loses its primary text color.
 
-The codemod rewrites static values and ternaries of them on `Button`, `SplitButton` and `SplitButton.Main` imported by name from `@lobehub/ui`. It reports the rest instead of guessing: a `type` read from a variable, a dynamic `outdent`, and any element that also spreads props, since an explicit `color` would override a `danger` in the spread. Migrate wrapper components and props objects such as `okButtonProps` by hand; TypeScript marks the deprecated props.
+The codemod rewrites static values and ternaries of them on `Button`, `SplitButton` and `SplitButton.Main` imported by name from `@lobehub/ui`. It reports the rest instead of guessing: a `type` read from a variable, a dynamic `outdent`, and any element that also spreads props, since an explicit `variant` would override a `type` in the spread. Migrate wrapper components and props objects such as `okButtonProps` by hand; TypeScript marks the deprecated props.
 
-Selectors: the button now carries `data-variant` and `data-color`. `data-type`, `data-ghost` and `data-danger` stay only while a call site still uses those props.
+Selectors: the button now carries `data-variant`, and `data-danger` also marks `destructive`. `data-type` and `data-ghost` stay only while a call site still uses those props.
 
 ## Migrating from `antd`'s `Button`
 
-Most antd `Button` props carry over, so many call sites swap the import and then run the codemod above. Styling matches the rest of the library — tighter heights (`24 / 32 / 40` for `small / middle / large`) and a subtle hover micro-lift, no hover shadow. antd's `ghost` is an on-dark-background variant; there is no equivalent here, and the deprecated `ghost` maps to `borderless`.
+Most antd `Button` props carry over, so many call sites swap the import and then run the codemod above. Styling matches the rest of the library — tighter heights (`24 / 32 / 40` for `small / middle / large`) and a subtle hover micro-lift, no hover shadow. antd's `ghost` is an on-dark-background variant; there is no equivalent here, and the deprecated `ghost` maps to `variant="ghost"`.
 
 ## Styles
 

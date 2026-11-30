@@ -50,7 +50,7 @@ const TaskModalContent = () => {
         <Button icon={<XCircle size={14} />} onClick={close}>
           Dismiss
         </Button>
-        <Button color="primary" variant="solid" onClick={close}>
+        <Button variant="primary" onClick={close}>
           View Report
         </Button>
       </Flexbox>
@@ -115,7 +115,7 @@ export default () => {
           </Text>
         </Flexbox>
         <Tag>Imperative</Tag>
-        <Button color="primary" disabled={running} size="small" variant="solid" onClick={handleRun}>
+        <Button disabled={running} size="small" variant="primary" onClick={handleRun}>
           Run
         </Button>
       </Flexbox>

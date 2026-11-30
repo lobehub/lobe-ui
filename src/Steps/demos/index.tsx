@@ -17,9 +17,8 @@ export default () => {
             Back
           </Button>
           <Button
-            color="primary"
             disabled={current === 2}
-            variant="solid"
+            variant="primary"
             onClick={() => setCurrent(current + 1)}
           >
             Next

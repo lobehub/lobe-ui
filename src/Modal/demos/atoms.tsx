@@ -94,7 +94,7 @@ export default () => {
               <ModalClose>
                 <Button>Cancel</Button>
               </ModalClose>
-              <Button color="primary" variant="solid" onClick={() => setOpen(false)}>
+              <Button variant="primary" onClick={() => setOpen(false)}>
                 Save Preferences
               </Button>
             </ModalFooter>

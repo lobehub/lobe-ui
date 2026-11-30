@@ -123,7 +123,7 @@ function ConsoleShell({
             <Button
               aria-label={closeNavigationLabel}
               icon={X}
-              variant="borderless"
+              variant="ghost"
               className={
                 styleProps(styles.brandClose, dashboardConsoleShellClasses('brand-close')).className
               }
@@ -201,7 +201,7 @@ function ConsoleShell({
             aria-label={toggleLabel}
             className={dashboardConsoleShellClasses('toggle')}
             icon={PanelLeft}
-            variant="borderless"
+            variant="ghost"
             onClick={toggleNavigation}
           />
           <span

@@ -31,7 +31,7 @@ export default () => {
       items={items}
       placement="bottomLeft"
       footer={
-        <Button block icon={<Icon icon={LogOutIcon} />} size="small" variant="borderless">
+        <Button block icon={<Icon icon={LogOutIcon} />} size="small" variant="ghost">
           Sign out
         </Button>
       }

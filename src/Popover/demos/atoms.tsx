@@ -21,7 +21,7 @@ export default () => {
     <Flexbox align="center" height={260} justify="center">
       <PopoverRoot open={open} onOpenChange={setOpen}>
         <PopoverTriggerElement>
-          <Button color="primary" icon={<Blocks size={18} />} size="large" variant="solid">
+          <Button icon={<Blocks size={18} />} size="large" variant="primary">
             {open ? 'Close' : 'Open'} Primitives
           </Button>
         </PopoverTriggerElement>

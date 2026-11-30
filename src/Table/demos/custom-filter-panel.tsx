@@ -71,10 +71,9 @@ export default () => {
         />
         <Flexbox horizontal gap={8}>
           <Button
-            color="primary"
             icon={Search}
             size="small"
-            variant="solid"
+            variant="primary"
             onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
           >
             Search

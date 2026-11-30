@@ -9,24 +9,22 @@ import type {
 import type { IconProps } from '@/Icon';
 
 /**
- * How the button looks, independent of its color.
+ * How the button looks. The names follow shadcn/ui; `outline` is the default here.
  *
- * - `solid`: filled with the color; the strongest call to action
- * - `filled`: a neutral fill (`default`) or a tint of the color
- * - `outlined`: a container surface with a border (the default)
- * - `dashed`: `outlined` with a dashed border
- * - `borderless`: no fill or border at rest; a hover wash marks the hit area
+ * - `primary`: filled with the primary color, the one main action
+ * - `secondary`: a neutral fill
+ * - `outline`: a container surface with a border (the default)
+ * - `dashed`: `outline` with a dashed border
+ * - `ghost`: no fill or border at rest; a hover wash marks the hit area
  * - `text`: text only, with no surface or inline padding in any state, so it lines up with copy
- * - `link`: text only in the link color
+ * - `link`: text in the link color
+ * - `destructive`: filled with the error color, for an irreversible action
  */
 export type ButtonVariant =
-  'solid' | 'filled' | 'outlined' | 'dashed' | 'borderless' | 'text' | 'link';
-/** What the button means, independent of how it looks. */
-export type ButtonColor = 'default' | 'primary' | 'danger';
+  'primary' | 'secondary' | 'outline' | 'dashed' | 'ghost' | 'text' | 'link' | 'destructive';
 /**
- * @deprecated Use `variant` and `color`: `primary` → `variant="solid" color="primary"`,
- * `fill` → `filled`, `text` → `borderless`, `default` → `outlined`; `dashed` and `link` keep
- * their names.
+ * @deprecated Use `variant`: `primary`, `dashed` and `link` keep their names, `default` →
+ * `outline`, `fill` → `secondary`, `text` → `ghost`.
  */
 export type ButtonType = 'default' | 'primary' | 'dashed' | 'fill' | 'link' | 'text';
 export type ButtonShape = 'default' | 'circle' | 'round';
@@ -39,19 +37,13 @@ interface BaseButtonOwnProps {
   children?: ReactNode;
   classNames?: { icon?: string };
   /**
-   * What the button means. `primary` and `danger` tint the variant: a solid fill, a tinted
-   * fill, a colored border or colored text.
-   * @default 'default'
-   */
-  color?: ButtonColor;
-  /**
-   * @deprecated Use `color="danger"`.
+   * Turns any variant red: an error-colored border, fill, wash or text. A filled red button
+   * is `variant="destructive"`.
    */
   danger?: boolean;
   disabled?: boolean;
   /**
-   * @deprecated Use `variant="borderless"`. On `type="primary"` keep the color with
-   * `color="primary"`.
+   * @deprecated Use `variant="ghost"`.
    */
   ghost?: boolean;
   href?: string;
@@ -66,8 +58,8 @@ interface BaseButtonOwnProps {
   target?: string;
   /**
    * How the button looks. When it is omitted, the deprecated `type` / `ghost` props decide,
-   * and without them the button is `outlined`.
-   * @default 'outlined'
+   * and without them the button is `outline`.
+   * @default 'outline'
    */
   variant?: ButtonVariant;
 }
@@ -82,16 +74,15 @@ type TextOutdentProps<T extends ButtonType> = [T] extends ['text']
        */
       outdent?: ButtonOutdent;
       /**
-       * @deprecated Use `variant` and `color`.
+       * @deprecated Use `variant`.
        */
       type?: T;
     }
   : {
       outdent?: never;
       /**
-       * @deprecated Use `variant` and `color`: `primary` → `variant="solid" color="primary"`,
-       * `fill` → `filled`, `text` → `borderless`, `default` → `outlined`; `dashed` and `link`
-       * keep their names.
+       * @deprecated Use `variant`: `primary`, `dashed` and `link` keep their names, `default` →
+       * `outline`, `fill` → `secondary`, `text` → `ghost`.
        */
       type?: T;
     };

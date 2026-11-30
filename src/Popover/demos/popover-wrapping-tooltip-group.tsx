@@ -24,7 +24,7 @@ export default () => {
             }
           >
             <Tooltip title="Tooltip A (singleton)">
-              <Button color="primary" icon={<HelpCircle size={16} />} variant="solid">
+              <Button icon={<HelpCircle size={16} />} variant="primary">
                 Button A
               </Button>
             </Tooltip>

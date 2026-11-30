@@ -15,22 +15,19 @@ const okButton = (okButtonProps?: Parameters<typeof Modal>[0]['okButtonProps']) 
 };
 
 describe('Modal OK button', () => {
-  test('is solid primary by default', () => {
-    expect(okButton().dataset).toMatchObject({ color: 'primary', variant: 'solid' });
+  test('is primary by default', () => {
+    expect(okButton().dataset.variant).toBe('primary');
   });
 
-  test('turns solid danger with the deprecated danger prop', () => {
-    expect(okButton({ danger: true }).dataset).toMatchObject({ color: 'danger', variant: 'solid' });
+  test('turns red with danger, as before', () => {
+    expect(okButton({ danger: true }).dataset).toMatchObject({ danger: '', variant: 'primary' });
   });
 
-  test('takes the caller color and variant', () => {
-    expect(okButton({ color: 'danger' }).dataset).toMatchObject({
-      color: 'danger',
-      variant: 'solid',
+  test('takes the caller variant', () => {
+    expect(okButton({ variant: 'destructive' }).dataset).toMatchObject({
+      danger: '',
+      variant: 'destructive',
     });
-    expect(okButton({ variant: 'outlined' }).dataset).toMatchObject({
-      color: 'primary',
-      variant: 'outlined',
-    });
+    expect(okButton({ variant: 'outline' }).dataset.variant).toBe('outline');
   });
 });

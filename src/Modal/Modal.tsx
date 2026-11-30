@@ -12,7 +12,7 @@ import { toDataAttributes } from '@/utils/bem';
 import { stopPropagation } from '@/utils/dom';
 
 import { Button } from '../Button';
-import { withDefaultAppearance } from '../Button/appearance';
+import { withDefaultVariant } from '../Button/appearance';
 import {
   ModalBackdrop,
   ModalContentImpl,
@@ -40,7 +40,7 @@ const OkBtn: React.FC<OkBtnProps> = ({ confirmLoading, okButtonProps, okText, on
     <Button
       loading={confirmLoading}
       {...restOk}
-      {...withDefaultAppearance(restOk, { color: 'primary', variant: 'solid' })}
+      {...withDefaultVariant(restOk, 'primary')}
       onClick={(e) => {
         onOk(e as MouseEvent<HTMLButtonElement>);
         userOnClick?.(e as never);

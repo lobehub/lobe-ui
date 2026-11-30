@@ -115,9 +115,8 @@ const AvatarUploader = memo<AvatarUploaderProps>(
                 onClick={() => setPreviewImage('')}
               />
               <Button
-                color={'primary'}
                 style={{ flex: 1, fontWeight: 500 }}
-                variant={'solid'}
+                variant={'primary'}
                 onClick={handleUpload}
               >
                 {uploadBtnText}

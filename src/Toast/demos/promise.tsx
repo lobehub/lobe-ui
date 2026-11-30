@@ -97,10 +97,10 @@ export default () => {
   return (
     <StoryBook levaStore={store}>
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button color="primary" icon={CheckCircle} variant="solid" onClick={handlePromiseSuccess}>
+        <Button icon={CheckCircle} variant="primary" onClick={handlePromiseSuccess}>
           Promise Success
         </Button>
-        <Button color="danger" icon={XCircle} onClick={handlePromiseError}>
+        <Button danger icon={XCircle} onClick={handlePromiseError}>
           Promise Error
         </Button>
         <Button icon={RefreshCw} onClick={handleMultiplePromises}>

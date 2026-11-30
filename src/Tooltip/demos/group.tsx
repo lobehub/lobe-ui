@@ -10,9 +10,7 @@ export default () => {
           closeDelay={10_000_000_000}
           title="The Tooltip component is used to provide additional information to the user when they hover over a specific element."
         >
-          <Button color="primary" variant="solid">
-            First
-          </Button>
+          <Button variant="primary">First</Button>
         </Tooltip>
         <Tooltip
           title={

@@ -109,7 +109,7 @@ const OverlayWorkspaceDemo = () => {
         data-no-drag=""
         icon={<X size={14} />}
         size="small"
-        variant="borderless"
+        variant="ghost"
         onClick={() => setOpen(false)}
       />
     ),
@@ -157,10 +157,9 @@ const OverlayWorkspaceDemo = () => {
               </Flexbox>
             </Flexbox>
             <Button
-              color="primary"
               icon={<ChevronUp size={14} />}
               size="small"
-              variant="solid"
+              variant="primary"
               onClick={() => setOpen(true)}
             >
               Open Sheet

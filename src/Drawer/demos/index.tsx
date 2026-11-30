@@ -37,9 +37,7 @@ export default () => {
         footer={
           <>
             <Button onClick={() => setOpen(false)}>Close</Button>
-            <Button color="primary" variant="solid">
-              Export changelog
-            </Button>
+            <Button variant="primary">Export changelog</Button>
           </>
         }
         onClose={() => setOpen(false)}

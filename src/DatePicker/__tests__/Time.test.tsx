@@ -87,7 +87,7 @@ describe('DatePicker time', () => {
     // OK is the base-ui Button.
     expect(okButton().textContent).toBe('OK');
     const { container } = render(
-      <Button color="primary" size="small" variant="solid">
+      <Button size="small" variant="primary">
         OK
       </Button>,
     );

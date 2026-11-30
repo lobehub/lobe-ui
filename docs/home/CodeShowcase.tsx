@@ -64,9 +64,7 @@ export default () => (
     preview: (
       <ThemeScope primaryColor={'purple'}>
         <Flexbox horizontal align={'center'} gap={10} wrap={'wrap'}>
-          <Button color={'primary'} variant={'solid'}>
-            Purple
-          </Button>
+          <Button variant={'primary'}>Purple</Button>
           <Button>Default</Button>
           <Tag color={'purple'}>primaryColor</Tag>
         </Flexbox>

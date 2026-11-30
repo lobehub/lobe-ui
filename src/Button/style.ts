@@ -37,16 +37,6 @@ const outlinedBg = `var(--lobe-outlined-bg, ${cssVar.colorBgContainer})`;
 const errorOnContainer8 = `color-mix(in srgb, ${cssVar.colorError} 8%, ${outlinedBg})`;
 const errorOnContainer14 = `color-mix(in srgb, ${cssVar.colorError} 14%, ${outlinedBg})`;
 const slotEase = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const primary12 = `color-mix(in srgb, ${cssVar.colorPrimary} 12%, transparent)`;
-const primary18 = `color-mix(in srgb, ${cssVar.colorPrimary} 18%, transparent)`;
-const primary22 = `color-mix(in srgb, ${cssVar.colorPrimary} 22%, transparent)`;
-const primary40 = `color-mix(in srgb, ${cssVar.colorPrimary} 40%, transparent)`;
-const primary65 = `color-mix(in srgb, ${cssVar.colorPrimary} 65%, transparent)`;
-const primaryOnContainer8 = `color-mix(in srgb, ${cssVar.colorPrimary} 8%, ${outlinedBg})`;
-const primaryOnContainer14 = `color-mix(in srgb, ${cssVar.colorPrimary} 14%, ${outlinedBg})`;
-// The neutral solid fill moves toward the page in both themes on hover and press.
-const neutralSolidHover = `color-mix(in srgb, ${cssVar.colorText} 88%, ${cssVar.colorBgLayout})`;
-const neutralSolidActive = `color-mix(in srgb, ${cssVar.colorText} 78%, ${cssVar.colorBgLayout})`;
 
 export const styles = stylex.create({
   base: {
@@ -207,22 +197,6 @@ export const styles = stylex.create({
     color: cssVar.colorBgLayout,
   },
 
-  solidDefault: {
-    borderColor: {
-      [active]: neutralSolidActive,
-      default: cssVar.colorText,
-      [hoverIdleClosed]: neutralSolidHover,
-      [popupOpen]: neutralSolidActive,
-    },
-    backgroundColor: {
-      [active]: neutralSolidActive,
-      default: cssVar.colorText,
-      [hoverIdleClosed]: neutralSolidHover,
-      [popupOpen]: neutralSolidActive,
-    },
-    color: cssVar.colorBgLayout,
-  },
-
   variantDashed: {
     borderColor: { default: cssVar.colorFill, [hover]: borderHover },
     borderStyle: 'dashed',
@@ -247,7 +221,7 @@ export const styles = stylex.create({
 
   // Text only: no surface in any state and no inline padding, so the label sits
   // flush with neighbouring copy. Hover and press only darken the text. A button
-  // that needs a hover wash as its hit area is `borderless` (the ghost* styles).
+  // that needs a hover wash as its hit area is `ghost`.
   variantText: {
     '--button-padding-inline': '0px',
     'borderColor': 'transparent',
@@ -260,31 +234,6 @@ export const styles = stylex.create({
     borderColor: 'transparent',
     paddingInline: 0,
     backgroundColor: 'transparent',
-    color: { default: cssVar.colorPrimary, [hover]: cssVar.colorPrimaryHover },
-  },
-
-  primaryOutlined: {
-    borderColor: { default: primary40, [hover]: primary65 },
-    backgroundColor: {
-      [active]: primaryOnContainer14,
-      default: outlinedBg,
-      [hoverIdle]: primaryOnContainer8,
-    },
-    backgroundImage: null,
-    color: cssVar.colorPrimary,
-  },
-
-  primaryFill: {
-    borderColor: 'transparent',
-    backgroundColor: {
-      [active]: primary22,
-      default: primary12,
-      [hoverIdle]: primary18,
-    },
-    color: cssVar.colorPrimary,
-  },
-
-  primaryInline: {
     color: { default: cssVar.colorPrimary, [hover]: cssVar.colorPrimaryHover },
   },
 
@@ -412,13 +361,6 @@ export const splitStyles = stylex.create({
       [hasHoverOnly]: cssVar.colorPrimaryHover,
     },
   },
-  solidDefault: {
-    '--lobe-split-button-fill': {
-      default: null,
-      [hasActive]: neutralSolidActive,
-      [hasHoverOnly]: neutralSolidHover,
-    },
-  },
   solidDanger: {
     '--lobe-split-button-fill': {
       default: null,
@@ -460,16 +402,6 @@ export const splitStyles = stylex.create({
       [popupOpen]: errorActive,
     },
   },
-  itemFillDefault: {
-    borderColor: {
-      default: `var(--lobe-split-button-fill, ${cssVar.colorText})`,
-      [popupOpen]: neutralSolidActive,
-    },
-    backgroundColor: {
-      default: `var(--lobe-split-button-fill, ${cssVar.colorText})`,
-      [popupOpen]: neutralSolidActive,
-    },
-  },
   itemFillGhost: {
     borderColor: 'var(--lobe-split-button-fill, transparent)',
     backgroundColor: 'var(--lobe-split-button-fill, transparent)',
@@ -508,14 +440,10 @@ export const buttonStyles = {
   spinnerVisualShow: stylex.props(styles.spinnerVisualShow).className ?? '',
   variantDefault: stylex.props(styles.variantDefault).className ?? '',
   variantPrimary: stylex.props(styles.variantPrimary).className ?? '',
-  solidDefault: stylex.props(styles.solidDefault).className ?? '',
   variantDashed: stylex.props(styles.variantDashed).className ?? '',
   variantFill: stylex.props(styles.variantFill).className ?? '',
   variantText: stylex.props(styles.variantText).className ?? '',
   variantLink: stylex.props(styles.variantLink).className ?? '',
-  primaryOutlined: stylex.props(styles.primaryOutlined).className ?? '',
-  primaryFill: stylex.props(styles.primaryFill).className ?? '',
-  primaryInline: stylex.props(styles.primaryInline).className ?? '',
   dangerOutlined: stylex.props(styles.dangerOutlined).className ?? '',
   dangerSolid: stylex.props(styles.dangerSolid).className ?? '',
   dangerFill: stylex.props(styles.dangerFill).className ?? '',

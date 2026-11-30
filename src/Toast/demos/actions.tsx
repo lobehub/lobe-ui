@@ -15,9 +15,8 @@ export default () => {
     <StoryBook levaStore={store}>
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
         <Button
-          color="primary"
           icon={Rocket}
-          variant="solid"
+          variant="primary"
           onClick={() =>
             toast({
               actions: [
@@ -77,7 +76,7 @@ export default () => {
           Hide Close Button
         </Button>
         <Button
-          color="danger"
+          danger
           icon={Trash2}
           onClick={() =>
             toast({

@@ -44,7 +44,7 @@ const GradientButton = memo<GradientButtonProps>(
         className={clsx(awesomeGradientButtonClasses(), className)}
         disabled={disabled}
         size={size}
-        variant={disabled ? undefined : 'borderless'}
+        variant={disabled ? undefined : 'ghost'}
         xstyle={!disabled && [styles.button, isDarkMode ? styles.buttonDark : styles.buttonLight]}
         style={{
           ...cssVariables,

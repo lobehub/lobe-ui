@@ -63,9 +63,7 @@ export default () => {
           <NeighborProbe onMount={handleMount} />
           <div style={{ display: hidden ? 'none' : 'block' }}>
             <Tooltip title="Hover me, then hide this trigger to force a group reset">
-              <Button color="primary" variant="solid">
-                Hover me
-              </Button>
+              <Button variant="primary">Hover me</Button>
             </Tooltip>
           </div>
         </Flexbox>

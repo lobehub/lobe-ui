@@ -5,13 +5,13 @@ export default () => (
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Size</span>
       <Flexbox horizontal align="center" gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button color="primary" size="small" variant="solid">
+        <Button size="small" variant="primary">
           Small
         </Button>
-        <Button color="primary" size="middle" variant="solid">
+        <Button size="middle" variant="primary">
           Middle
         </Button>
-        <Button color="primary" size="large" variant="solid">
+        <Button size="large" variant="primary">
           Large
         </Button>
       </Flexbox>
@@ -25,10 +25,10 @@ export default () => (
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Shape</span>
       <Flexbox horizontal align="center" gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button color="primary" shape="default" variant="solid">
+        <Button shape="default" variant="primary">
           Default
         </Button>
-        <Button color="primary" shape="round" variant="solid">
+        <Button shape="round" variant="primary">
           Round
         </Button>
         <Button shape="round">Round</Button>
@@ -37,7 +37,7 @@ export default () => (
 
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Block</span>
-      <Button block color="primary" variant="solid">
+      <Button block variant="primary">
         Sign in
       </Button>
       <Button block>Continue with Google</Button>

@@ -15,16 +15,11 @@ export default () => {
       <Flexbox gap={8}>
         <span style={{ fontSize: 12, opacity: 0.6 }}>Icon</span>
         <Flexbox horizontal align="center" gap={8} style={{ flexWrap: 'wrap' }}>
-          <Button color="primary" icon={<Download size={14} />} variant="solid">
+          <Button icon={<Download size={14} />} variant="primary">
             Download
           </Button>
           <Button icon={<Search size={14} />}>Search</Button>
-          <Button
-            color="primary"
-            icon={<ArrowRight size={14} />}
-            iconPosition="end"
-            variant="solid"
-          >
+          <Button icon={<ArrowRight size={14} />} iconPosition="end" variant="primary">
             Continue
           </Button>
           <Button icon={Trash}>Bare icon component</Button>
@@ -37,21 +32,21 @@ export default () => {
           <Button icon={<Settings size={14} />} size="small" />
           <Button icon={<Settings size={14} />} />
           <Button icon={<Settings size={14} />} size="large" />
-          <Button color="danger" icon={<Trash size={14} />} variant="solid" />
-          <Button color="primary" icon={<Settings size={14} />} shape="circle" variant="solid" />
+          <Button icon={<Trash size={14} />} variant="destructive" />
+          <Button icon={<Settings size={14} />} shape="circle" variant="primary" />
         </Flexbox>
       </Flexbox>
 
       <Flexbox gap={8}>
         <span style={{ fontSize: 12, opacity: 0.6 }}>Loading</span>
         <Flexbox horizontal align="center" gap={8} style={{ flexWrap: 'wrap' }}>
-          <Button color="primary" loading={loading} variant="solid" onClick={trigger}>
+          <Button loading={loading} variant="primary" onClick={trigger}>
             Submit
           </Button>
           <Button loading={loading} onClick={trigger}>
             Save draft
           </Button>
-          <Button loading color="primary" icon={<Download size={14} />} variant="solid">
+          <Button loading icon={<Download size={14} />} variant="primary">
             Downloading
           </Button>
           <Button loading shape="circle" />

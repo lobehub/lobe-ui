@@ -41,7 +41,7 @@ export default () => {
           </Flexbox>
         }
       >
-        <Button color="primary" icon={<Folder size={16} />} size="large" variant="solid">
+        <Button icon={<Folder size={16} />} size="large" variant="primary">
           Open Project Panel
         </Button>
       </Popover>

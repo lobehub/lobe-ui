@@ -20,11 +20,11 @@ const Preview = ({ loading, requestedLocale }: { loading: boolean; requestedLoca
         <Tag color={isReady ? 'green' : 'gold'}>{isReady ? 'Ready' : 'Loading'}</Tag>
       </Flexbox>
       <Flexbox horizontal gap={8} wrap="wrap">
-        <Button color="primary" size="small" variant="solid">
+        <Button size="small" variant="primary">
           {t('common.confirm')}
         </Button>
         <Button size="small">{t('common.cancel')}</Button>
-        <Button color="danger" size="small">
+        <Button danger size="small">
           {t('common.delete')}
         </Button>
       </Flexbox>

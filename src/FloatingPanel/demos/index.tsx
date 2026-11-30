@@ -24,9 +24,8 @@ const Demo = () => {
             </Text>
           </Flexbox>
           <Button
-            color="primary"
             icon={<MessageCirclePlus size={16} />}
-            variant="solid"
+            variant="primary"
             onClick={() => setOpen(true)}
           >
             Open Panel
@@ -48,7 +47,7 @@ const Demo = () => {
         </Flexbox>
       </Flexbox>
       <FloatingPanel
-        actions={<Button icon={<Share2 size={14} />} size="small" variant="borderless" />}
+        actions={<Button icon={<Share2 size={14} />} size="small" variant="ghost" />}
         footer={<Button block>Send follow up message</Button>}
         getContainer={false}
         maxHeight={420}

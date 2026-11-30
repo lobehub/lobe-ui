@@ -17,7 +17,7 @@ const BottomGradientButton = memo<BottomGradientButtonProps>(
         ref={ref}
         shape={'round'}
         style={style}
-        variant={'filled'}
+        variant={'secondary'}
         xstyle={styles.root}
         {...rest}
       >

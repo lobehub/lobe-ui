@@ -7,7 +7,6 @@ export {
 } from './SplitButton';
 export { buttonPaddingInline, buttonStyles } from './style';
 export type {
-  ButtonColor,
   ButtonIconPosition,
   ButtonOutdent,
   ButtonProps,

@@ -69,11 +69,8 @@ describe('modal footer: the secondary button is an outlined button on the footer
       </Modal>,
     );
 
-    expect(screen.getByRole('button', { name: 'Cancel' }).dataset.variant).toBe('outlined');
-    expect(screen.getByRole('button', { name: 'OK' }).dataset).toMatchObject({
-      color: 'primary',
-      variant: 'solid',
-    });
+    expect(screen.getByRole('button', { name: 'Cancel' }).dataset.variant).toBe('outline');
+    expect(screen.getByRole('button', { name: 'OK' }).dataset.variant).toBe('primary');
   });
 
   it('Modal cancelButtonProps can still override the variant', () => {
@@ -99,12 +96,7 @@ describe('modal footer: the secondary button is an outlined button on the footer
       confirmModal({ cancelText: 'Cancel', content: 'Sure?', okText: 'OK', title: 'Confirm' });
     });
 
-    expect((await screen.findByRole('button', { name: 'Cancel' })).dataset.variant).toBe(
-      'outlined',
-    );
-    expect(screen.getByRole('button', { name: 'OK' }).dataset).toMatchObject({
-      color: 'primary',
-      variant: 'solid',
-    });
+    expect((await screen.findByRole('button', { name: 'Cancel' })).dataset.variant).toBe('outline');
+    expect(screen.getByRole('button', { name: 'OK' }).dataset.variant).toBe('primary');
   });
 });

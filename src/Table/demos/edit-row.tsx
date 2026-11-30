@@ -76,9 +76,8 @@ const Confirm = ({
               Cancel
             </Button>
             <Button
-              color="primary"
               size="small"
-              variant="solid"
+              variant="primary"
               onClick={() => {
                 setOpen(false);
                 onConfirm();

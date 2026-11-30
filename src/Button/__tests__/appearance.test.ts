@@ -1,34 +1,29 @@
-import { resolveButtonAppearance, withDefaultAppearance } from '../appearance';
+import { resolveButtonAppearance, withDefaultVariant } from '../appearance';
 
-const solidPrimary = { color: 'primary', variant: 'solid' } as const;
+const resolveWithDefault = (props: Parameters<typeof resolveButtonAppearance>[0]) =>
+  resolveButtonAppearance({ ...props, ...withDefaultVariant(props, 'primary') });
 
-const resolveWithDefaults = (props: Parameters<typeof withDefaultAppearance>[0]) =>
-  resolveButtonAppearance({ ...props, ...withDefaultAppearance(props, solidPrimary) });
-
-describe('withDefaultAppearance', () => {
-  test('applies the defaults when the caller picks nothing', () => {
-    expect(resolveWithDefaults(undefined)).toEqual(solidPrimary);
-    expect(resolveWithDefaults({ danger: false, ghost: false })).toEqual(solidPrimary);
+describe('withDefaultVariant', () => {
+  test('applies the default when the caller picks no variant', () => {
+    expect(resolveWithDefault({}).variant).toBe('primary');
+    expect(resolveWithDefault({ ghost: false }).variant).toBe('primary');
   });
 
-  test('lets the caller override either half with the new props', () => {
-    expect(resolveWithDefaults({ color: 'danger' })).toEqual({ color: 'danger', variant: 'solid' });
-    expect(resolveWithDefaults({ variant: 'outlined' })).toEqual({
-      color: 'primary',
-      variant: 'outlined',
+  test('yields to the caller variant', () => {
+    expect(resolveWithDefault({ variant: 'outline' }).variant).toBe('outline');
+    expect(resolveWithDefault({ variant: 'destructive' })).toMatchObject({
+      danger: true,
+      variant: 'destructive',
     });
   });
 
   // A modal's okButtonProps={{ danger: true }} used to turn type="primary" red.
-  test('keeps the deprecated props winning as they did over type="primary"', () => {
-    expect(resolveWithDefaults({ danger: true })).toEqual({ color: 'danger', variant: 'solid' });
-    expect(resolveWithDefaults({ type: 'text' })).toEqual({
-      color: 'default',
-      variant: 'borderless',
+  test('keeps danger and the deprecated props working as they did over type="primary"', () => {
+    expect(resolveWithDefault({ danger: true })).toMatchObject({
+      danger: true,
+      variant: 'primary',
     });
-    expect(resolveWithDefaults({ ghost: true })).toEqual({
-      color: 'primary',
-      variant: 'borderless',
-    });
+    expect(resolveWithDefault({ type: 'text' }).variant).toBe('ghost');
+    expect(resolveWithDefault({ ghost: true }).variant).toBe('ghost');
   });
 });

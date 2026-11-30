@@ -7,7 +7,7 @@ export default () => {
   return (
     <div>
       <RouteProgress loading={loading} />
-      <Button color="primary" variant="solid" onClick={() => setLoading((current) => !current)}>
+      <Button variant="primary" onClick={() => setLoading((current) => !current)}>
         {loading ? 'Finish' : 'Start'}
       </Button>
     </div>

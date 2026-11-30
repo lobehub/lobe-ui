@@ -55,9 +55,8 @@ const MessageInput = memo<MessageInputProps>(
     const confirmButton = (
       <Button
         className={chatMessageInputClasses('confirm')}
-        color="primary"
         size={editButtonSize}
-        variant="solid"
+        variant="primary"
         onClick={handleConfirm}
       >
         {confirmText}
@@ -68,7 +67,7 @@ const MessageInput = memo<MessageInputProps>(
       <Button
         className={chatMessageInputClasses('cancel')}
         size={editButtonSize}
-        variant={'filled'}
+        variant={'secondary'}
         onClick={handleCancel}
       >
         {text?.cancel || 'Cancel'}

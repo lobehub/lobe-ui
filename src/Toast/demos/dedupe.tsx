@@ -15,7 +15,7 @@ export default () => {
 
   return (
     <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-      <Button color="primary" variant="solid" onClick={showNetworkError}>
+      <Button variant="primary" onClick={showNetworkError}>
         Retry failing request
       </Button>
       <Button onClick={() => toast.info('Another notification')}>Show another toast</Button>

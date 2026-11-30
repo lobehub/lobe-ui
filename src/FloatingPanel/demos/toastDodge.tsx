@@ -58,9 +58,8 @@ const Demo = () => {
       </Flexbox>
       <Flexbox horizontal gap={8} wrap="wrap">
         <Button
-          color="primary"
           icon={<MessageCirclePlus size={16} />}
-          variant="solid"
+          variant="primary"
           onClick={() => setOpen(true)}
         >
           Open panel
@@ -70,9 +69,8 @@ const Demo = () => {
         </Button>
         {ORDER.map((key) => (
           <Button
-            color={active === key ? 'primary' : 'default'}
             key={key}
-            variant={active === key ? 'solid' : 'outlined'}
+            variant={active === key ? 'primary' : 'outline'}
             onClick={() => setActive(key)}
           >
             {CASES[key].label}

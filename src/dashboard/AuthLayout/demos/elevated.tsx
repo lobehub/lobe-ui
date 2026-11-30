@@ -28,7 +28,7 @@ export default () => {
       }
     >
       <Input aria-label="Email" placeholder="Email" />
-      <Button block color="primary" variant="solid">
+      <Button block variant="primary">
         Continue
       </Button>
     </AuthLayout>

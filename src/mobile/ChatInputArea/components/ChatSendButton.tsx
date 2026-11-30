@@ -5,7 +5,7 @@ import { SendHorizontal } from 'lucide-react';
 import { memo } from 'react';
 
 import Button from '@/Button';
-import { withDefaultAppearance } from '@/Button/appearance';
+import { withDefaultVariant } from '@/Button/appearance';
 
 import { mobileChatSendButtonClasses } from '../stable';
 import type { ChatSendButtonProps } from '../type';
@@ -27,7 +27,7 @@ const ChatSendButton = memo<ChatSendButtonProps>(
           }
         }}
         {...rest}
-        {...withDefaultAppearance(rest, { color: 'primary', variant: 'solid' })}
+        {...withDefaultVariant(rest, 'primary')}
       />
     );
   },

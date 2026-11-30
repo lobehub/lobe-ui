@@ -15,13 +15,11 @@ import { splitStyles } from './style';
 import type { ButtonProps } from './type';
 
 interface SharedVisualProps {
-  color?: ButtonProps['color'];
-  /** @deprecated Use `color="danger"`. */
   danger?: boolean;
   disabled?: boolean;
   loading?: boolean;
   size?: ButtonProps['size'];
-  /** @deprecated Use `variant` and `color`. */
+  /** @deprecated Use `variant`. */
   type?: ButtonProps['type'];
   variant?: ButtonProps['variant'];
 }
@@ -34,17 +32,13 @@ interface SplitButtonProps extends SharedVisualProps {
 
 const SplitButtonContext = createContext<SharedVisualProps>({});
 
-const solidHoverFill = {
-  danger: splitStyles.solidDanger,
-  default: splitStyles.solidDefault,
-  primary: splitStyles.solidPrimary,
-};
+const isSolid = ({ variant }: ButtonAppearance) =>
+  variant === 'primary' || variant === 'destructive';
 
 const SplitButton = ({
   children,
   className,
   style,
-  color,
   danger,
   disabled,
   loading,
@@ -53,16 +47,15 @@ const SplitButton = ({
   variant,
 }: SplitButtonProps) => {
   const shared = useMemo<SharedVisualProps>(
-    () => ({ color, danger, disabled, loading, size, type, variant }),
-    [color, danger, disabled, loading, size, type, variant],
+    () => ({ danger, disabled, loading, size, type, variant }),
+    [danger, disabled, loading, size, type, variant],
   );
   const appearance = resolveButtonAppearance(shared);
   return (
     <SplitButtonContext value={shared}>
       <div
         {...toDataAttributes({
-          color: appearance.color,
-          danger,
+          danger: appearance.danger,
           loading,
           size,
           type,
@@ -71,7 +64,8 @@ const SplitButton = ({
         {...styleProps(
           [
             splitStyles.root,
-            appearance.variant === 'solid' && solidHoverFill[appearance.color],
+            isSolid(appearance) &&
+              (appearance.danger ? splitStyles.solidDanger : splitStyles.solidPrimary),
             (disabled || loading) && splitStyles.interactionDisabled,
           ],
           clsx(splitButtonClasses(), className),
@@ -84,24 +78,19 @@ const SplitButton = ({
   );
 };
 
-const solidItemFill = {
-  danger: splitStyles.itemFillDanger,
-  default: splitStyles.itemFillDefault,
-  primary: splitStyles.itemFillPrimary,
-};
-
-// Inside a solid group a solid item takes the group's hover fill, and a borderless one
-// stays clear of it.
-const itemFill = ({ color, variant }: ButtonAppearance) => {
-  if (variant === 'borderless') return splitStyles.itemFillGhost;
-  if (variant === 'solid') return solidItemFill[color];
+// Inside a solid group a solid item takes the group's hover fill, and a ghost one stays
+// clear of it.
+const itemFill = (appearance: ButtonAppearance) => {
+  if (appearance.variant === 'ghost') return splitStyles.itemFillGhost;
+  if (isSolid(appearance))
+    return appearance.danger ? splitStyles.itemFillDanger : splitStyles.itemFillPrimary;
 };
 
 const itemStyle = (
   shared: SharedVisualProps,
-  item: Pick<ButtonProps, 'color' | 'danger' | 'ghost' | 'type' | 'variant'>,
+  item: Pick<ButtonProps, 'danger' | 'ghost' | 'type' | 'variant'>,
 ) => {
-  const solid = resolveButtonAppearance(shared).variant === 'solid';
+  const solid = isSolid(resolveButtonAppearance(shared));
   return [
     splitStyles.item,
     (shared.disabled || shared.loading) && splitStyles.itemInteractionDisabled,

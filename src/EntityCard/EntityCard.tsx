@@ -36,10 +36,10 @@ const TAG_COLOR: Record<EntityCardBadgeColor, string | undefined> = {
 };
 
 const BUTTON_APPEARANCE = {
-  ghost: { variant: 'borderless' },
-  outline: { variant: 'outlined' },
-  soft: { variant: 'filled' },
-  solid: { color: 'primary', variant: 'solid' },
+  ghost: { variant: 'ghost' },
+  outline: { variant: 'outline' },
+  soft: { variant: 'secondary' },
+  solid: { variant: 'primary' },
 } as const;
 
 const a2uiButtonStyles = {
