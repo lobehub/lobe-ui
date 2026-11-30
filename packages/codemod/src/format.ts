@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 
 import packageInfo from '../package.json';
-import { type ReportItem, type RuleId, V6_NEXT_STEPS } from './report';
+import type { ReportItem, RuleId } from './report';
 import type { RunResult } from './run';
+import { type MigrationSet, v6Set } from './sets';
 
 export interface ReportArtifacts {
   json: string;
@@ -15,6 +16,7 @@ interface ReportContext {
   cwd?: string;
   dry?: boolean;
   paths?: string[];
+  set?: MigrationSet;
 }
 
 interface Task {
@@ -40,6 +42,7 @@ const RULE_TITLES: Record<RuleId, string> = {
   R11: 'Table / ProTable props',
   R12: 'DatePicker props',
   R13: 'Test mocks',
+  B1: 'Button props to migrate by hand',
 };
 
 const groupTasks = (items: ReportItem[]) => {
@@ -65,7 +68,7 @@ const groupTasks = (items: ReportItem[]) => {
 
 export const createReport = (
   { diffs: _diffs, ...result }: RunResult,
-  { dry = false, paths = ['src'], artifacts, cwd = process.cwd() }: ReportContext = {},
+  { dry = false, paths = ['src'], artifacts, cwd = process.cwd(), set = v6Set }: ReportContext = {},
 ) => {
   const tasks = groupTasks(result.items);
   const manualTasks = tasks.filter((task) => task.kind === 'manual-fix').length;
@@ -96,7 +99,7 @@ export const createReport = (
   return {
     schemaVersion: 1,
     codemodVersion: packageInfo.version,
-    migration: 'v6',
+    migration: set.id,
     mode: dry ? 'dry-run' : 'write',
     status: result.errors.length > 0 ? 'parse-errors' : 'needs-verification',
     scope: { root: cwd, paths, locationBasis: 'after-transforms' },
@@ -113,7 +116,7 @@ export const createReport = (
     nextAction,
     tasks,
     ...result,
-    nextSteps: V6_NEXT_STEPS,
+    nextSteps: set.nextSteps,
   };
 };
 
@@ -147,7 +150,7 @@ export const formatText = (result: RunResult, context: ReportContext = {}) => {
 export const formatMarkdown = (result: RunResult, context: ReportContext = {}) => {
   const report = createReport(result, context);
   const lines = [
-    '# @lobehub/ui v6 migration report',
+    `# ${(context.set ?? v6Set).title}`,
     '',
     summary(result, Boolean(context.dry)),
     '',
@@ -186,7 +189,8 @@ export const formatMarkdown = (result: RunResult, context: ReportContext = {}) =
     lines.push('');
   }
   lines.push('## Next steps (manual verification required)', '');
-  for (const step of V6_NEXT_STEPS) lines.push(`- [ ] ${step.message} ([guide](${step.anchor}))`);
+  for (const step of report.nextSteps)
+    lines.push(`- [ ] ${step.message} ([guide](${step.anchor}))`);
   lines.push('');
   return lines.join('\n');
 };

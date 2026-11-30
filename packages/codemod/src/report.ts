@@ -4,10 +4,30 @@ import { parse } from './ast';
 
 export const DOCS_URL = 'https://ui.lobehub.com/migration-v6';
 
-export type RuleId =
-  'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'R6' | 'R7' | 'R8' | 'R9' | 'R10' | 'R11' | 'R12' | 'R13';
+export const BUTTON_DOCS_URL = 'https://ui.lobehub.com/components/button';
 
-export const V6_NEXT_STEPS = [
+export type RuleId =
+  | 'R1'
+  | 'R2'
+  | 'R3'
+  | 'R4'
+  | 'R5'
+  | 'R6'
+  | 'R7'
+  | 'R8'
+  | 'R9'
+  | 'R10'
+  | 'R11'
+  | 'R12'
+  | 'R13'
+  | 'B1';
+
+export interface NextStep {
+  anchor: string;
+  message: string;
+}
+
+export const V6_NEXT_STEPS: NextStep[] = [
   {
     anchor: `${DOCS_URL}#verification`,
     message:
@@ -70,6 +90,7 @@ export const collectReport = (
   filename: string,
   rules: Rule[],
   options: ReportOptions = {},
+  docsUrl = DOCS_URL,
 ) => {
   const lines = code.split('\n');
   const items: ReportItem[] = [];
@@ -77,7 +98,7 @@ export const collectReport = (
   const report = (node: Node, { anchor, level = 'error', message, rule }: ReportInput) => {
     const { column, line } = node.loc!.start;
     items.push({
-      anchor: `${DOCS_URL}#${anchor}`,
+      anchor: `${docsUrl}#${anchor}`,
       column: column + 1,
       file: filename,
       level,
@@ -90,3 +111,16 @@ export const collectReport = (
   for (const rule of rules) rule({ ast, options, report });
   return items.sort((a, b) => a.line - b.line || a.column - b.column);
 };
+
+export const BUTTON_NEXT_STEPS: NextStep[] = [
+  {
+    anchor: `${BUTTON_DOCS_URL}#migrating-from-type-and-ghost`,
+    message:
+      'Finish each reported Button and parse error. Only JSX on `Button` / `SplitButton` / `SplitButton.Main` imported by name from `@lobehub/ui` is rewritten: search wrapper components, prop spreads and props objects (such as `okButtonProps`) for `type` / `ghost` by hand; TypeScript marks the deprecated props.',
+  },
+  {
+    anchor: `${BUTTON_DOCS_URL}#migrating-from-type-and-ghost`,
+    message:
+      'Run type-check, lint (it reorders the new props) and the related tests. The rewrite keeps every button as it looked, except `type="text"` with `outdent`, which becomes the surface-free `variant="text"`, and `ghost type="primary"`, which loses its primary text color: check those in light and dark.',
+  },
+];

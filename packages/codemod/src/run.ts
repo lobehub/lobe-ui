@@ -7,15 +7,15 @@ import { namedImports, parse } from './ast';
 import { collectFiles, STYLESHEET_FILE } from './files';
 import { checkPackageJson } from './packageJson';
 import { collectReport, type ReportItem } from './report';
-import { v6Rules } from './rules/v6';
 import { collectAntStyleReport } from './rules/v6/antClassNames';
+import { type MigrationSet, v6Set } from './sets';
 import { applyTransforms } from './transform';
-import { v6Transforms } from './transforms/v6';
 
 export interface RunOptions {
   cwd: string;
   dry: boolean;
   paths: string[];
+  set?: MigrationSet;
 }
 
 export interface RunResult {
@@ -34,16 +34,18 @@ const findPackageJson = (from: string) => {
   }
 };
 
-const RELEVANT =
-  /@lobehub\/ui|antd|@ant-design|rc-|@rc-component|ant-|['"]ant['"]|useThemeMode|useTheme/;
-
 const baseUiNamesOf = (code: string, file: string) =>
   new Set(namedImports(parse(code, file), (s) => s === '@lobehub/ui/base-ui').map((i) => i.name));
 
-export const runCodemod = async ({ cwd, dry, paths }: RunOptions): Promise<RunResult> => {
+export const runCodemod = async ({
+  cwd,
+  dry,
+  paths,
+  set = v6Set,
+}: RunOptions): Promise<RunResult> => {
   const result: RunResult = { changed: [], diffs: {}, errors: [], files: 0, items: [] };
 
-  const packageJson = findPackageJson(cwd);
+  const packageJson = set.checksProject ? findPackageJson(cwd) : undefined;
   if (packageJson) {
     result.items.push(
       ...checkPackageJson(
@@ -57,15 +59,15 @@ export const runCodemod = async ({ cwd, dry, paths }: RunOptions): Promise<RunRe
     result.files++;
     const absolute = path.join(cwd, file);
     const original = readFileSync(absolute, 'utf8');
-    if (!RELEVANT.test(original)) continue;
+    if (!set.relevant.test(original)) continue;
     try {
       if (STYLESHEET_FILE.test(file)) {
-        result.items.push(...collectAntStyleReport(original, file));
+        if (set.checksProject) result.items.push(...collectAntStyleReport(original, file));
         continue;
       }
       const baseUiNames = baseUiNamesOf(original, file);
-      const { changed, code } = applyTransforms(original, file, v6Transforms);
-      result.items.push(...collectReport(code, file, v6Rules, { baseUiNames }));
+      const { changed, code } = applyTransforms(original, file, set.transforms);
+      result.items.push(...collectReport(code, file, set.rules, { baseUiNames }, set.docsUrl));
       if (!changed) continue;
       result.changed.push(file);
       if (dry) result.diffs[file] = createTwoFilesPatch(file, file, original, code);
