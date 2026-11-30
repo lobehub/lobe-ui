@@ -66,7 +66,7 @@ export default () => {
       rowKey="id"
       tooltip="Every route the gateway serves"
       toolBarRender={() => [
-        <Button icon={Plus} key="new" type="primary">
+        <Button icon={Plus} key="new" variant="primary">
           New route
         </Button>,
       ]}

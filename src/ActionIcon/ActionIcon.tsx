@@ -16,11 +16,11 @@ import { styles } from './style';
 import type { ActionIconOutdent, ActionIconProps, ActionIconVariant } from './type';
 import { calcOutdent, calcSize } from './utils';
 
-const resolveButtonType = (variant: ActionIconProps['variant']) => {
-  if (variant === 'filled') return 'fill' as const;
-  if (variant === 'outlined') return 'default' as const;
-  return 'text' as const;
-};
+const buttonVariant = {
+  borderless: 'ghost',
+  filled: 'secondary',
+  outlined: 'outline',
+} as const;
 
 const activeStyles = {
   borderless: styles.active,
@@ -131,7 +131,7 @@ export const ActionIconImpl = memo<ActionIconImplProps>(
         ref={ref as unknown as Ref<HTMLButtonElement>}
         size={resolveButtonSize(size)}
         tabIndex={disabled ? -1 : 0}
-        type={resolveButtonType(variant)}
+        variant={buttonVariant[variant]}
         stableData={toDataAttributes({
           active,
           danger,

@@ -1,4 +1,4 @@
-import { Button,Flexbox, toast  } from '@lobehub/ui';
+import { Button, Flexbox, toast } from '@lobehub/ui';
 import { StoryBook, useControls, useCreateStore } from '@lobehub/ui/storybook';
 import { Bell, Rocket, Sparkles, Trash2 } from 'lucide-react';
 
@@ -16,7 +16,7 @@ export default () => {
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
         <Button
           icon={Rocket}
-          type="primary"
+          variant="primary"
           onClick={() =>
             toast({
               actions: [

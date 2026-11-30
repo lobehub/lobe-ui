@@ -287,20 +287,13 @@ describe('Button', () => {
     expect(handleSubmit).not.toHaveBeenCalled();
   });
 
-  test('drops both the fill and the border for every ghost variant', () => {
+  test('drops both the fill and the border for a ghost button, red or not', () => {
     const transparent = new Set(['transparent', 'rgba(0, 0, 0, 0)']);
-    const variants: ButtonProps[] = [
-      {},
-      { type: 'primary' },
-      { danger: true },
-      { type: 'dashed' },
-      { danger: true, type: 'primary' },
-    ];
 
-    for (const variant of variants) {
+    for (const danger of [false, true]) {
       cleanup();
       renderButton(
-        <Button ghost {...variant}>
+        <Button danger={danger} variant={'ghost'}>
           Delete
         </Button>,
       );
@@ -312,53 +305,135 @@ describe('Button', () => {
     }
   });
 
-  test('leaves text and link buttons on their own variant when ghost is set', () => {
-    renderButton(
-      <Button ghost type={'link'}>
-        Docs
-      </Button>,
-    );
-
-    expect(getComputedStyle(screen.getByRole('button', { name: 'Docs' })).paddingInline).toBe(
-      '0px',
-    );
-  });
-
   test.each(['small', 'middle', 'large'] as const)(
-    'outdent on a text button cancels %s padding-inline',
+    'a %s text button carries no surface and no inline padding',
     (size) => {
       renderButton(
-        <Button outdent size={size} type={'text'}>
+        <Button size={size} variant={'text'}>
           Attach
         </Button>,
       );
 
       const style = getComputedStyle(screen.getByRole('button', { name: 'Attach' }));
 
-      expect(style.getPropertyValue('--button-padding-inline').trim()).toBe(
-        `${buttonPaddingInline[size]}px`,
-      );
-      expect(style.marginInlineStart.replaceAll(' ', '')).toBe(
-        'calc(var(--button-padding-inline)*-1)',
-      );
+      expect(style.paddingInline).toBe('0px');
+      expect(style.getPropertyValue('--button-padding-inline').trim()).toBe('0px');
+      expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      expect(style.color).toBe(cssVar.colorTextSecondary);
     },
   );
 
-  test('outdent="end" cancels padding on the end edge', () => {
+  test.each(['small', 'middle', 'large'] as const)(
+    'a %s ghost button keeps its padding for the hover wash',
+    (size) => {
+      renderButton(
+        <Button size={size} variant={'ghost'}>
+          Edit
+        </Button>,
+      );
+
+      const style = getComputedStyle(screen.getByRole('button', { name: 'Edit' }));
+
+      expect(style.getPropertyValue('--button-padding-inline').trim()).toBe(
+        `${buttonPaddingInline[size]}px`,
+      );
+      expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    },
+  );
+
+  // jsdom drops color-mix() declarations, so the fills are checked in the browser; here
+  // only the variant wiring is asserted.
+  test.each([
+    ['primary', false, 'variantPrimary'],
+    ['primary', true, 'dangerSolid'],
+    ['destructive', false, 'dangerSolid'],
+    ['secondary', false, 'variantFill'],
+    ['secondary', true, 'dangerFill'],
+    ['outline', false, 'variantDefault'],
+    ['outline', true, 'dangerOutlined'],
+    ['dashed', true, 'dangerOutlined'],
+    ['ghost', false, 'ghostDefault'],
+    ['ghost', true, 'ghostDanger'],
+    ['text', false, 'variantText'],
+    ['text', true, 'dangerInline'],
+    ['link', false, 'variantLink'],
+    ['link', true, 'dangerInline'],
+  ] as const)('variant="%s" danger=%s takes %s', (variant, danger, style) => {
     renderButton(
-      <Button outdent={'end'} type={'text'}>
-        Next
+      <Button danger={danger} variant={variant}>
+        Go
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Go' });
+
+    expect(button.className).toContain(buttonStyles[style].split(' ')[0]);
+    expect(button.dataset.variant).toBe(variant);
+    expect(button.dataset.danger).toBe(danger || variant === 'destructive' ? '' : undefined);
+  });
+
+  test('variant wins over the deprecated type and ghost', () => {
+    renderButton(
+      <Button ghost type={'fill'} variant={'outline'}>
+        Go
       </Button>,
     );
 
-    const style = getComputedStyle(screen.getByRole('button', { name: 'Next' }));
-
-    expect(style.marginInlineEnd.replaceAll(' ', '')).toBe('calc(var(--button-padding-inline)*-1)');
-    expect(style.marginInlineStart.replaceAll(' ', '')).not.toContain('--button-padding-inline');
+    expect(screen.getByRole('button', { name: 'Go' }).dataset.variant).toBe('outline');
   });
+
+  describe('deprecated type / ghost keep their look', () => {
+    test.each([
+      [{}, 'outline', 'variantDefault'],
+      [{ type: 'primary' }, 'primary', 'variantPrimary'],
+      [{ type: 'fill' }, 'secondary', 'variantFill'],
+      [{ type: 'dashed' }, 'dashed', 'variantDashed'],
+      [{ type: 'link' }, 'link', 'variantLink'],
+      [{ type: 'text' }, 'ghost', 'ghostDefault'],
+      [{ ghost: true }, 'ghost', 'ghostDefault'],
+      [{ ghost: true, type: 'primary' }, 'ghost', 'ghostPrimary'],
+      [{ ghost: true, type: 'link' }, 'link', 'variantLink'],
+      [{ danger: true, type: 'primary' }, 'primary', 'dangerSolid'],
+      [{ danger: true, type: 'text' }, 'ghost', 'ghostDanger'],
+    ] as [ButtonProps, string, keyof typeof buttonStyles][])('%o → %s', (props, variant, style) => {
+      renderButton(<Button {...props}>Go</Button>);
+      const button = screen.getByRole('button', { name: 'Go' });
+
+      expect(button.dataset.variant).toBe(variant);
+      expect(button.className).toContain(buttonStyles[style].split(' ')[0]);
+    });
+
+    test('type="text" keeps the hover-wash padding, which outdent still cancels', () => {
+      renderButton(
+        <Button outdent={'end'} size={'small'} type={'text'}>
+          Next
+        </Button>,
+      );
+
+      const button = screen.getByRole('button', { name: 'Next' });
+      const style = getComputedStyle(button);
+
+      expect(style.getPropertyValue('--button-padding-inline').trim()).toBe(
+        `${buttonPaddingInline.small}px`,
+      );
+      expect(button.className).toContain(buttonStyles.outdentEnd.split(' ')[0]);
+    });
+
+    test('outdent does nothing once the button sets a variant', () => {
+      renderButton(
+        <Button outdent type={'text'} variant={'text'}>
+          Next
+        </Button>,
+      );
+
+      expect(screen.getByRole('button', { name: 'Next' }).className).not.toContain(
+        buttonStyles.outdentStart.split(' ')[0],
+      );
+    });
+  });
+
   test('solid primary button shows its active fill while its popup is open', () => {
     renderButton(
-      <Button data-popup-open type={'primary'}>
+      <Button data-popup-open variant={'primary'}>
         Open
       </Button>,
     );
@@ -366,37 +441,6 @@ describe('Button', () => {
     const style = getComputedStyle(screen.getByRole('button', { name: 'Open' }));
 
     expect(style.backgroundColor).toBe(cssVar.colorPrimaryActive);
-  });
-
-  // jsdom drops color-mix() declarations, so the danger fills are checked in the browser;
-  // here only the variant wiring is asserted.
-  test('danger buttons take the tinted danger styles', () => {
-    renderButton(
-      <>
-        <Button danger type={'primary'}>
-          Solid
-        </Button>
-        <Button danger>Outlined</Button>
-        <Button danger type={'fill'}>
-          Fill
-        </Button>
-        <Button danger type={'text'}>
-          Text
-        </Button>
-        <Button danger ghost>
-          Ghost
-        </Button>
-      </>,
-    );
-
-    const classOf = (name: string) => screen.getByRole('button', { name }).className;
-    const firstClass = (key: keyof typeof buttonStyles) => buttonStyles[key].split(' ')[0];
-
-    expect(classOf('Solid')).toContain(firstClass('dangerSolid'));
-    expect(classOf('Outlined')).toContain(firstClass('dangerOutlined'));
-    expect(classOf('Fill')).toContain(firstClass('dangerFill'));
-    expect(classOf('Text')).toContain(firstClass('dangerText'));
-    expect(classOf('Ghost')).toContain(firstClass('ghostDanger'));
   });
 });
 

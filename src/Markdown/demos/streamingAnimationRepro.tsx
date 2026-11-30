@@ -305,7 +305,7 @@ export default () => {
           <Button
             disabled={running}
             key={key}
-            type={scenario === key ? 'primary' : 'default'}
+            variant={scenario === key ? 'primary' : 'outline'}
             onClick={() => setScenario(key)}
           >
             {SCENARIOS[key].label}
@@ -318,16 +318,19 @@ export default () => {
           <Button
             disabled={running}
             key={p}
-            type={preset === p ? 'primary' : 'default'}
+            variant={preset === p ? 'primary' : 'outline'}
             onClick={() => setPreset(p)}
           >
             preset: {p}
           </Button>
         ))}
-        <Button type={slowMotion ? 'primary' : 'default'} onClick={() => setSlowMotion((v) => !v)}>
+        <Button
+          variant={slowMotion ? 'primary' : 'outline'}
+          onClick={() => setSlowMotion((v) => !v)}
+        >
           slow-mo fade {slowMotion ? 'ON' : 'OFF'}
         </Button>
-        <Button type="primary" onClick={running ? stop : start}>
+        <Button variant="primary" onClick={running ? stop : start}>
           {running ? 'Stop' : 'Reproduce'}
         </Button>
       </Flexbox>

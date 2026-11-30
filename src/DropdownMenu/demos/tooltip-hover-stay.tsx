@@ -63,7 +63,7 @@ export default () => {
           ]}
           onOpenChange={(open) => setDropdownOpen(open)}
         >
-          <Button size="large" type="primary">
+          <Button size="large" variant="primary">
             Hover to Open
           </Button>
         </DropdownMenu>

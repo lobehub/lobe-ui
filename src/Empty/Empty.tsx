@@ -53,7 +53,7 @@ const Empty = memo<EmptyProps>(
       ) : (
         <Button
           disabled={action.disabled}
-          type="primary"
+          variant="primary"
           onClick={action.onClick as ButtonProps['onClick']}
         >
           {action.label}

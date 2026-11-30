@@ -13,4 +13,5 @@ export type {
   ButtonShape,
   ButtonSize,
   ButtonType,
+  ButtonVariant,
 } from './type';

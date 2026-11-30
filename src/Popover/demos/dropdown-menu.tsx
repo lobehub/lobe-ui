@@ -1,4 +1,4 @@
-import { ActionIcon, Button,cssVar, DropdownMenu, Flexbox, Popover, Tag  } from '@lobehub/ui';
+import { ActionIcon, Button, cssVar, DropdownMenu, Flexbox, Popover, Tag } from '@lobehub/ui';
 import { Folder, MoreHorizontal } from 'lucide-react';
 
 import { items } from '@/DropdownMenu/demos/data';
@@ -41,7 +41,7 @@ export default () => {
           </Flexbox>
         }
       >
-        <Button icon={<Folder size={16} />} size="large" type="primary">
+        <Button icon={<Folder size={16} />} size="large" variant="primary">
           Open Project Panel
         </Button>
       </Popover>

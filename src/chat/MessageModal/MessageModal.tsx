@@ -60,7 +60,7 @@ const MessageModal = memo<MessageModalProps>(
       >
         <Button
           className={chatMessageModalClasses('confirm')}
-          type="primary"
+          variant="primary"
           onClick={() => {
             setTyping(false);
             onChange?.(temporaryValue);

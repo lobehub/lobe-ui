@@ -84,7 +84,7 @@ export default () => {
   return (
     <StoryBook levaStore={store}>
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button icon={MapPin} type="primary" onClick={showToastAtPosition}>
+        <Button icon={MapPin} variant="primary" onClick={showToastAtPosition}>
           Show Toast at Position
         </Button>
         <Button onClick={showAllPositions}>Show All Positions</Button>

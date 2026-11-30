@@ -1,4 +1,4 @@
-import { Button,Flexbox, toast  } from '@lobehub/ui';
+import { Button, Flexbox, toast } from '@lobehub/ui';
 import { useRef } from 'react';
 
 export default () => {
@@ -15,7 +15,7 @@ export default () => {
 
   return (
     <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-      <Button type="primary" onClick={showNetworkError}>
+      <Button variant="primary" onClick={showNetworkError}>
         Retry failing request
       </Button>
       <Button onClick={() => toast.info('Another notification')}>Show another toast</Button>

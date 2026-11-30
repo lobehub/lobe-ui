@@ -1,4 +1,4 @@
-import { Button, cssVar, Flexbox, FloatingPanel,Text  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, FloatingPanel, Text } from '@lobehub/ui';
 import { MessageCirclePlus, Share2 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -25,7 +25,7 @@ const Demo = () => {
           </Flexbox>
           <Button
             icon={<MessageCirclePlus size={16} />}
-            type="primary"
+            variant="primary"
             onClick={() => setOpen(true)}
           >
             Open Panel
@@ -47,7 +47,7 @@ const Demo = () => {
         </Flexbox>
       </Flexbox>
       <FloatingPanel
-        actions={<Button icon={<Share2 size={14} />} size="small" type="text" />}
+        actions={<Button icon={<Share2 size={14} />} size="small" variant="ghost" />}
         footer={<Button block>Send follow up message</Button>}
         getContainer={false}
         maxHeight={420}

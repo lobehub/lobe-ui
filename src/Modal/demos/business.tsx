@@ -149,7 +149,7 @@ const ProfileSetupDemo = () => {
             Set a display name and avatar to personalize your workspace
           </Text>
         </Flexbox>
-        <Button size="small" type="primary" onClick={() => setOpen(true)}>
+        <Button size="small" variant="primary" onClick={() => setOpen(true)}>
           Set up
         </Button>
       </Flexbox>

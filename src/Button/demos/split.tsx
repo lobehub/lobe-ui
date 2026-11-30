@@ -1,4 +1,4 @@
-import { Flexbox, SplitButton  } from '@lobehub/ui';
+import { Flexbox, SplitButton } from '@lobehub/ui';
 import { CopyIcon, DownloadIcon, ShareIcon, Trash2Icon } from 'lucide-react';
 
 const primaryItems = [
@@ -37,7 +37,7 @@ export default () => (
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Type</span>
       <Flexbox horizontal gap={12} style={{ flexWrap: 'wrap' }}>
-        <SplitButton type="primary">
+        <SplitButton variant="primary">
           <SplitButton.Main onClick={() => console.info('save')}>Save</SplitButton.Main>
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>
@@ -47,7 +47,7 @@ export default () => (
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>
 
-        <SplitButton type="dashed">
+        <SplitButton variant="dashed">
           <SplitButton.Main onClick={() => console.info('save')}>Save</SplitButton.Main>
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>
@@ -57,7 +57,7 @@ export default () => (
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Danger</span>
       <Flexbox horizontal gap={12} style={{ flexWrap: 'wrap' }}>
-        <SplitButton danger type="primary">
+        <SplitButton variant="destructive">
           <SplitButton.Main onClick={() => console.info('delete')}>Delete</SplitButton.Main>
           <SplitButton.Menu items={dangerItems} />
         </SplitButton>
@@ -72,17 +72,17 @@ export default () => (
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Sizes</span>
       <Flexbox horizontal gap={12} style={{ alignItems: 'center', flexWrap: 'wrap' }}>
-        <SplitButton size="small" type="primary">
+        <SplitButton size="small" variant="primary">
           <SplitButton.Main>Save</SplitButton.Main>
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>
 
-        <SplitButton type="primary">
+        <SplitButton variant="primary">
           <SplitButton.Main>Save</SplitButton.Main>
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>
 
-        <SplitButton size="large" type="primary">
+        <SplitButton size="large" variant="primary">
           <SplitButton.Main>Save</SplitButton.Main>
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>
@@ -92,12 +92,12 @@ export default () => (
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>States</span>
       <Flexbox horizontal gap={12} style={{ flexWrap: 'wrap' }}>
-        <SplitButton disabled type="primary">
+        <SplitButton disabled variant="primary">
           <SplitButton.Main>Save</SplitButton.Main>
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>
 
-        <SplitButton loading type="primary">
+        <SplitButton loading variant="primary">
           <SplitButton.Main>Saving</SplitButton.Main>
           <SplitButton.Menu items={primaryItems} />
         </SplitButton>

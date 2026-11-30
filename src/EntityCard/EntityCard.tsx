@@ -35,11 +35,11 @@ const TAG_COLOR: Record<EntityCardBadgeColor, string | undefined> = {
   warning: 'warning',
 };
 
-const BUTTON_TYPE = {
-  ghost: 'text',
-  outline: 'default',
-  soft: 'fill',
-  solid: 'primary',
+const BUTTON_APPEARANCE = {
+  ghost: { variant: 'ghost' },
+  outline: { variant: 'outline' },
+  soft: { variant: 'secondary' },
+  solid: { variant: 'primary' },
 } as const;
 
 const a2uiButtonStyles = {
@@ -302,7 +302,7 @@ const EntityCard = memo<EntityCardProps>(
                     className={entityCardClasses('action')}
                     key={key}
                     size="small"
-                    type={BUTTON_TYPE[kind]}
+                    {...BUTTON_APPEARANCE[kind]}
                     onClick={(event: MouseEvent<HTMLElement>) => runAction(action, index, event)}
                   >
                     {action.label}

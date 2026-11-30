@@ -6,7 +6,7 @@ export default () => (
     actions={
       <>
         <Button>Export</Button>
-        <Button type="primary">Create</Button>
+        <Button variant="primary">Create</Button>
       </>
     }
   >

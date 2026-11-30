@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, Tooltip, TooltipGroup  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, Tooltip, TooltipGroup } from '@lobehub/ui';
 import { Info } from 'lucide-react';
 import { useState } from 'react';
 
@@ -45,7 +45,7 @@ export default () => {
           }
           onOpenChange={setPopoverOpen}
         >
-          <Button size="large" type="primary">
+          <Button size="large" variant="primary">
             Hover to Open
           </Button>
         </Popover>

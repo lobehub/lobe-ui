@@ -1,5 +1,5 @@
 import {
-Button, 
+  Button,
   cssVar,
   Flexbox,
   PopoverArrow,
@@ -9,7 +9,8 @@ Button,
   PopoverRoot,
   PopoverTriggerElement,
   PopoverViewport,
-  Tag} from '@lobehub/ui';
+  Tag,
+} from '@lobehub/ui';
 import { Blocks } from 'lucide-react';
 import { useState } from 'react';
 
@@ -20,7 +21,7 @@ export default () => {
     <Flexbox align="center" height={260} justify="center">
       <PopoverRoot open={open} onOpenChange={setOpen}>
         <PopoverTriggerElement>
-          <Button icon={<Blocks size={18} />} size="large" type="primary">
+          <Button icon={<Blocks size={18} />} size="large" variant="primary">
             {open ? 'Close' : 'Open'} Primitives
           </Button>
         </PopoverTriggerElement>

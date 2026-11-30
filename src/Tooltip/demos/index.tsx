@@ -15,7 +15,7 @@ export default () => {
   return (
     <StoryBook levaStore={store}>
       <Tooltip {...control}>
-        <Button type="primary">Tooltip</Button>
+        <Button variant="primary">Tooltip</Button>
       </Tooltip>
     </StoryBook>
   );

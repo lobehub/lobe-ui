@@ -68,7 +68,7 @@ export default () => {
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
         <Button
           icon={CheckCircle}
-          type="primary"
+          variant="primary"
           onClick={() =>
             showToast(
               'success',
@@ -99,7 +99,6 @@ export default () => {
         </Button>
         <Button
           icon={Bell}
-          type="default"
           onClick={() =>
             showToast('warning', 'Warning', 'Please review your settings before continuing.', Bell)
           }
@@ -145,7 +144,7 @@ export default () => {
         >
           Description Only
         </Button>
-        <Button type="text" onClick={() => toast.dismiss()}>
+        <Button variant="ghost" onClick={() => toast.dismiss()}>
           Dismiss All
         </Button>
       </Flexbox>

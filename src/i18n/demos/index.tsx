@@ -63,7 +63,7 @@ const LocalePreview = () => {
                   danger={key.includes('delete')}
                   key={key}
                   size="small"
-                  type={index === 0 ? 'primary' : 'default'}
+                  variant={index === 0 ? 'primary' : 'outline'}
                 >
                   {t(key as TranslationKey)}
                 </Button>

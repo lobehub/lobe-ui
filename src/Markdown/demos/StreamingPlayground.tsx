@@ -421,7 +421,7 @@ export const StreamingPlayground = ({ defaultShowProfiler = false }: StreamingPl
             <Button
               block
               loading={!isPaused && isStreaming}
-              type={'primary'}
+              variant={'primary'}
               onClick={restartStreaming}
             >
               {useReadableStream ? 'Start ReadableStream' : 'Restart Streaming'}
@@ -429,7 +429,7 @@ export const StreamingPlayground = ({ defaultShowProfiler = false }: StreamingPl
             <Button
               block
               disabled={!isStreaming}
-              type={isPaused ? 'default' : 'primary'}
+              variant={isPaused ? 'outline' : 'primary'}
               onClick={togglePause}
             >
               {isPaused ? 'Resume' : 'Pause'}

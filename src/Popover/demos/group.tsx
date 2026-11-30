@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, PopoverGroup, Tag  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, PopoverGroup, Tag } from '@lobehub/ui';
 import { BarChart3, LayoutDashboard, Sparkles } from 'lucide-react';
 
 const content = {
@@ -54,17 +54,17 @@ export default () => (
       }}
     >
       <Popover content={content.dashboard} placement="bottom" trigger="hover">
-        <Button icon={<LayoutDashboard size={16} />} type="text">
+        <Button icon={<LayoutDashboard size={16} />} variant="ghost">
           Dashboard
         </Button>
       </Popover>
       <Popover content={content.analytics} placement="bottom" trigger="hover">
-        <Button icon={<BarChart3 size={16} />} type="text">
+        <Button icon={<BarChart3 size={16} />} variant="ghost">
           Analytics
         </Button>
       </Popover>
       <Popover content={content.automation} placement="bottom" trigger="hover">
-        <Button icon={<Sparkles size={16} />} type="text">
+        <Button icon={<Sparkles size={16} />} variant="ghost">
           Automation
         </Button>
       </Popover>

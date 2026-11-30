@@ -50,7 +50,7 @@ export default () => {
           search: controls.keyword ? { placeholder: 'Search model' } : false,
         }}
         toolBarRender={() => [
-          <Button icon={Plus} key="new" type="primary">
+          <Button icon={Plus} key="new" variant="primary">
             New
           </Button>,
         ]}

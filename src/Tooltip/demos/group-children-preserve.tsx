@@ -1,4 +1,4 @@
-import { Button,Tooltip, TooltipGroup  } from '@lobehub/ui';
+import { Button, Tooltip, TooltipGroup } from '@lobehub/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Flexbox } from '@/Flex';
@@ -63,7 +63,7 @@ export default () => {
           <NeighborProbe onMount={handleMount} />
           <div style={{ display: hidden ? 'none' : 'block' }}>
             <Tooltip title="Hover me, then hide this trigger to force a group reset">
-              <Button type="primary">Hover me</Button>
+              <Button variant="primary">Hover me</Button>
             </Tooltip>
           </div>
         </Flexbox>

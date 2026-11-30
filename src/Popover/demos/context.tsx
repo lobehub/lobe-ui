@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, Tag, usePopoverContext  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, Tag, usePopoverContext } from '@lobehub/ui';
 import { Check, Code2 } from 'lucide-react';
 
 const Content = () => {
@@ -48,10 +48,10 @@ const Content = () => {
       </Flexbox>
 
       <Flexbox horizontal gap={8} justify="flex-end">
-        <Button size="small" type="text" onClick={close}>
+        <Button size="small" variant="ghost" onClick={close}>
           Cancel
         </Button>
-        <Button icon={<Check size={16} />} size="small" type="primary" onClick={close}>
+        <Button icon={<Check size={16} />} size="small" variant="primary" onClick={close}>
           Got it
         </Button>
       </Flexbox>
@@ -63,7 +63,7 @@ export default () => {
   return (
     <Flexbox align="center" justify="center" style={{ padding: 48 }}>
       <Popover content={<Content />} placement="bottom" trigger="click">
-        <Button icon={<Code2 size={18} />} size="large" type="primary">
+        <Button icon={<Code2 size={18} />} size="large" variant="primary">
           Show Context Demo
         </Button>
       </Popover>

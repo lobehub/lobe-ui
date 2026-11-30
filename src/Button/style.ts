@@ -219,10 +219,15 @@ export const styles = stylex.create({
     color: cssVar.colorText,
   },
 
+  // Text only: no surface in any state and no inline padding, so the label sits
+  // flush with neighbouring copy. Hover and press only darken the text. A button
+  // that needs a hover wash as its hit area is `ghost`.
   variantText: {
-    borderColor: 'transparent',
-    backgroundColor: { default: 'transparent', [hover]: cssVar.colorFillSecondary },
-    color: cssVar.colorText,
+    '--button-padding-inline': '0px',
+    'borderColor': 'transparent',
+    'paddingInline': 0,
+    'backgroundColor': 'transparent',
+    'color': { default: cssVar.colorTextSecondary, [hover]: cssVar.colorText },
   },
 
   variantLink: {
@@ -269,6 +274,11 @@ export const styles = stylex.create({
     color: cssVar.colorError,
   },
 
+  dangerInline: {
+    color: { default: cssVar.colorError, [hover]: errorHover },
+  },
+
+  /** @deprecated Unused since `text` lost its surface; kept for `buttonStyles.dangerText`. */
   dangerText: {
     backgroundColor: {
       [active]: error16,
@@ -276,10 +286,6 @@ export const styles = stylex.create({
       [hoverIdle]: error10,
     },
     color: cssVar.colorError,
-  },
-
-  dangerInline: {
-    color: { default: cssVar.colorError, [hover]: errorHover },
   },
 
   ghostDefault: {

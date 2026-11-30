@@ -64,7 +64,7 @@ export default () => {
   return (
     <Flexbox gap={12}>
       <Flexbox horizontal gap={8}>
-        <Button loading={isStreaming} type={'primary'} onClick={start}>
+        <Button loading={isStreaming} variant={'primary'} onClick={start}>
           {isStreaming ? 'Streaming…' : 'Restart streaming'}
         </Button>
         {isStreaming && (

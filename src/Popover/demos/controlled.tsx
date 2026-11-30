@@ -1,4 +1,4 @@
-import { ActionIcon, Button, cssVar, Flexbox, Input,Popover, Tag  } from '@lobehub/ui';
+import { ActionIcon, Button, cssVar, Flexbox, Input, Popover, Tag } from '@lobehub/ui';
 import { AlertTriangle, Check, Edit3, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 
@@ -48,7 +48,7 @@ export default () => {
                 <Button
                   icon={<Trash2 size={16} />}
                   size="small"
-                  type="primary"
+                  variant="primary"
                   onClick={() => {
                     setDeleteOpen(false);
                   }}
@@ -98,7 +98,7 @@ export default () => {
                 <Button
                   icon={<Check size={16} />}
                   size="small"
-                  type="primary"
+                  variant="primary"
                   onClick={() => setEditOpen(false)}
                 >
                   Save
@@ -131,7 +131,7 @@ export default () => {
         <Button
           icon={<Edit3 size={16} />}
           size="large"
-          type="text"
+          variant="ghost"
           onClick={() => setEditOpen(true)}
         >
           Edit Externally

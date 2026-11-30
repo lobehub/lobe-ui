@@ -1,17 +1,17 @@
-import { Button,Flexbox  } from '@lobehub/ui';
+import { Button, Flexbox } from '@lobehub/ui';
 
 export default () => (
   <Flexbox gap={20} padding={16}>
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Size</span>
       <Flexbox horizontal align="center" gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button size="small" type="primary">
+        <Button size="small" variant="primary">
           Small
         </Button>
-        <Button size="middle" type="primary">
+        <Button size="middle" variant="primary">
           Middle
         </Button>
-        <Button size="large" type="primary">
+        <Button size="large" variant="primary">
           Large
         </Button>
       </Flexbox>
@@ -25,10 +25,10 @@ export default () => (
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Shape</span>
       <Flexbox horizontal align="center" gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button shape="default" type="primary">
+        <Button shape="default" variant="primary">
           Default
         </Button>
-        <Button shape="round" type="primary">
+        <Button shape="round" variant="primary">
           Round
         </Button>
         <Button shape="round">Round</Button>
@@ -37,7 +37,7 @@ export default () => (
 
     <Flexbox gap={8}>
       <span style={{ fontSize: 12, opacity: 0.6 }}>Block</span>
-      <Button block type="primary">
+      <Button block variant="primary">
         Sign in
       </Button>
       <Button block>Continue with Google</Button>

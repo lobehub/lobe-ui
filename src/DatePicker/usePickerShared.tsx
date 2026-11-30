@@ -96,7 +96,7 @@ const PickerButton = (props: {
   children?: ReactNode;
   disabled?: boolean;
   onClick?: () => void;
-}) => <Button size="small" type="primary" {...props} />;
+}) => <Button size="small" variant="primary" {...props} />;
 
 const defaultClearIcon = <Icon icon={X} size={10} style={{ strokeWidth: 3 }} />;
 

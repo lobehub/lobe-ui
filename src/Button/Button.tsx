@@ -19,6 +19,7 @@ import { focusRing } from '@/styles/stylex/focusRing';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
 
+import { type ButtonAppearance, resolveButtonAppearance } from './appearance';
 import { buttonClasses } from './stable';
 import { styles } from './style';
 import type { ButtonOutdent, ButtonProps, ButtonType } from './type';
@@ -43,41 +44,30 @@ const resolveIconOnlySizeCls = (size: ButtonProps['size']) => {
   return styles.iconOnlyMiddle;
 };
 
-const resolveVariantCls = ({
-  danger,
-  ghost,
-  type,
-}: {
-  danger: boolean;
-  ghost: boolean;
-  type: NonNullable<ButtonProps['type']>;
-}) => {
-  // `text` and `link` already drop the surface, so `ghost` there would only cost them
-  // their own traits (link's zero inline padding).
-  if (ghost && type !== 'text' && type !== 'link') {
-    if (danger) return styles.ghostDanger;
-    if (type === 'primary') return styles.ghostPrimary;
-    return styles.ghostDefault;
-  }
-
-  switch (type) {
-    case 'primary': {
+const resolveVariantCls = ({ danger, primaryGhost, variant }: ButtonAppearance) => {
+  switch (variant) {
+    case 'primary':
+    case 'destructive': {
       return danger ? styles.dangerSolid : styles.variantPrimary;
     }
-    case 'dashed': {
-      return danger ? [styles.variantDashed, styles.dangerOutlined] : styles.variantDashed;
-    }
-    case 'fill': {
+    case 'secondary': {
       return danger ? styles.dangerFill : styles.variantFill;
     }
+    case 'dashed': {
+      return [styles.variantDashed, danger && styles.dangerOutlined];
+    }
+    case 'ghost': {
+      if (danger) return styles.ghostDanger;
+      return primaryGhost ? styles.ghostPrimary : styles.ghostDefault;
+    }
     case 'text': {
-      return danger ? [styles.variantText, styles.dangerText] : styles.variantText;
+      return [styles.variantText, danger && styles.dangerInline];
     }
     case 'link': {
-      return danger ? [styles.variantLink, styles.dangerInline] : styles.variantLink;
+      return [styles.variantLink, danger && styles.dangerInline];
     }
     default: {
-      return danger ? [styles.variantDefault, styles.dangerOutlined] : styles.variantDefault;
+      return [styles.variantDefault, danger && styles.dangerOutlined];
     }
   }
 };
@@ -102,10 +92,10 @@ const ButtonImpl = ({
   children,
   className,
   classNames,
-  danger = false,
+  danger,
   disabled,
   outdent,
-  ghost = false,
+  ghost,
   href,
   htmlType = 'button',
   icon,
@@ -118,7 +108,8 @@ const ButtonImpl = ({
   stableData,
   styles: userStyles,
   target,
-  type = 'default',
+  type,
+  variant,
   xstyle,
   ...rest
 }: ButtonImplProps) => {
@@ -148,7 +139,8 @@ const ButtonImpl = ({
 
   const isInteractionDisabled = disabled || loading;
   const sizeCls = resolveSizeCls(size);
-  const variantCls = resolveVariantCls({ danger, ghost, type });
+  const appearance = resolveButtonAppearance({ danger, ghost, type, variant });
+  const variantCls = resolveVariantCls(appearance);
   const shapeCls =
     shape === 'circle' ? styles.shapeCircle : shape === 'round' ? styles.shapeRound : undefined;
 
@@ -158,8 +150,9 @@ const ButtonImpl = ({
   const iconOnly = !hasChildren && !!renderIcon;
   const iconOnlySizeCls = iconOnly ? resolveIconOnlySizeCls(size) : undefined;
 
+  // `outdent` belongs to the deprecated `type="text"`, which keeps its padding as `ghost`.
   const outdentCls =
-    type === 'text' && outdent
+    type === 'text' && variant === undefined && outdent
       ? outdent === 'end'
         ? styles.outdentEnd
         : styles.outdentStart
@@ -181,8 +174,21 @@ const ButtonImpl = ({
     clsx(buttonClasses(), className),
   ).className;
 
+  // `type` / `ghost` are only echoed while a call site is still on them, so selectors on them
+  // keep matching until that call site migrates to `variant`.
   const dataAttributes =
-    stableData ?? toDataAttributes({ block, danger, ghost, loading, shape, size, type });
+    stableData ??
+    toDataAttributes({
+      block,
+      danger: appearance.danger,
+      ghost,
+      loading,
+      shape,
+      size,
+      // The old default too, so `[data-type="default"]` keeps matching an unmigrated button.
+      type: type ?? (variant === undefined ? 'default' : undefined),
+      variant: appearance.variant,
+    });
 
   const spinnerNode = (
     <span

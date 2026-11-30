@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, Tag, Text  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, Tag, Text } from '@lobehub/ui';
 import { MousePointerClick, Move, Pointer } from 'lucide-react';
 import { type ElementType, useState } from 'react';
 
@@ -50,7 +50,7 @@ export default () => {
           }
           onOpenChange={setHoverOpen}
         >
-          <Button size="large" type="primary" onClick={() => setClickCount((n) => n + 1)}>
+          <Button size="large" variant="primary" onClick={() => setClickCount((n) => n + 1)}>
             Hover then click me
           </Button>
         </Popover>

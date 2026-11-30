@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, Tooltip  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, Tooltip } from '@lobehub/ui';
 import { Info, Sparkles } from 'lucide-react';
 
 export default () => {
@@ -23,7 +23,7 @@ export default () => {
                 </Button>
               </Tooltip>
               <Tooltip title="Explore advanced options and settings">
-                <Button icon={<Sparkles size={16} />} size="small" type="primary">
+                <Button icon={<Sparkles size={16} />} size="small" variant="primary">
                   Learn More
                 </Button>
               </Tooltip>
@@ -31,7 +31,7 @@ export default () => {
           </Flexbox>
         }
       >
-        <Button size="large" type="primary">
+        <Button size="large" variant="primary">
           Click to Open
         </Button>
       </Popover>

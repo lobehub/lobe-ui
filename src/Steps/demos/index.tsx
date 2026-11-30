@@ -1,4 +1,4 @@
-import { Button, Flexbox, Steps  } from '@lobehub/ui';
+import { Button, Flexbox, Steps } from '@lobehub/ui';
 import { ChartLineIcon, PencilRulerIcon, ShieldIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -16,7 +16,11 @@ export default () => {
           <Button disabled={current === 0} onClick={() => setCurrent(current - 1)}>
             Back
           </Button>
-          <Button disabled={current === 2} type="primary" onClick={() => setCurrent(current + 1)}>
+          <Button
+            disabled={current === 2}
+            variant="primary"
+            onClick={() => setCurrent(current + 1)}
+          >
             Next
           </Button>
         </Flexbox>

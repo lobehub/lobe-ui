@@ -1,4 +1,4 @@
-import { Button,Flexbox, toast  } from '@lobehub/ui';
+import { Button, Flexbox, toast } from '@lobehub/ui';
 import { StoryBook, useControls, useCreateStore } from '@lobehub/ui/storybook';
 import { CheckCircle, CloudDownload, Database, RefreshCw, XCircle } from 'lucide-react';
 
@@ -97,7 +97,7 @@ export default () => {
   return (
     <StoryBook levaStore={store}>
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button icon={CheckCircle} type="primary" onClick={handlePromiseSuccess}>
+        <Button icon={CheckCircle} variant="primary" onClick={handlePromiseSuccess}>
           Promise Success
         </Button>
         <Button danger icon={XCircle} onClick={handlePromiseError}>
