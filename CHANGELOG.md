@@ -2,6 +2,31 @@
 
 # Changelog
 
+## [Version&nbsp;6.27.0](https://github.com/lobehub/lobe-ui/compare/v6.26.1...v6.27.0)
+
+<sup>Released on **2026-11-30**</sup>
+
+#### ✨ Features
+
+- **button**: Shadcn-style variant, with text-only text; deprecate type and ghost.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **button**: Shadcn-style variant, with text-only text; deprecate type and ghost, closes [#828](https://github.com/lobehub/lobe-ui/issues/828) ([eb40ec1](https://github.com/lobehub/lobe-ui/commit/eb40ec1))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.26.1](https://github.com/lobehub/lobe-ui/compare/v6.26.0...v6.26.1)
 
 <sup>Released on **2026-11-28**</sup>
