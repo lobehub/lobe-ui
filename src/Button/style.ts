@@ -329,6 +329,16 @@ export const styles = stylex.create({
     color: { default: cssVar.colorError, [hover]: errorHover },
   },
 
+  /** @deprecated Unused since `text` lost its surface; kept for `buttonStyles.dangerText`. */
+  dangerText: {
+    backgroundColor: {
+      [active]: error16,
+      default: 'transparent',
+      [hoverIdle]: error10,
+    },
+    color: cssVar.colorError,
+  },
+
   ghostDefault: {
     borderColor: 'transparent',
     backgroundColor: {
@@ -509,6 +519,7 @@ export const buttonStyles = {
   dangerOutlined: stylex.props(styles.dangerOutlined).className ?? '',
   dangerSolid: stylex.props(styles.dangerSolid).className ?? '',
   dangerFill: stylex.props(styles.dangerFill).className ?? '',
+  dangerText: stylex.props(styles.dangerText).className ?? '',
   dangerInline: stylex.props(styles.dangerInline).className ?? '',
   ghostDefault: stylex.props(styles.ghostDefault).className ?? '',
   ghostPrimary: stylex.props(styles.ghostPrimary).className ?? '',
