@@ -3,13 +3,13 @@ import type { Expression, File, JSXAttribute, JSXOpeningElement, Node } from '@b
 import { namedImports, walk } from '../../ast';
 import type { Transform } from '../../transform';
 
-type Variant = 'solid' | 'filled' | 'outlined' | 'dashed' | 'borderless' | 'text' | 'link';
-type Color = 'default' | 'primary' | 'danger';
+type Variant =
+  'primary' | 'secondary' | 'outline' | 'dashed' | 'ghost' | 'text' | 'link' | 'destructive';
 
 /** A static value, or a `test ? a : b` choice between two of them. */
 type Choice<T> = { test: string; whenFalse: Choice<T>; whenTrue: Choice<T> } | { value: T };
 
-export const DEPRECATED_BUTTON_PROPS = new Set<string>(['type', 'ghost', 'danger']);
+export const DEPRECATED_BUTTON_PROPS = new Set<string>(['type', 'ghost']);
 const TYPES = new Set(['default', 'primary', 'dashed', 'fill', 'link', 'text']);
 
 export type SourceFilter = (source: string) => boolean;
@@ -141,15 +141,15 @@ const simplify = <T>(choice: Choice<T>): Choice<T> => {
 };
 
 // Mirrors `resolveButtonAppearance` in @lobehub/ui: the old `text` and `ghost` looks are
-// `borderless`; a `text` button lined up with copy through `outdent` becomes `text`.
+// `ghost`; a `text` button lined up with copy through `outdent` becomes `text`.
 const legacyVariant = (type: string, ghost: boolean, outdent: boolean): Variant => {
   if (type === 'link') return 'link';
-  if (type === 'text') return outdent ? 'text' : 'borderless';
-  if (ghost) return 'borderless';
-  if (type === 'primary') return 'solid';
+  if (type === 'text') return outdent ? 'text' : 'ghost';
+  if (ghost) return 'ghost';
+  if (type === 'primary') return 'primary';
   if (type === 'dashed') return 'dashed';
-  if (type === 'fill') return 'filled';
-  return 'outlined';
+  if (type === 'fill') return 'secondary';
+  return 'outline';
 };
 
 const render = <T extends string>(choice: Choice<T>, quote: string): string => {
@@ -190,10 +190,10 @@ export const createButtonVariant =
         const name = attributeName(item);
         if (name) attributes.set(name, item as JSXAttribute);
       }
-      // Already on the new API, or nothing to move: leave it for the report.
-      if (attributes.has('variant') || attributes.has('color')) return;
-      // A spread may carry `type` / `ghost` / `danger` too, and an explicit `color` would
-      // override a spread `danger`: leave it for the report.
+      // Already on the new API: leave it for the report.
+      if (attributes.has('variant')) return;
+      // A spread may carry `type` / `ghost` too, and an explicit `variant` would override a
+      // spread `type`: leave it for the report.
       if (
         node.attributes.some((item) => item.type === 'JSXSpreadAttribute' && !isStyleSpread(item))
       )
@@ -215,37 +215,29 @@ export const createButtonVariant =
         type = parsed;
       }
       const ghost = parseFlag(attributes.get('ghost'), code);
-      const danger = parseFlag(attributes.get('danger'), code);
       const outdent = parseFlag(attributes.get('outdent'), code);
-      // Only a static `outdent` can decide between `text` and `borderless`.
+      // Only a static `outdent` can decide between `text` and `ghost`.
       if (!('value' in outdent)) return;
-
-      const variant = simplify(
+      let variant = simplify(
         map(type, (t) =>
           map(ghost, (g): Choice<Variant> => ({ value: legacyVariant(t, g, outdent.value) })),
         ),
       );
-      const color = simplify(
-        map(danger, (d) =>
-          d
-            ? { value: 'danger' as Color }
-            : map(type, (t): Choice<Color> => ({ value: t === 'primary' ? 'primary' : 'default' })),
-        ),
-      );
+      // `danger` stays as it is, except that an always-red `primary` is `destructive`.
+      const danger = parseFlag(attributes.get('danger'), code);
+      const dropDanger =
+        'value' in danger && danger.value && 'value' in variant && variant.value === 'primary';
+      if (dropDanger) variant = { value: 'destructive' };
 
       const braces = typeAttribute ? typeAttribute.value?.type !== 'StringLiteral' : preferBraces;
-      const replacement = [
-        attribute('variant', variant, 'outlined', braces),
-        attribute('color', color, 'default', braces),
-      ]
-        .filter(Boolean)
-        .join(' ');
+      const replacement = attribute('variant', variant, 'outline', braces) ?? '';
 
       // `outdent` is only typed next to `type="text"`, so it goes with it.
       const isText = 'value' in type && type.value === 'text';
       const removed = node.attributes.filter((item) => {
         const name = attributeName(item);
         if (name === 'outdent') return isText;
+        if (name === 'danger') return dropDanger;
         return name !== undefined && DEPRECATED_BUTTON_PROPS.has(name);
       });
 

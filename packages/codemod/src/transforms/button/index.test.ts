@@ -13,24 +13,29 @@ const run = (jsx: string) =>
 
 describe('buttonVariant', () => {
   it.each([
-    [`<Button type={'primary'} />`, `<Button variant={'solid'} color={'primary'} />`],
-    [`<Button type="primary" />`, `<Button variant="solid" color="primary" />`],
-    [`<Button type={'fill'} />`, `<Button variant={'filled'} />`],
+    [`<Button type={'primary'} />`, `<Button variant={'primary'} />`],
+    [`<Button type="primary" />`, `<Button variant="primary" />`],
+    [`<Button type={'fill'} />`, `<Button variant={'secondary'} />`],
     [`<Button type={'dashed'} />`, `<Button variant={'dashed'} />`],
     [`<Button type={'link'} />`, `<Button variant={'link'} />`],
     [`<Button type={'default'} size={'small'} />`, `<Button size={'small'} />`],
-    [`<Button type={'text'} />`, `<Button variant={'borderless'} />`],
-    [`<Button ghost />`, `<Button variant={'borderless'} />`],
-    [`<Button ghost type={'primary'} />`, `<Button variant={'borderless'} color={'primary'} />`],
-    [`<Button ghost type={'text'} />`, `<Button variant={'borderless'} />`],
-    [`<Button ghost={false} type={'fill'} />`, `<Button variant={'filled'} />`],
-    [`<Button danger />`, `<Button color={'danger'} />`],
-    [`<Button danger type={'primary'} />`, `<Button variant={'solid'} color={'danger'} />`],
-    [`<Button danger ghost />`, `<Button variant={'borderless'} color={'danger'} />`],
-    [`<Button danger type={'text'} />`, `<Button variant={'borderless'} color={'danger'} />`],
-    [`<Button danger={false} type={'link'} />`, `<Button variant={'link'} />`],
+    [`<Button type={'text'} />`, `<Button variant={'ghost'} />`],
+    [`<Button ghost />`, `<Button variant={'ghost'} />`],
+    [`<Button ghost type={'primary'} />`, `<Button variant={'ghost'} />`],
+    [`<Button ghost type={'text'} />`, `<Button variant={'ghost'} />`],
+    [`<Button ghost={false} type={'fill'} />`, `<Button variant={'secondary'} />`],
+    [`<Button danger type={'primary'} />`, `<Button variant={'destructive'} />`],
+    [`<Button danger ghost />`, `<Button danger variant={'ghost'} />`],
+    [`<Button danger type={'text'} />`, `<Button danger variant={'ghost'} />`],
+    [`<Button danger={false} type={'link'} />`, `<Button danger={false} variant={'link'} />`],
   ])('%s', (input, output) => {
     expect(run(input)).toBe(output);
+  });
+
+  it('leaves danger alone when there is nothing deprecated', () => {
+    expect(
+      applyTransforms(`${IMPORT}const a = <Button danger />;`, 'a.tsx', [buttonVariant]).changed,
+    ).toBe(false);
   });
 
   it('turns a text button lined up with copy into the surface-free text variant', () => {
@@ -38,28 +43,29 @@ describe('buttonVariant', () => {
       `<Button variant={'text'} size={'small'} />`,
     );
     expect(run(`<Button danger outdent={'end'} type={'text'} />`)).toBe(
-      `<Button variant={'text'} color={'danger'} />`,
+      `<Button danger variant={'text'} />`,
     );
   });
 
   it('keeps conditional values as ternaries', () => {
     expect(run(`<Button type={active ? 'primary' : 'default'} />`)).toBe(
-      `<Button variant={active ? 'solid' : 'outlined'} color={active ? 'primary' : 'default'} />`,
+      `<Button variant={active ? 'primary' : 'outline'} />`,
     );
     expect(run(`<Button type={a.b ? 'text' : undefined} />`)).toBe(
-      `<Button variant={a.b ? 'borderless' : 'outlined'} />`,
-    );
-    expect(run(`<Button danger={isDanger} type={'text'} />`)).toBe(
-      `<Button variant={'borderless'} color={isDanger ? 'danger' : 'default'} />`,
+      `<Button variant={a.b ? 'ghost' : 'outline'} />`,
     );
     expect(run(`<Button danger={item.danger} type={'primary'} />`)).toBe(
-      `<Button variant={'solid'} color={item.danger ? 'danger' : 'primary'} />`,
+      `<Button danger={item.danger} variant={'primary'} />`,
     );
-    expect(run(`<Button ghost={!disabled} type={'primary'} />`)).toBe(
-      `<Button variant={!disabled ? 'borderless' : 'solid'} color={'primary'} />`,
+    expect(run(`<Button ghost={!disabled} type={'fill'} />`)).toBe(
+      `<Button variant={!disabled ? 'ghost' : 'secondary'} />`,
     );
     expect(run(`<Button type={a && b ? 'primary' : 'text'} />`)).toBe(
-      `<Button variant={(a && b) ? 'solid' : 'borderless'} color={(a && b) ? 'primary' : 'default'} />`,
+      `<Button variant={(a && b) ? 'primary' : 'ghost'} />`,
+    );
+    // Only an always-primary button becomes destructive; a ternary keeps `danger`.
+    expect(run(`<Button danger type={on ? 'primary' : 'default'} />`)).toBe(
+      `<Button danger variant={on ? 'primary' : 'outline'} />`,
     );
   });
 
@@ -79,9 +85,9 @@ describe('buttonVariant', () => {
       ),
     ).toBe(
       [
-        `<SplitButton variant={'solid'} color={'danger'}>`,
+        `<SplitButton variant={'destructive'}>`,
         `  <SplitButton.Main`,
-        `    variant={'borderless'}`,
+        `    variant={'ghost'}`,
         `    onClick={save}`,
         `  >`,
         `    Save`,
@@ -98,7 +104,7 @@ describe('buttonVariant', () => {
       `const a = <><LobeButton type={'text'} /><Button type={'text'} /></>;`,
     ].join('\n');
     expect(applyTransforms(code, 'a.tsx', [buttonVariant]).code).toContain(
-      `<LobeButton variant={'borderless'} /><Button type={'text'} />`,
+      `<LobeButton variant={'ghost'} /><Button type={'text'} />`,
     );
   });
 
@@ -109,14 +115,14 @@ describe('buttonVariant', () => {
         'a.tsx',
         [buttonVariant],
       ).code,
-    ).toContain(`<Button variant="borderless" size="small" />`);
+    ).toContain(`<Button variant="ghost" size="small" />`);
   });
 
   it('reports what it cannot rewrite', () => {
     const code = [
       IMPORT,
       `const a = <Button type={kind} />;`,
-      `const b = <Button danger variant={'text'} />;`,
+      `const b = <Button ghost variant={'text'} />;`,
       `const c = <Button outdent={inline} type={'text'} />;`,
       `const d = <Button type={'text'} />;`,
       `const e = <Button type={'primary'} {...okButtonProps} />;`,
@@ -124,7 +130,7 @@ describe('buttonVariant', () => {
     const result = applyTransforms(code, 'a.tsx', [buttonVariant]).code;
 
     expect(result).toContain(`<Button type={kind} />`);
-    expect(result).toContain(`<Button variant={'borderless'} />`);
+    expect(result).toContain(`<Button variant={'ghost'} />`);
     expect(result).toContain(`<Button type={'primary'} {...okButtonProps} />`);
     expect(collectReport(result, 'a.tsx', buttonRules).map((item) => item.line)).toEqual([
       3, 4, 5, 7,
@@ -133,7 +139,7 @@ describe('buttonVariant', () => {
 
   it('rewrites past a stylex.props spread, which carries no Button props', () => {
     expect(run(`<Button type={'primary'} {...stylex.props(styles.send)} onClick={send} />`)).toBe(
-      `<Button variant={'solid'} color={'primary'} {...stylex.props(styles.send)} onClick={send} />`,
+      `<Button variant={'primary'} {...stylex.props(styles.send)} onClick={send} />`,
     );
   });
 

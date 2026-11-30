@@ -14,9 +14,9 @@ export const leftoverButtonProps: Rule = ({ ast, report }) => {
       const { name } = attribute.name;
       if (!DEPRECATED_BUTTON_PROPS.has(name)) continue;
       report(attribute, {
-        anchor: 'migrating-from-type-ghost-and-danger',
+        anchor: 'migrating-from-type-and-ghost',
         message:
-          'Move `type` / `ghost` / `danger` to `variant` / `color` by hand: the value is not a static string or a ternary of them, `outdent` is dynamic, the element already sets `variant` / `color`, or it spreads props that may carry them (an explicit `color` would override a spread `danger`).',
+          'Move `type` / `ghost` to `variant` by hand: the value is not a static string or a ternary of them, `outdent` is dynamic, the element already sets `variant`, or it spreads props that may carry them (an explicit `variant` would override a spread `type`).',
         rule: 'B1',
       });
     }

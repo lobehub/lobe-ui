@@ -9,7 +9,7 @@ import { MIGRATION_SETS, type MigrationId } from './sets';
 const USAGE = `Usage: lobe-ui-codemod <v6|button> [paths...] [--dry] [--report <file>] [--json]
 
   v6         upgrade from @lobehub/ui 5.x
-  button     move Button type / ghost / danger to variant / color (6.27+)
+  button     move Button type / ghost to variant (6.27+)
   paths      files or directories to migrate (default: src)
   --dry      preview source changes and save a patch (reports are still written)
   --report   custom Markdown path; JSON and patch use the same basename

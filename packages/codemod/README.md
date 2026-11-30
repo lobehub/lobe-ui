@@ -23,20 +23,19 @@ Every run saves `report.md` and `report.json` in a fresh `.lobe-ui-codemod/v6-*/
 npx --registry=https://registry.npmjs.org @lobehub/ui-codemod@latest button . --dry
 ```
 
-Moves `Button`, `SplitButton` and `SplitButton.Main` (named imports from `@lobehub/ui`) from the deprecated `type` / `ghost` / `danger` to `variant` / `color` (`@lobehub/ui` 6.27+), keeping each button's look:
+Moves `Button`, `SplitButton` and `SplitButton.Main` (named imports from `@lobehub/ui`) from the deprecated `type` / `ghost` to `variant` (`@lobehub/ui` 6.27+), keeping each button's look:
 
-| Before                 | After                                  |
-| ---------------------- | -------------------------------------- |
-| `type="primary"`       | `variant="solid" color="primary"`      |
-| `type="default"`       | (removed: `outlined` is the default)   |
-| `type="fill"`          | `variant="filled"`                     |
-| `type="text"`          | `variant="borderless"`                 |
-| `type="text" outdent`  | `variant="text"`                       |
-| `ghost`                | `variant="borderless"`                 |
-| `ghost type="primary"` | `variant="borderless" color="primary"` |
-| `danger`               | `color="danger"`                       |
+| Before                     | After                               |
+| -------------------------- | ----------------------------------- |
+| `type="primary"`           | `variant="primary"`                 |
+| `type="primary" danger`    | `variant="destructive"`             |
+| `type="default"`           | (removed: `outline` is the default) |
+| `type="fill"`              | `variant="secondary"`               |
+| `type="dashed"` / `"link"` | `variant="dashed"` / `"link"`       |
+| `type="text"`, `ghost`     | `variant="ghost"`                   |
+| `type="text" outdent`      | `variant="text"`                    |
 
-Static values and ternaries of them are rewritten (`danger={x}` becomes `color={x ? 'danger' : 'default'}`). An element that spreads props (other than `{...stylex.props(...)}`), reads `type` from a variable, has a dynamic `outdent` or already sets `variant` / `color` is reported as **B1** instead: a spread `danger` would lose to an explicit `color`. Props objects such as `okButtonProps` and wrapper components are not rewritten; TypeScript marks the deprecated props. The `v6` options apply; reports go to `.lobe-ui-codemod/button-*/`. Run your linter afterwards to sort the new props.
+`danger` is not deprecated and stays on every other variant. Static values and ternaries of them are rewritten. `ghost type="primary"` becomes `ghost` and loses its primary text color. An element that spreads props (other than `{...stylex.props(...)}`), reads `type` from a variable, has a dynamic `outdent` or already sets `variant` is reported as **B1** instead, because an explicit `variant` would override a spread `type`. Props objects such as `okButtonProps` and wrapper components are not rewritten; TypeScript marks the deprecated props. The `v6` options apply; reports go to `.lobe-ui-codemod/button-*/`. Run your linter afterwards to sort the new props.
 
 ## For coding agents
 

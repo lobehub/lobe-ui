@@ -114,13 +114,13 @@ export const collectReport = (
 
 export const BUTTON_NEXT_STEPS: NextStep[] = [
   {
-    anchor: `${BUTTON_DOCS_URL}#migrating-from-type-ghost-and-danger`,
+    anchor: `${BUTTON_DOCS_URL}#migrating-from-type-and-ghost`,
     message:
-      'Finish each reported Button and parse error. Only JSX on `Button` / `SplitButton` / `SplitButton.Main` imported by name from `@lobehub/ui` is rewritten: search wrapper components, prop spreads and props objects (such as `okButtonProps`) for `type` / `ghost` / `danger` by hand; TypeScript marks the deprecated props.',
+      'Finish each reported Button and parse error. Only JSX on `Button` / `SplitButton` / `SplitButton.Main` imported by name from `@lobehub/ui` is rewritten: search wrapper components, prop spreads and props objects (such as `okButtonProps`) for `type` / `ghost` by hand; TypeScript marks the deprecated props.',
   },
   {
-    anchor: `${BUTTON_DOCS_URL}#migrating-from-type-ghost-and-danger`,
+    anchor: `${BUTTON_DOCS_URL}#migrating-from-type-and-ghost`,
     message:
-      'Run type-check, lint (it reorders the new props) and the related tests. The rewrite keeps every button as it looked, except `type="text"` with `outdent`, which becomes the surface-free `variant="text"`: check those in light and dark.',
+      'Run type-check, lint (it reorders the new props) and the related tests. The rewrite keeps every button as it looked, except `type="text"` with `outdent`, which becomes the surface-free `variant="text"`, and `ghost type="primary"`, which loses its primary text color: check those in light and dark.',
   },
 ];

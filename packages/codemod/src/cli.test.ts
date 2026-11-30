@@ -93,9 +93,7 @@ describe('cli', () => {
     expect(report.changed).toEqual(['b.tsx']);
     expect(report.items.map((item: { rule: string; line: number }) => item.rule)).toEqual(['B1']);
     expect(report.artifacts.json).toContain(`${path.sep}button-`);
-    expect(readFileSync(path.join(dir, 'b.tsx'), 'utf8')).toContain(
-      `<Button variant={'borderless'} />`,
-    );
+    expect(readFileSync(path.join(dir, 'b.tsx'), 'utf8')).toContain(`<Button variant={'ghost'} />`);
     expect(readFileSync(path.join(dir, 'a.ts'), 'utf8')).toContain('antd-style');
     expect(readFileSync(report.artifacts.markdown, 'utf8')).toContain(
       '# @lobehub/ui Button variant migration report',
