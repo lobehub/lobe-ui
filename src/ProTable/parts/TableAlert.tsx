@@ -43,7 +43,7 @@ const TableAlert = <T,>({
     optionRender === false ? null : optionRender ? (
       optionRender(props)
     ) : (
-      <Button size="small" type="link" onClick={onClear}>
+      <Button size="small" variant="link" onClick={onClear}>
         {locale.alertClear}
       </Button>
     );

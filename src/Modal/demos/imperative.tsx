@@ -1,4 +1,12 @@
-import { Button, createModalSystem, cssVar, Flexbox, Tag, Text, useModalContext  } from '@lobehub/ui';
+import {
+  Button,
+  createModalSystem,
+  cssVar,
+  Flexbox,
+  Tag,
+  Text,
+  useModalContext,
+} from '@lobehub/ui';
 import { CheckCircle, Loader2, XCircle } from 'lucide-react';
 import { useState } from 'react';
 
@@ -42,7 +50,7 @@ const TaskModalContent = () => {
         <Button icon={<XCircle size={14} />} onClick={close}>
           Dismiss
         </Button>
-        <Button type="primary" onClick={close}>
+        <Button color="primary" variant="solid" onClick={close}>
           View Report
         </Button>
       </Flexbox>
@@ -107,7 +115,7 @@ export default () => {
           </Text>
         </Flexbox>
         <Tag>Imperative</Tag>
-        <Button disabled={running} size="small" type="primary" onClick={handleRun}>
+        <Button color="primary" disabled={running} size="small" variant="solid" onClick={handleRun}>
           Run
         </Button>
       </Flexbox>

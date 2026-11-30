@@ -1,4 +1,12 @@
-import { Button, confirmModal, createModal, Flexbox, ModalHost, Text, useModalContext  } from '@lobehub/ui';
+import {
+  Button,
+  confirmModal,
+  createModal,
+  Flexbox,
+  ModalHost,
+  Text,
+  useModalContext,
+} from '@lobehub/ui';
 
 const NestedBody = () => {
   const { close } = useModalContext();
@@ -25,7 +33,7 @@ const NestedBody = () => {
       </Text>
       <Flexbox horizontal gap={8} justify="flex-end">
         <Button onClick={close}>Cancel</Button>
-        <Button danger type="primary" onClick={openConfirm}>
+        <Button color="danger" variant="solid" onClick={openConfirm}>
           Discard…
         </Button>
       </Flexbox>
@@ -50,7 +58,7 @@ export default () => (
           createModal → confirmModal — verify overlay order
         </Text>
       </Flexbox>
-      <Button type="primary" onClick={openParent}>
+      <Button color="primary" variant="solid" onClick={openParent}>
         Open
       </Button>
     </Flexbox>

@@ -221,10 +221,10 @@ const FilterPanel = <T,>({
     <>
       {body}
       <div className={clsx(sx(styles.filterButtons), `${FILTER_CLS}-dropdown-btns`)}>
-        <Button disabled={resetDisabled} size="small" type="link" onClick={() => onReset()}>
+        <Button disabled={resetDisabled} size="small" variant="link" onClick={() => onReset()}>
           {locale.filterReset}
         </Button>
-        <Button size="small" type="primary" onClick={onConfirm}>
+        <Button color="primary" size="small" variant="solid" onClick={onConfirm}>
           {locale.filterConfirm}
         </Button>
       </div>

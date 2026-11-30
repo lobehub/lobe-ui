@@ -48,10 +48,16 @@ const Content = () => {
       </Flexbox>
 
       <Flexbox horizontal gap={8} justify="flex-end">
-        <Button ghost size="small" onClick={close}>
+        <Button size="small" variant="borderless" onClick={close}>
           Cancel
         </Button>
-        <Button icon={<Check size={16} />} size="small" type="primary" onClick={close}>
+        <Button
+          color="primary"
+          icon={<Check size={16} />}
+          size="small"
+          variant="solid"
+          onClick={close}
+        >
           Got it
         </Button>
       </Flexbox>
@@ -63,7 +69,7 @@ export default () => {
   return (
     <Flexbox align="center" justify="center" style={{ padding: 48 }}>
       <Popover content={<Content />} placement="bottom" trigger="click">
-        <Button icon={<Code2 size={18} />} size="large" type="primary">
+        <Button color="primary" icon={<Code2 size={18} />} size="large" variant="solid">
           Show Context Demo
         </Button>
       </Popover>

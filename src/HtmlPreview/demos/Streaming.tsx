@@ -47,11 +47,11 @@ export default () => {
     <Flexbox gap={12} style={{ width: '100%' }}>
       <Flexbox horizontal align={'center'} gap={8} justify={'space-between'} wrap={'wrap'}>
         <Flexbox horizontal gap={8}>
-          <Button loading={isStreaming} type={'primary'} onClick={start}>
+          <Button color={'primary'} loading={isStreaming} variant={'solid'} onClick={start}>
             {isStreaming ? 'Streaming…' : 'Restart streaming'}
           </Button>
           {isStreaming && (
-            <Button danger onClick={stop}>
+            <Button color={'danger'} onClick={stop}>
               Stop
             </Button>
           )}

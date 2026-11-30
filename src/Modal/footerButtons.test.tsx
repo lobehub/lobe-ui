@@ -25,7 +25,7 @@ describe('modal footer: variant', () => {
     expect(
       screen
         .getByRole('button', { name: 'OK' })
-        .closest('[data-variant]')
+        .parentElement?.closest('[data-variant]')
         ?.getAttribute('data-variant'),
     ).toBe('filled');
 
@@ -37,7 +37,7 @@ describe('modal footer: variant', () => {
     expect(
       screen
         .getByRole('button', { name: 'OK' })
-        .closest('[data-variant]')
+        .parentElement?.closest('[data-variant]')
         ?.getAttribute('data-variant'),
     ).toBe('borderless');
   });
@@ -54,8 +54,8 @@ describe('modal footer: variant', () => {
     });
 
     expect(
-      (await screen.findByRole('button', { name: 'OK' }))
-        .closest('[data-variant]')
+      (await screen.findByRole('button', { name: 'OK' })).parentElement
+        ?.closest('[data-variant]')
         ?.getAttribute('data-variant'),
     ).toBe('borderless');
   });
@@ -69,8 +69,11 @@ describe('modal footer: the secondary button is an outlined button on the footer
       </Modal>,
     );
 
-    expect(screen.getByRole('button', { name: 'Cancel' }).dataset.type).toBe('default');
-    expect(screen.getByRole('button', { name: 'OK' }).dataset.type).toBe('primary');
+    expect(screen.getByRole('button', { name: 'Cancel' }).dataset.variant).toBe('outlined');
+    expect(screen.getByRole('button', { name: 'OK' }).dataset).toMatchObject({
+      color: 'primary',
+      variant: 'solid',
+    });
   });
 
   it('Modal cancelButtonProps can still override the variant', () => {
@@ -96,7 +99,12 @@ describe('modal footer: the secondary button is an outlined button on the footer
       confirmModal({ cancelText: 'Cancel', content: 'Sure?', okText: 'OK', title: 'Confirm' });
     });
 
-    expect((await screen.findByRole('button', { name: 'Cancel' })).dataset.type).toBe('default');
-    expect(screen.getByRole('button', { name: 'OK' }).dataset.type).toBe('primary');
+    expect((await screen.findByRole('button', { name: 'Cancel' })).dataset.variant).toBe(
+      'outlined',
+    );
+    expect(screen.getByRole('button', { name: 'OK' }).dataset).toMatchObject({
+      color: 'primary',
+      variant: 'solid',
+    });
   });
 });

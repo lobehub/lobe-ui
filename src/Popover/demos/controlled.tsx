@@ -46,9 +46,10 @@ export default () => {
                   Cancel
                 </Button>
                 <Button
+                  color="primary"
                   icon={<Trash2 size={16} />}
                   size="small"
-                  type="primary"
+                  variant="solid"
                   onClick={() => {
                     setDeleteOpen(false);
                   }}
@@ -96,9 +97,10 @@ export default () => {
                   Cancel
                 </Button>
                 <Button
+                  color="primary"
                   icon={<Check size={16} />}
                   size="small"
-                  type="primary"
+                  variant="solid"
                   onClick={() => setEditOpen(false)}
                 >
                   Save
@@ -128,7 +130,12 @@ export default () => {
 
       {/* 外部控制 */}
       <Flexbox align="center" gap={12}>
-        <Button ghost icon={<Edit3 size={16} />} size="large" onClick={() => setEditOpen(true)}>
+        <Button
+          icon={<Edit3 size={16} />}
+          size="large"
+          variant="borderless"
+          onClick={() => setEditOpen(true)}
+        >
           Edit Externally
         </Button>
         <Tag>External</Tag>

@@ -32,7 +32,9 @@ export default () => {
       <ThemeScope primaryColor={primaryColor}>
         <Flexbox gap={16}>
           <Flexbox horizontal align="center" gap={12} wrap="wrap">
-            <Button type="primary">Primary</Button>
+            <Button color="primary" variant="solid">
+              Primary
+            </Button>
             <Button>Default</Button>
             <Switch defaultChecked />
             <Checkbox defaultChecked>Checked</Checkbox>

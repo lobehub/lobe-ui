@@ -303,9 +303,10 @@ export default () => {
       <Flexbox direction="horizontal" gap={8} wrap="wrap">
         {(Object.keys(SCENARIOS) as Scenario[]).map((key) => (
           <Button
+            color={scenario === key ? 'primary' : 'default'}
             disabled={running}
             key={key}
-            type={scenario === key ? 'primary' : 'default'}
+            variant={scenario === key ? 'solid' : 'outlined'}
             onClick={() => setScenario(key)}
           >
             {SCENARIOS[key].label}
@@ -316,18 +317,23 @@ export default () => {
       <Flexbox direction="horizontal" gap={8} wrap="wrap">
         {(['realtime', 'balanced', 'silky'] as StreamSmoothingPreset[]).map((p) => (
           <Button
+            color={preset === p ? 'primary' : 'default'}
             disabled={running}
             key={p}
-            type={preset === p ? 'primary' : 'default'}
+            variant={preset === p ? 'solid' : 'outlined'}
             onClick={() => setPreset(p)}
           >
             preset: {p}
           </Button>
         ))}
-        <Button type={slowMotion ? 'primary' : 'default'} onClick={() => setSlowMotion((v) => !v)}>
+        <Button
+          color={slowMotion ? 'primary' : 'default'}
+          variant={slowMotion ? 'solid' : 'outlined'}
+          onClick={() => setSlowMotion((v) => !v)}
+        >
           slow-mo fade {slowMotion ? 'ON' : 'OFF'}
         </Button>
-        <Button type="primary" onClick={running ? stop : start}>
+        <Button color="primary" variant="solid" onClick={running ? stop : start}>
           {running ? 'Stop' : 'Reproduce'}
         </Button>
       </Flexbox>

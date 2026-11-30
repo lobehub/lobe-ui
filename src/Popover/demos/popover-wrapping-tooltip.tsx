@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, Tooltip  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, Tooltip } from '@lobehub/ui';
 import { HelpCircle } from 'lucide-react';
 
 /**
@@ -23,7 +23,7 @@ export default () => {
         }
       >
         <Tooltip title="Hover: tooltip · Click: popover">
-          <Button icon={<HelpCircle size={16} />} size="large" type="primary">
+          <Button color="primary" icon={<HelpCircle size={16} />} size="large" variant="solid">
             Hover for tooltip / Click for popover
           </Button>
         </Tooltip>

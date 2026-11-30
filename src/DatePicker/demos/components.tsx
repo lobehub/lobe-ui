@@ -46,7 +46,7 @@ const ConfirmButton = ({
   disabled?: boolean;
   onClick?: () => void;
 }) => (
-  <Button size="small" type="dashed" {...props}>
+  <Button size="small" variant="dashed" {...props}>
     {children} ✓
   </Button>
 );

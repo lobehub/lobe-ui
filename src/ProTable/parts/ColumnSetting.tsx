@@ -175,7 +175,7 @@ const ColumnSetting = ({
         ) : (
           <span>{locale.columnSettingTitle}</span>
         )}
-        <Button size="small" type="link" onClick={onReset}>
+        <Button size="small" variant="link" onClick={onReset}>
           {locale.columnSettingReset}
         </Button>
       </div>

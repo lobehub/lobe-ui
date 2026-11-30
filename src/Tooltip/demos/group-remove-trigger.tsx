@@ -1,4 +1,4 @@
-import { Button,Tooltip, TooltipGroup  } from '@lobehub/ui';
+import { Button, Tooltip, TooltipGroup } from '@lobehub/ui';
 import { useEffect, useRef, useState } from 'react';
 
 import { Flexbox } from '@/Flex';
@@ -122,7 +122,9 @@ export default () => {
                 openDelay={0}
                 title="Tooltip should be destroyed on unmount"
               >
-                <Button type="primary">Hover me</Button>
+                <Button color="primary" variant="solid">
+                  Hover me
+                </Button>
               </Tooltip>
             )}
           </Flexbox>
@@ -139,7 +141,9 @@ export default () => {
             <TooltipGroup closeDelay={10_000} openDelay={0}>
               {groupMounted && (
                 <Tooltip title="Tooltip should be destroyed on unmount">
-                  <Button type="primary">Hover me</Button>
+                  <Button color="primary" variant="solid">
+                    Hover me
+                  </Button>
                 </Tooltip>
               )}
             </TooltipGroup>
@@ -157,7 +161,9 @@ export default () => {
             <TooltipGroup closeDelay={10_000} openDelay={0}>
               <div style={{ display: groupHidden ? 'none' : 'block' }}>
                 <Tooltip title="Tooltip should be hidden on display:none">
-                  <Button type="primary">Hover me</Button>
+                  <Button color="primary" variant="solid">
+                    Hover me
+                  </Button>
                 </Tooltip>
               </div>
             </TooltipGroup>

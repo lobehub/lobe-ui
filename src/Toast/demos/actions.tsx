@@ -1,4 +1,4 @@
-import { Button,Flexbox, toast  } from '@lobehub/ui';
+import { Button, Flexbox, toast } from '@lobehub/ui';
 import { StoryBook, useControls, useCreateStore } from '@lobehub/ui/storybook';
 import { Bell, Rocket, Sparkles, Trash2 } from 'lucide-react';
 
@@ -15,8 +15,9 @@ export default () => {
     <StoryBook levaStore={store}>
       <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
         <Button
+          color="primary"
           icon={Rocket}
-          type="primary"
+          variant="solid"
           onClick={() =>
             toast({
               actions: [
@@ -76,7 +77,7 @@ export default () => {
           Hide Close Button
         </Button>
         <Button
-          danger
+          color="danger"
           icon={Trash2}
           onClick={() =>
             toast({

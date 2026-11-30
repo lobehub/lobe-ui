@@ -64,11 +64,11 @@ export default () => {
   return (
     <Flexbox gap={12}>
       <Flexbox horizontal gap={8}>
-        <Button loading={isStreaming} type={'primary'} onClick={start}>
+        <Button color={'primary'} loading={isStreaming} variant={'solid'} onClick={start}>
           {isStreaming ? 'Streaming…' : 'Restart streaming'}
         </Button>
         {isStreaming && (
-          <Button danger onClick={stop}>
+          <Button color={'danger'} onClick={stop}>
             Stop
           </Button>
         )}

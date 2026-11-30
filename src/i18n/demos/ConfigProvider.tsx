@@ -42,10 +42,10 @@ const LocalePreview = () => {
             <Flexbox horizontal gap={8} wrap="wrap">
               {section.actions.map((key, index) => (
                 <Button
-                  danger={key.includes('delete')}
+                  color={key.includes('delete') ? 'danger' : index === 0 ? 'primary' : 'default'}
                   key={key}
                   size="small"
-                  type={index === 0 ? 'primary' : 'default'}
+                  variant={index === 0 ? 'solid' : 'outlined'}
                 >
                   {t(key as TranslationKey)}
                 </Button>

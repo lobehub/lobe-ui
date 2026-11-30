@@ -9,7 +9,9 @@ export default () => (
     type="page"
     action={
       <>
-        <Button type="primary">Upload files</Button>
+        <Button color="primary" variant="solid">
+          Upload files
+        </Button>
         <Button>Connect a folder</Button>
       </>
     }

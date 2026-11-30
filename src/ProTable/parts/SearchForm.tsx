@@ -145,7 +145,7 @@ const SearchForm = ({
     </Button>
   );
   const submitDom = (
-    <Button htmlType="submit" key="submit" loading={loading} type="primary">
+    <Button color="primary" htmlType="submit" key="submit" loading={loading} variant="solid">
       {config.searchText ?? config.submitText ?? locale.search}
     </Button>
   );
@@ -163,7 +163,7 @@ const SearchForm = ({
         icon={collapsed ? ChevronDown : ChevronUp}
         iconPosition="end"
         key="collapse"
-        type="link"
+        variant="link"
         onClick={() => setCollapsed(!collapsed)}
       >
         {config.collapseRender

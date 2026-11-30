@@ -1,4 +1,4 @@
-import { Button,cssVar, Flexbox, Popover, Tooltip, TooltipGroup  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Popover, Tooltip, TooltipGroup } from '@lobehub/ui';
 import { HelpCircle, Info } from 'lucide-react';
 
 /**
@@ -24,7 +24,7 @@ export default () => {
             }
           >
             <Tooltip title="Tooltip A (singleton)">
-              <Button icon={<HelpCircle size={16} />} type="primary">
+              <Button color="primary" icon={<HelpCircle size={16} />} variant="solid">
                 Button A
               </Button>
             </Tooltip>

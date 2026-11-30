@@ -219,7 +219,12 @@ const EventCard = memo<EventCardProps>(
                   {label}
                 </A2uiButton>
               ) : (
-                <Button className={eventCardClasses('action')} type="primary" onClick={onAction}>
+                <Button
+                  className={eventCardClasses('action')}
+                  color="primary"
+                  variant="solid"
+                  onClick={onAction}
+                >
                   {label}
                 </Button>
               )

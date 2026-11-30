@@ -47,10 +47,11 @@ const Hero = memo<HeroProps>(({ className, title, description, actions, Link }) 
               ) : (
                 <Button
                   block={mobile}
+                  color="primary"
                   icon={github ? <Icon icon={GithubIcon} size={18} /> : undefined}
                   key={index}
                   size="large"
-                  type="primary"
+                  variant="solid"
                 >
                   {text}
                 </Button>

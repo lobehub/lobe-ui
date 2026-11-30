@@ -2,12 +2,23 @@ import { stableClasses } from '@/utils/bem';
 
 export const buttonClasses = stableClasses({
   block: 'button',
-  dataAttributes: ['type', 'size', 'shape', 'danger', 'ghost', 'loading', 'block'],
+  dataAttributes: [
+    'variant',
+    'color',
+    'size',
+    'shape',
+    'loading',
+    'block',
+    // Echoed only while a call site still passes the deprecated prop.
+    'type',
+    'danger',
+    'ghost',
+  ],
   elements: ['icon', 'spinner'],
 });
 
 export const splitButtonClasses = stableClasses({
   block: 'split-button',
-  dataAttributes: ['type', 'size', 'danger', 'loading'],
+  dataAttributes: ['variant', 'color', 'size', 'loading', 'type', 'danger'],
   elements: ['main', 'menu'],
 });

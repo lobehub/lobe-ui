@@ -420,16 +420,18 @@ export const StreamingPlayground = ({ defaultShowProfiler = false }: StreamingPl
           <Flexbox direction="horizontal" gap={8}>
             <Button
               block
+              color={'primary'}
               loading={!isPaused && isStreaming}
-              type={'primary'}
+              variant={'solid'}
               onClick={restartStreaming}
             >
               {useReadableStream ? 'Start ReadableStream' : 'Restart Streaming'}
             </Button>
             <Button
               block
+              color={isPaused ? 'default' : 'primary'}
               disabled={!isStreaming}
-              type={isPaused ? 'default' : 'primary'}
+              variant={isPaused ? 'outlined' : 'solid'}
               onClick={togglePause}
             >
               {isPaused ? 'Resume' : 'Pause'}
@@ -437,7 +439,7 @@ export const StreamingPlayground = ({ defaultShowProfiler = false }: StreamingPl
             {useReadableStream && isStreaming && (
               <Button
                 block
-                danger
+                color="danger"
                 onClick={() => {
                   abortRef.current?.abort();
                   setIsStreaming(false);

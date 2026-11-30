@@ -71,9 +71,10 @@ export default () => {
         />
         <Flexbox horizontal gap={8}>
           <Button
+            color="primary"
             icon={Search}
             size="small"
-            type="primary"
+            variant="solid"
             onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
           >
             Search
@@ -89,7 +90,7 @@ export default () => {
           </Button>
           <Button
             size="small"
-            type="link"
+            variant="link"
             onClick={() => {
               confirm({ closeDropdown: false });
               setSearchText(String(selectedKeys[0] ?? ''));
@@ -98,7 +99,7 @@ export default () => {
           >
             Filter
           </Button>
-          <Button size="small" type="link" onClick={() => close()}>
+          <Button size="small" variant="link" onClick={() => close()}>
             close
           </Button>
         </Flexbox>

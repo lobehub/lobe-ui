@@ -1,72 +1,38 @@
-import { Button,Flexbox  } from '@lobehub/ui';
-import { Trash2 } from 'lucide-react';
+import { Button, type ButtonColor, type ButtonVariant, Flexbox } from '@lobehub/ui';
+
+const variants: ButtonVariant[] = [
+  'solid',
+  'filled',
+  'outlined',
+  'dashed',
+  'borderless',
+  'text',
+  'link',
+];
+const colors: ButtonColor[] = ['default', 'primary', 'danger'];
 
 export default () => (
-  <Flexbox gap={20} padding={16}>
-    <Flexbox gap={8}>
-      <span style={{ fontSize: 12, opacity: 0.6 }}>Type</span>
-      <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button type="primary">Primary</Button>
-        <Button>Default</Button>
-        <Button type="dashed">Dashed</Button>
-        <Button type="fill">Fill</Button>
-        <Button type="text">Text</Button>
-        <Button type="link">Link</Button>
+  <Flexbox gap={16} padding={16}>
+    {colors.map((color) => (
+      <Flexbox gap={8} key={color}>
+        <span style={{ fontSize: 12, opacity: 0.6 }}>color=&quot;{color}&quot;</span>
+        <Flexbox horizontal align={'center'} gap={12} style={{ flexWrap: 'wrap' }}>
+          {variants.map((variant) => (
+            <Button color={color} key={variant} variant={variant}>
+              {variant}
+            </Button>
+          ))}
+        </Flexbox>
       </Flexbox>
-    </Flexbox>
-
+    ))}
     <Flexbox gap={8}>
-      <span style={{ fontSize: 12, opacity: 0.6 }}>Danger</span>
-      <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button danger type="primary">
-          Delete
-        </Button>
-        <Button danger>Delete</Button>
-        <Button danger type="dashed">
-          Delete
-        </Button>
-        <Button danger type="fill">
-          Delete
-        </Button>
-        <Button danger type="text">
-          Delete
-        </Button>
-        <Button danger type="link">
-          Delete
-        </Button>
-      </Flexbox>
-    </Flexbox>
-
-    <Flexbox gap={8}>
-      <span style={{ fontSize: 12, opacity: 0.6 }}>Ghost (no fill, no border)</span>
-      <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button ghost type="primary">
-          Primary
-        </Button>
-        <Button ghost>Default</Button>
-        <Button danger ghost>
-          Danger
-        </Button>
-        <Button danger ghost icon={Trash2} shape="circle" />
-      </Flexbox>
-    </Flexbox>
-
-    <Flexbox gap={8}>
-      <span style={{ fontSize: 12, opacity: 0.6 }}>Disabled</span>
-      <Flexbox horizontal gap={8} style={{ flexWrap: 'wrap' }}>
-        <Button disabled type="primary">
-          Primary
-        </Button>
-        <Button disabled>Default</Button>
-        <Button disabled type="dashed">
-          Dashed
-        </Button>
-        <Button disabled type="text">
-          Text
-        </Button>
-        <Button disabled type="link">
-          Link
-        </Button>
+      <span style={{ fontSize: 12, opacity: 0.6 }}>disabled</span>
+      <Flexbox horizontal align={'center'} gap={12} style={{ flexWrap: 'wrap' }}>
+        {variants.map((variant) => (
+          <Button disabled color={'primary'} key={variant} variant={variant}>
+            {variant}
+          </Button>
+        ))}
       </Flexbox>
     </Flexbox>
   </Flexbox>

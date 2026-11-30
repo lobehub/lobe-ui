@@ -149,7 +149,7 @@ const ProfileSetupDemo = () => {
             Set a display name and avatar to personalize your workspace
           </Text>
         </Flexbox>
-        <Button size="small" type="primary" onClick={() => setOpen(true)}>
+        <Button color="primary" size="small" variant="solid" onClick={() => setOpen(true)}>
           Set up
         </Button>
       </Flexbox>
@@ -305,7 +305,7 @@ const ConfirmDemo = () => {
           <Text style={{ fontSize: 13, fontWeight: 500 }}>Delete this account</Text>
           <Text style={{ fontSize: 12, opacity: 0.5 }}>Once deleted, there is no going back.</Text>
         </Flexbox>
-        <Button danger size="small" onClick={handleDeleteConfirm}>
+        <Button color="danger" size="small" onClick={handleDeleteConfirm}>
           Delete
         </Button>
       </Flexbox>

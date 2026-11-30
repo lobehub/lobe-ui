@@ -56,7 +56,7 @@ export default () => {
 
   return (
     <DropdownMenu nativeButton items={helpMenuItems}>
-      <Button aria-label="Open help menu" type="primary">
+      <Button aria-label="Open help menu" color="primary" variant="solid">
         Open help menu
       </Button>
     </DropdownMenu>

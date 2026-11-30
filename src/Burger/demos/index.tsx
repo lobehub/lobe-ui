@@ -19,9 +19,13 @@ export default () => {
       <strong>LobeHub</strong>
       <Burger
         activeKey={active}
-        footer={<Button type="primary">Sign in</Button>}
         items={items}
         opened={opened}
+        footer={
+          <Button color="primary" variant="solid">
+            Sign in
+          </Button>
+        }
         onOpenChange={setOpened}
         onSelect={setActive}
       />

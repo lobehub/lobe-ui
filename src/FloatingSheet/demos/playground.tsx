@@ -151,10 +151,10 @@ export default () => {
     dismissible: controls.dismissible,
     headerActions: controls.showHeaderActions ? (
       <Button
-        ghost
         data-no-drag=""
         icon={<X size={14} />}
         size="small"
+        variant="borderless"
         onClick={() => {
           if (controls.controlled) {
             setControls({ open: false });
@@ -217,16 +217,18 @@ export default () => {
             </Flexbox>
             {controls.controlled ? (
               <Button
+                color="primary"
                 size="small"
-                type="primary"
+                variant="solid"
                 onClick={() => setControls({ open: !controls.open })}
               >
                 {controls.open ? 'Close Sheet' : 'Open Sheet'}
               </Button>
             ) : (
               <Button
+                color="primary"
                 size="small"
-                type="primary"
+                variant="solid"
                 onClick={() => {
                   setControls({ open: controls.defaultOpen });
                   setRemountSeed((value) => value + 1);

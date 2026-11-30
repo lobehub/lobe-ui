@@ -24,15 +24,15 @@ export default () => (
       <Card>
         <Flexbox horizontal align={'center'} justify={'space-between'}>
           <Text strong>Plan usage</Text>
-          <Button icon={ChevronRightIcon} iconPosition={'end'} size={'small'} type={'text'}>
+          <Button icon={ChevronRightIcon} iconPosition={'end'} size={'small'} variant={'text'}>
             View details
           </Button>
         </Flexbox>
         <Flexbox horizontal align={'center'} justify={'space-between'}>
-          <Button icon={<ImagePlus size={14} />} size={'small'} type={'text'}>
+          <Button icon={<ImagePlus size={14} />} size={'small'} variant={'text'}>
             Attach screenshot
           </Button>
-          <Button danger size={'small'} type={'text'}>
+          <Button color={'danger'} size={'small'} variant={'text'}>
             Remove
           </Button>
         </Flexbox>
@@ -40,17 +40,17 @@ export default () => (
     </Flexbox>
     <Flexbox gap={8}>
       <Text fontSize={12} type={'secondary'}>
-        ghost: a borderless button whose hover wash marks the hit area
+        borderless: a hover wash marks the hit area
       </Text>
       <Card>
         <Flexbox horizontal gap={4}>
-          <Button ghost icon={Pencil} size={'small'}>
+          <Button icon={Pencil} size={'small'} variant={'borderless'}>
             Edit
           </Button>
-          <Button ghost icon={Share2} size={'small'}>
+          <Button icon={Share2} size={'small'} variant={'borderless'}>
             Share
           </Button>
-          <Button danger ghost icon={Trash2} size={'small'} />
+          <Button color={'danger'} icon={Trash2} size={'small'} variant={'borderless'} />
         </Flexbox>
       </Card>
     </Flexbox>

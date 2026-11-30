@@ -46,10 +46,10 @@ export default () => {
           controls.customAlert
             ? ({ onCleanSelected, selectedRowKeys }) => (
                 <>
-                  <Button size="small" type="link" onClick={onCleanSelected}>
+                  <Button size="small" variant="link" onClick={onCleanSelected}>
                     Clear
                   </Button>
-                  <Button danger disabled={!selectedRowKeys.length} size="small">
+                  <Button color="danger" disabled={!selectedRowKeys.length} size="small">
                     Delete {selectedRowKeys.length}
                   </Button>
                 </>

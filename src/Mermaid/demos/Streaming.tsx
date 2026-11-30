@@ -61,7 +61,7 @@ export default () => {
   return (
     <Flexbox gap={16} style={{ width: '100%' }}>
       <Flexbox horizontal align={'center'} gap={12}>
-        <Button type={'primary'} onClick={start}>
+        <Button color={'primary'} variant={'solid'} onClick={start}>
           Restart streaming
         </Button>
         <Text type={'secondary'}>

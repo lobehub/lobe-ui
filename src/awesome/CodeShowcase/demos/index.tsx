@@ -8,7 +8,11 @@ export default () => (
         code: "import { Button } from '@lobehub/ui'\n\nexport default () => <Button type={'primary'}>Primary</Button>",
         key: 'button',
         label: 'Button',
-        preview: <Button type={'primary'}>Primary</Button>,
+        preview: (
+          <Button color={'primary'} variant={'solid'}>
+            Primary
+          </Button>
+        ),
       },
       {
         code: "import { Tag } from '@lobehub/ui'\n\nexport default () => <Tag color={'purple'}>purple</Tag>",

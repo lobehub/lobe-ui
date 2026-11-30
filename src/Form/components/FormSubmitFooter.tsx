@@ -6,6 +6,7 @@ import { InfoIcon } from 'lucide-react';
 import { memo, useEffect } from 'react';
 
 import Button from '@/Button';
+import { withDefaultAppearance } from '@/Button/appearance';
 import { Flexbox } from '@/Flex';
 import formMessages from '@/i18n/resources/en/form';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -79,13 +80,16 @@ const FormSubmitFooter = memo<FormSubmitFooterProps>(
           <Button
             htmlType={'button'}
             shape={float ? 'round' : undefined}
-            type={'fill'}
             onClick={() => {
               requestReset();
               onReset?.();
             }}
             {...buttonProps}
             {...resetButtonProps}
+            {...withDefaultAppearance(
+              { ...buttonProps, ...resetButtonProps },
+              { color: 'default', variant: 'filled' },
+            )}
           >
             {resetText}
           </Button>
@@ -94,9 +98,12 @@ const FormSubmitFooter = memo<FormSubmitFooterProps>(
           htmlType={'submit'}
           loading={submitLoading}
           shape={float ? 'round' : undefined}
-          type={'primary'}
           {...buttonProps}
           {...saveButtonProps}
+          {...withDefaultAppearance(
+            { ...buttonProps, ...saveButtonProps },
+            { color: 'primary', variant: 'solid' },
+          )}
         >
           {submitText}
         </Button>

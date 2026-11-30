@@ -8,6 +8,26 @@ import type {
 
 import type { IconProps } from '@/Icon';
 
+/**
+ * How the button looks, independent of its color.
+ *
+ * - `solid`: filled with the color; the strongest call to action
+ * - `filled`: a neutral fill (`default`) or a tint of the color
+ * - `outlined`: a container surface with a border (the default)
+ * - `dashed`: `outlined` with a dashed border
+ * - `borderless`: no fill or border at rest; a hover wash marks the hit area
+ * - `text`: text only, with no surface or inline padding in any state, so it lines up with copy
+ * - `link`: text only in the link color
+ */
+export type ButtonVariant =
+  'solid' | 'filled' | 'outlined' | 'dashed' | 'borderless' | 'text' | 'link';
+/** What the button means, independent of how it looks. */
+export type ButtonColor = 'default' | 'primary' | 'danger';
+/**
+ * @deprecated Use `variant` and `color`: `primary` → `variant="solid" color="primary"`,
+ * `fill` → `filled`, `text` → `borderless`, `default` → `outlined`; `dashed` and `link` keep
+ * their names.
+ */
 export type ButtonType = 'default' | 'primary' | 'dashed' | 'fill' | 'link' | 'text';
 export type ButtonShape = 'default' | 'circle' | 'round';
 export type ButtonSize = 'small' | 'middle' | 'large';
@@ -18,13 +38,20 @@ interface BaseButtonOwnProps {
   block?: boolean;
   children?: ReactNode;
   classNames?: { icon?: string };
+  /**
+   * What the button means. `primary` and `danger` tint the variant: a solid fill, a tinted
+   * fill, a colored border or colored text.
+   * @default 'default'
+   */
+  color?: ButtonColor;
+  /**
+   * @deprecated Use `color="danger"`.
+   */
   danger?: boolean;
   disabled?: boolean;
   /**
-   * Strips the fill and the border, leaving only the type's semantic color and a hover
-   * wash. Unlike antd's `ghost`, this is not an on-dark-background variant. Use it for a
-   * borderless toolbar or menu button whose hover wash marks the hit area. It is a no-op
-   * on `text` and `link`, which carry no surface in any state.
+   * @deprecated Use `variant="borderless"`. On `type="primary"` keep the color with
+   * `color="primary"`.
    */
   ghost?: boolean;
   href?: string;
@@ -37,21 +64,37 @@ interface BaseButtonOwnProps {
   size?: ButtonSize;
   styles?: { icon?: CSSProperties };
   target?: string;
+  /**
+   * How the button looks. When it is omitted, the deprecated `type` / `ghost` props decide,
+   * and without them the button is `outlined`.
+   * @default 'outlined'
+   */
+  variant?: ButtonVariant;
 }
 
 type TextOutdentProps<T extends ButtonType> = [T] extends ['text']
   ? {
       /**
-       * Cancels this size's `padding-inline` with a negative margin so a `text`
+       * Cancels this size's `padding-inline` with a negative margin so a `type="text"`
        * button lines up with adjacent copy. `true` / `'start'` outdent the start
        * edge; `'end'` outdents the end edge.
-       * @deprecated `text` buttons no longer carry inline padding, so this is a no-op.
-       * Remove it at call sites.
+       * @deprecated Use `variant="text"`, which has no inline padding to cancel.
        */
       outdent?: ButtonOutdent;
+      /**
+       * @deprecated Use `variant` and `color`.
+       */
       type?: T;
     }
-  : { outdent?: never; type?: T };
+  : {
+      outdent?: never;
+      /**
+       * @deprecated Use `variant` and `color`: `primary` → `variant="solid" color="primary"`,
+       * `fill` → `filled`, `text` → `borderless`, `default` → `outlined`; `dashed` and `link`
+       * keep their names.
+       */
+      type?: T;
+    };
 
 type NativeButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,

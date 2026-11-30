@@ -1,4 +1,4 @@
-import { Button, cssVar, Flexbox, FloatingPanel,Text, toast, ToastHost  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, FloatingPanel, Text, toast, ToastHost } from '@lobehub/ui';
 import { Bell, MessageCirclePlus } from 'lucide-react';
 import { useState } from 'react';
 
@@ -57,7 +57,12 @@ const Demo = () => {
         </Text>
       </Flexbox>
       <Flexbox horizontal gap={8} wrap="wrap">
-        <Button icon={<MessageCirclePlus size={16} />} type="primary" onClick={() => setOpen(true)}>
+        <Button
+          color="primary"
+          icon={<MessageCirclePlus size={16} />}
+          variant="solid"
+          onClick={() => setOpen(true)}
+        >
           Open panel
         </Button>
         <Button icon={<Bell size={16} />} onClick={notify}>
@@ -65,8 +70,9 @@ const Demo = () => {
         </Button>
         {ORDER.map((key) => (
           <Button
+            color={active === key ? 'primary' : 'default'}
             key={key}
-            type={active === key ? 'primary' : 'default'}
+            variant={active === key ? 'solid' : 'outlined'}
             onClick={() => setActive(key)}
           >
             {CASES[key].label}

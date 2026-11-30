@@ -80,7 +80,7 @@ const NavItem = ({
       </Flexbox>
     }
   >
-    <Button ghost icon={Icon ? <Icon size={16} /> : undefined} style={{ gap: 6 }}>
+    <Button icon={Icon ? <Icon size={16} /> : undefined} style={{ gap: 6 }} variant="borderless">
       {children}
       <ChevronDown size={14} style={{ opacity: 0.6 }} />
     </Button>
@@ -105,7 +105,7 @@ export default () => {
                       <Bell size={18} style={{ color: cssVar.colorPrimary }} />
                       <span style={{ fontSize: 15, fontWeight: 600 }}>Notifications</span>
                     </Flexbox>
-                    <Button ghost size="small">
+                    <Button size="small" variant="borderless">
                       Clear all
                     </Button>
                   </Flexbox>
@@ -208,17 +208,17 @@ export default () => {
                   />
                   <Button
                     block
-                    ghost
                     icon={<User size={16} />}
                     style={{ justifyContent: 'flex-start', padding: '10px 12px' }}
+                    variant="borderless"
                   >
                     My Profile
                   </Button>
                   <Button
                     block
-                    ghost
                     icon={<Settings size={16} />}
                     style={{ justifyContent: 'flex-start', padding: '10px 12px' }}
+                    variant="borderless"
                   >
                     Settings
                   </Button>
@@ -231,8 +231,8 @@ export default () => {
                   />
                   <Button
                     block
-                    ghost
                     icon={<LogOut size={16} />}
+                    variant="borderless"
                     style={{
                       color: cssVar.colorError,
                       justifyContent: 'flex-start',

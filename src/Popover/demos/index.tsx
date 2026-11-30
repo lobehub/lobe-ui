@@ -46,7 +46,7 @@ export default () => {
           Use the controls panel on the right to customize the popover properties
         </div>
         <Popover {...control}>
-          <Button icon={<Sliders size={16} />} size="large" type="primary">
+          <Button color="primary" icon={<Sliders size={16} />} size="large" variant="solid">
             {control.trigger === 'hover' ? 'Hover me' : 'Click me'}
           </Button>
         </Popover>

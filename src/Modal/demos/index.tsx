@@ -1,4 +1,4 @@
-import { Button, cssVar, Flexbox, Modal,Tag, Text  } from '@lobehub/ui';
+import { Button, cssVar, Flexbox, Modal, Tag, Text } from '@lobehub/ui';
 import { useState } from 'react';
 
 // ─── 1. Basic Modal：行内预览链接 ───────────────────────────────
@@ -212,7 +212,7 @@ const ConfirmLoadingDemo = () => {
               padding: '6px 10px',
             }}
           />
-          <Button type="primary" onClick={() => setOpen(true)}>
+          <Button color="primary" variant="solid" onClick={() => setOpen(true)}>
             Sync now
           </Button>
         </Flexbox>
@@ -267,7 +267,12 @@ const DraggableDemo = () => {
           </div>
         ))}
         <div style={{ flex: 1 }} />
-        <Button size="small" style={{ margin: '0 6px' }} type="link" onClick={() => setOpen(true)}>
+        <Button
+          size="small"
+          style={{ margin: '0 6px' }}
+          variant="link"
+          onClick={() => setOpen(true)}
+        >
           Refs
         </Button>
       </Flexbox>

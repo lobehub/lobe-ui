@@ -25,6 +25,21 @@ describe('Button stable classes', () => {
     expect(root.classList.contains('user-x')).toBe(true);
   });
 
+  it('exposes the resolved variant and color', () => {
+    const { container } = renderButton(
+      <Button color="danger" size="small" variant="text">
+        Save
+      </Button>,
+    );
+    const root = container.firstElementChild as HTMLElement;
+
+    expect(root.dataset.variant).toBe('text');
+    expect(root.dataset.color).toBe('danger');
+    // Only an unmigrated button carries the deprecated attribute, with its old default.
+    expect(root.dataset.type).toBeUndefined();
+    expect(root.dataset.danger).toBeUndefined();
+  });
+
   it('exposes its own props as data attributes', () => {
     const { container } = renderButton(
       <Button danger loading size="small" type="primary">
@@ -34,10 +49,18 @@ describe('Button stable classes', () => {
     const root = container.firstElementChild as HTMLElement;
 
     expect(root.dataset.type).toBe('primary');
+    expect(root.dataset.variant).toBe('solid');
+    expect(root.dataset.color).toBe('danger');
     expect(root.dataset.size).toBe('small');
     expect(root.dataset.danger).toBe('');
     expect(root.dataset.loading).toBe('');
     expect(root.dataset.ghost).toBeUndefined();
+  });
+
+  it('keeps the old data-type default on a button that sets no variant', () => {
+    const { container } = renderButton(<Button>Save</Button>);
+
+    expect((container.firstElementChild as HTMLElement).dataset.type).toBe('default');
   });
 
   it('lets data attributes passed by the caller win', () => {

@@ -52,8 +52,9 @@ const Empty = memo<EmptyProps>(
         </A2uiButton>
       ) : (
         <Button
+          color="primary"
           disabled={action.disabled}
-          type="primary"
+          variant="solid"
           onClick={action.onClick as ButtonProps['onClick']}
         >
           {action.label}

@@ -1,5 +1,8 @@
-import {   Button,
-cssVar, Flexbox,   ModalBackdrop,
+import {
+  Button,
+  cssVar,
+  Flexbox,
+  ModalBackdrop,
   ModalClose,
   ModalContent,
   ModalFooter,
@@ -7,7 +10,10 @@ cssVar, Flexbox,   ModalBackdrop,
   ModalPopup,
   ModalPortal,
   ModalRoot,
-  ModalTitle,Switch, Text } from '@lobehub/ui';
+  ModalTitle,
+  Switch,
+  Text,
+} from '@lobehub/ui';
 import { useState } from 'react';
 
 const notificationItems = [
@@ -88,7 +94,7 @@ export default () => {
               <ModalClose>
                 <Button>Cancel</Button>
               </ModalClose>
-              <Button type="primary" onClick={() => setOpen(false)}>
+              <Button color="primary" variant="solid" onClick={() => setOpen(false)}>
                 Save Preferences
               </Button>
             </ModalFooter>

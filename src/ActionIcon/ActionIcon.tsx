@@ -16,12 +16,6 @@ import { styles } from './style';
 import type { ActionIconOutdent, ActionIconProps, ActionIconVariant } from './type';
 import { calcOutdent, calcSize } from './utils';
 
-const resolveButtonType = (variant: ActionIconProps['variant']) => {
-  if (variant === 'filled') return 'fill' as const;
-  if (variant === 'outlined') return 'default' as const;
-  return 'text' as const;
-};
-
 const activeStyles = {
   borderless: styles.active,
   filled: styles.activeFill,
@@ -123,7 +117,7 @@ export const ActionIconImpl = memo<ActionIconImplProps>(
         {...(rest as unknown as ButtonProps)}
         aria-label={popupTriggerLabel}
         className={clsx(actionIconClasses(), classNames?.root, className)}
-        danger={danger}
+        color={danger ? 'danger' : undefined}
         disabled={disabled}
         htmlType="button"
         icon={iconNode}
@@ -131,7 +125,7 @@ export const ActionIconImpl = memo<ActionIconImplProps>(
         ref={ref as unknown as Ref<HTMLButtonElement>}
         size={resolveButtonSize(size)}
         tabIndex={disabled ? -1 : 0}
-        type={resolveButtonType(variant)}
+        variant={variant}
         stableData={toDataAttributes({
           active,
           danger,

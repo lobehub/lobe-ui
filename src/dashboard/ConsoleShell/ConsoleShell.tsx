@@ -121,9 +121,9 @@ function ConsoleShell({
             // In the drawer the close button sits in the brand row's flow, so it never
             // overlaps a brand switcher the way the drawer's floating close button did.
             <Button
-              ghost
               aria-label={closeNavigationLabel}
               icon={X}
+              variant="borderless"
               className={
                 styleProps(styles.brandClose, dashboardConsoleShellClasses('brand-close')).className
               }
@@ -198,10 +198,10 @@ function ConsoleShell({
       >
         <header {...styleProps(styles.topbar, dashboardConsoleShellClasses('topbar'))}>
           <Button
-            ghost
             aria-label={toggleLabel}
             className={dashboardConsoleShellClasses('toggle')}
             icon={PanelLeft}
+            variant="borderless"
             onClick={toggleNavigation}
           />
           <span

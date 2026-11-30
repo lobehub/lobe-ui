@@ -54,17 +54,17 @@ export default () => (
       }}
     >
       <Popover content={content.dashboard} placement="bottom" trigger="hover">
-        <Button ghost icon={<LayoutDashboard size={16} />}>
+        <Button icon={<LayoutDashboard size={16} />} variant="borderless">
           Dashboard
         </Button>
       </Popover>
       <Popover content={content.analytics} placement="bottom" trigger="hover">
-        <Button ghost icon={<BarChart3 size={16} />}>
+        <Button icon={<BarChart3 size={16} />} variant="borderless">
           Analytics
         </Button>
       </Popover>
       <Popover content={content.automation} placement="bottom" trigger="hover">
-        <Button ghost icon={<Sparkles size={16} />}>
+        <Button icon={<Sparkles size={16} />} variant="borderless">
           Automation
         </Button>
       </Popover>

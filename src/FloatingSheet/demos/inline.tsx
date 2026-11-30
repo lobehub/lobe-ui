@@ -102,10 +102,10 @@ export default () => {
     dismissible: false,
     headerActions: (
       <Button
-        ghost
         data-no-drag=""
         icon={<Send size={14} />}
         size="small"
+        variant="borderless"
         onClick={() => setOpen((v) => !v)}
       >
         Reply

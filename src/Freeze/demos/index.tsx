@@ -8,7 +8,11 @@ export default () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 24 }}>
       <div style={{ display: 'flex', gap: 8 }}>
-        <Button type={frozen ? 'primary' : 'default'} onClick={() => setFrozen((f) => !f)}>
+        <Button
+          color={frozen ? 'primary' : 'default'}
+          variant={frozen ? 'solid' : 'outlined'}
+          onClick={() => setFrozen((f) => !f)}
+        >
           {frozen ? 'Unfreeze' : 'Freeze'}
         </Button>
         <Button onClick={() => setCount((c) => c + 1)}>Increment: {count}</Button>
