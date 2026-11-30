@@ -17,6 +17,27 @@ npx --registry=https://registry.npmjs.org @lobehub/ui-codemod@latest v6 . --dry
 
 Every run saves `report.md` and `report.json` in a fresh `.lobe-ui-codemod/v6-*/` directory; dry-runs also save `report.patch`. The terminal prints a short summary, the next action and absolute artifact paths. Review the patch, then rerun without `--dry` to apply the mechanical changes. Earlier reports are preserved. Custom `--report` paths refuse existing Markdown / JSON / patch files before changing source; choose a fresh path for each run.
 
+## button
+
+```bash
+npx --registry=https://registry.npmjs.org @lobehub/ui-codemod@latest button . --dry
+```
+
+Moves `Button`, `SplitButton` and `SplitButton.Main` (named imports from `@lobehub/ui`) from the deprecated `type` / `ghost` / `danger` to `variant` / `color` (`@lobehub/ui` 6.27+), keeping each button's look:
+
+| Before                 | After                                  |
+| ---------------------- | -------------------------------------- |
+| `type="primary"`       | `variant="solid" color="primary"`      |
+| `type="default"`       | (removed: `outlined` is the default)   |
+| `type="fill"`          | `variant="filled"`                     |
+| `type="text"`          | `variant="borderless"`                 |
+| `type="text" outdent`  | `variant="text"`                       |
+| `ghost`                | `variant="borderless"`                 |
+| `ghost type="primary"` | `variant="borderless" color="primary"` |
+| `danger`               | `color="danger"`                       |
+
+Static values and ternaries of them are rewritten (`danger={x}` becomes `color={x ? 'danger' : 'default'}`). An element that spreads props (other than `{...stylex.props(...)}`), reads `type` from a variable, has a dynamic `outdent` or already sets `variant` / `color` is reported as **B1** instead: a spread `danger` would lose to an explicit `color`. Props objects such as `okButtonProps` and wrapper components are not rewritten; TypeScript marks the deprecated props. The `v6` options apply; reports go to `.lobe-ui-codemod/button-*/`. Run your linter afterwards to sort the new props.
+
 ## For coding agents
 
 Start with the JSON report's `summary` and `nextAction`, then process `tasks`. Repeated instructions are grouped by rule, level, message and guide URL; stable task IDs survive line-number and file-order changes, and `locations` retains every finding. `kind: "manual-fix"` is a reported migration issue; `kind: "review"` needs inspection and is not proof of a bug. Use the Markdown checklist for review and the raw `items` only when more detail is needed.

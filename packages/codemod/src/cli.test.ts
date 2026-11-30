@@ -19,7 +19,7 @@ afterEach(() => rmSync(dir, { force: true, recursive: true }));
 describe('cli', () => {
   it('prints usage and fails without a transform set', async () => {
     expect(await main([], io())).toBe(1);
-    expect(out.join('\n')).toContain('Usage: lobe-ui-codemod v6');
+    expect(out.join('\n')).toContain('Usage: lobe-ui-codemod <v6|button>');
   });
 
   it('rejects an unknown transform set', async () => {
@@ -72,6 +72,34 @@ describe('cli', () => {
     expect(readdirSync(root)).toHaveLength(2);
     expect(readFileSync(previous, 'utf8')).toBe('Reviewed by a human');
     expect(out.join('\n')).toContain(previous);
+  });
+
+  it('runs the button set without the v6 project checks', async () => {
+    writeFileSync(
+      path.join(dir, 'b.tsx'),
+      [
+        `import { Button } from '@lobehub/ui';`,
+        `export const A = () => <Button type={'text'} />;`,
+        `export const B = ({ kind }) => <Button type={kind} />;`,
+        ``,
+      ].join('\n'),
+    );
+    writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ dependencies: { antd: '5' } }));
+
+    expect(await main(['button', '.', '--json'], io())).toBe(0);
+    const report = JSON.parse(out.join('\n'));
+
+    expect(report.migration).toBe('button');
+    expect(report.changed).toEqual(['b.tsx']);
+    expect(report.items.map((item: { rule: string; line: number }) => item.rule)).toEqual(['B1']);
+    expect(report.artifacts.json).toContain(`${path.sep}button-`);
+    expect(readFileSync(path.join(dir, 'b.tsx'), 'utf8')).toContain(
+      `<Button variant={'borderless'} />`,
+    );
+    expect(readFileSync(path.join(dir, 'a.ts'), 'utf8')).toContain('antd-style');
+    expect(readFileSync(report.artifacts.markdown, 'utf8')).toContain(
+      '# @lobehub/ui Button variant migration report',
+    );
   });
 
   it.each(['report.md', 'report.json'])(

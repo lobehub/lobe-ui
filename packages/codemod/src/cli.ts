@@ -4,15 +4,18 @@ import { parseArgs } from 'node:util';
 
 import { formatJson, formatMarkdown, formatText, type ReportArtifacts } from './format';
 import { runCodemod } from './run';
+import { MIGRATION_SETS, type MigrationId } from './sets';
 
-const USAGE = `Usage: lobe-ui-codemod v6 [paths...] [--dry] [--report <file>] [--json]
+const USAGE = `Usage: lobe-ui-codemod <v6|button> [paths...] [--dry] [--report <file>] [--json]
 
+  v6         upgrade from @lobehub/ui 5.x
+  button     move Button type / ghost / danger to variant / color (6.27+)
   paths      files or directories to migrate (default: src)
   --dry      preview source changes and save a patch (reports are still written)
   --report   custom Markdown path; JSON and patch use the same basename
   --json     print only JSON to stdout (reports are still written)
 
-Reports default to a new .lobe-ui-codemod/v6-*/ directory on each run.
+Reports default to a new .lobe-ui-codemod/<set>-*/ directory on each run.
 Existing report files are never overwritten.`;
 
 interface Io {
@@ -37,7 +40,10 @@ export const main = async (argv: string[], io: Io) => {
     io.log(USAGE);
     return values.help ? 0 : 1;
   }
-  if (set !== 'v6') {
+  const migration = Object.hasOwn(MIGRATION_SETS, set)
+    ? MIGRATION_SETS[set as MigrationId]
+    : undefined;
+  if (!migration) {
     io.log(`Unknown transform set "${set}".\n\n${USAGE}`);
     return 1;
   }
@@ -49,7 +55,7 @@ export const main = async (argv: string[], io: Io) => {
   else {
     const root = path.join(io.cwd, '.lobe-ui-codemod');
     mkdirSync(root, { recursive: true });
-    markdown = path.join(mkdtempSync(path.join(root, 'v6-')), 'report.md');
+    markdown = path.join(mkdtempSync(path.join(root, `${migration.id}-`)), 'report.md');
   }
   const base = markdown.replace(/\.md$/i, '');
   const artifacts: ReportArtifacts = { markdown, json: `${base}.json` };
@@ -59,8 +65,8 @@ export const main = async (argv: string[], io: Io) => {
       throw new Error(`Report file already exists: ${file}. Choose a new --report path.`);
   }
   mkdirSync(path.dirname(markdown), { recursive: true });
-  const result = await runCodemod({ cwd: io.cwd, dry, paths: scanPaths });
-  const context = { cwd: io.cwd, dry, paths: scanPaths, artifacts };
+  const result = await runCodemod({ cwd: io.cwd, dry, paths: scanPaths, set: migration });
+  const context = { cwd: io.cwd, dry, paths: scanPaths, artifacts, set: migration };
   const json = formatJson(result, context);
 
   writeFileSync(artifacts.markdown, formatMarkdown(result, context), { flag: 'wx' });
