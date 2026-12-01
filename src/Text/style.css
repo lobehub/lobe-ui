@@ -20,13 +20,14 @@
 
       background: none;
 
-      animation: none;
+      mask-image: linear-gradient(#fff, #fff);
 
       /* stylelint-disable-next-line property-no-vendor-prefix */
       -webkit-mask-clip: text;
       /* stylelint-disable-next-line declaration-property-value-no-unknown */
       mask-clip: text;
-      mask-image: linear-gradient(#fff, #fff);
+
+      animation: none;
     }
 
     .lobe-text-shiny:not(:has(*))::after {

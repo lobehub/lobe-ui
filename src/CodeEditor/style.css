@@ -14,7 +14,7 @@
     font-size: inherit;
     line-height: inherit;
     word-break: inherit;
-    word-wrap: break-word;
+    overflow-wrap: break-word;
     white-space: pre-wrap;
   }
 

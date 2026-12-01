@@ -4,6 +4,7 @@
     min-inline-size: 120px;
     block-size: 28px;
     border-radius: 28px;
+
     background: var(--lobe-color-bg-layout);
   }
 

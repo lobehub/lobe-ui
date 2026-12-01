@@ -86,8 +86,6 @@
       var(--scroll-area-overflow-x-end, 0px)
     );
 
-    mask-composite: intersect;
-
     /*
      * Combine vertical + horizontal fades by intersecting two gradient masks
      * so the four corners stay transparent only when both axes overflow.
@@ -111,6 +109,7 @@
     mask-size:
       100% 100%,
       100% 100%;
+    mask-composite: intersect;
   }
 
   /* Scroll-driven animation: drive the fade by *distance to edges* (first/last
@@ -173,7 +172,6 @@
       animation-timing-function: linear, linear;
       animation-fill-mode: both, both;
       animation-timeline: scroll(self y), scroll(self y);
-
       animation-range:
         0 var(--lobe-scroll-area-fade-size),
         calc(100% - var(--lobe-scroll-area-fade-size)) 100%;
@@ -186,7 +184,6 @@
       animation-timing-function: linear, linear;
       animation-fill-mode: both, both;
       animation-timeline: scroll(self x), scroll(self x);
-
       animation-range:
         0 var(--lobe-scroll-area-fade-size),
         calc(100% - var(--lobe-scroll-area-fade-size)) 100%;
@@ -200,7 +197,6 @@
       animation-timing-function: linear, linear, linear, linear;
       animation-fill-mode: both, both, both, both;
       animation-timeline: scroll(self y), scroll(self y), scroll(self x), scroll(self x);
-
       animation-range:
         0 var(--lobe-scroll-area-fade-size),
         calc(100% - var(--lobe-scroll-area-fade-size)) 100%,
