@@ -12,7 +12,7 @@ export default {
       logicalSpecEnabled,
       {
         ...logicalSpecOptions,
-        except: [...logicalSpecOptions.except, /^overflow(-[xy])?$/i, 'animation-timeline'],
+        except: [...logicalSpecOptions.except, 'animation-timeline'],
       },
     ],
   },
