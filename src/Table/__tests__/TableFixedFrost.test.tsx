@@ -170,7 +170,13 @@ const flush = () =>
 const renderLoadingTable = (props: Partial<Parameters<typeof Table<LoadingRow>>[0]>) =>
   render(
     <ConfigProvider motion={motion}>
-      <Table<LoadingRow> columns={loadingColumns} pagination={false} rowKey="id" scroll={{ x: 800 }} {...props} />
+      <Table<LoadingRow>
+        columns={loadingColumns}
+        pagination={false}
+        rowKey="id"
+        scroll={{ x: 800 }}
+        {...props}
+      />
     </ConfigProvider>,
   );
 
@@ -246,5 +252,49 @@ describe('Table FixedFrost', () => {
     expect(Number(root.style.getPropertyValue('--columns-count'))).toBeGreaterThanOrEqual(
       loadingColumns.length,
     );
+  });
+
+  it('ignores inner cell attribute mutations instead of scheduling redundant frost passes', async () => {
+    const columnsWithInner: TableColumn<LoadingRow>[] = [
+      { dataIndex: 'id', fixed: 'start', title: 'ID', width: 100 },
+      {
+        dataIndex: 'a',
+        render: (val: string) => (
+          <span className="inner-control" data-testid="inner-control">
+            {val}
+          </span>
+        ),
+        title: 'A',
+        width: 600,
+      },
+      { dataIndex: 'op', fixed: 'end', title: 'Op', width: 80 },
+    ];
+    const { container } = render(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={columnsWithInner}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800 }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+
+    const rafSpy = vi.spyOn(window, 'requestAnimationFrame');
+    rafSpy.mockClear();
+
+    await act(async () => {
+      const inner = container.querySelector<HTMLElement>('[data-testid="inner-control"]')!;
+      inner.style.setProperty('--active-item-left', '24px');
+      inner.classList.add('is-active');
+      await Promise.resolve();
+    });
+    expect(rafSpy).not.toHaveBeenCalled();
+
+    // Scroll shadow class toggle on .lobe-table still triggers frost recalculation.
+    await scrollUnder(container, 'start');
+    expect(rafSpy).toHaveBeenCalled();
   });
 });

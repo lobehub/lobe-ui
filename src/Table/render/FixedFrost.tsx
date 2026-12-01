@@ -139,8 +139,21 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
     // Consumers render Table in jsdom without a ResizeObserver polyfill.
     const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(schedule);
     resize?.observe(root);
+    const structuralSelector = `${p}-wrapper, [data-table-wrapper], ${p}, ${p}-container, ${p}-content, ${p}-header, ${p}-body, ${p}-tbody-virtual-holder-inner, table, thead, tbody, tr`;
     const mutation = new MutationObserver((records) => {
-      if (records.every((r) => (r.target as Element).closest?.('[data-table-frost]'))) return;
+      const relevant = records.some((r) => {
+        const target = r.target as Element;
+        if (target.closest?.('[data-table-frost]')) return false;
+        if (r.type === 'attributes') {
+          if (target.classList?.contains(PREFIX_CLS)) return r.attributeName === 'class';
+          return Boolean(
+            target.classList?.contains(`${PREFIX_CLS}-cell-fix-start`) ||
+            target.classList?.contains(`${PREFIX_CLS}-cell-fix-end`),
+          );
+        }
+        return Boolean(target.matches?.(structuralSelector));
+      });
+      if (!relevant) return;
       schedule();
     });
     mutation.observe(root, { attributeFilter: ['class', 'style'], childList: true, subtree: true });
