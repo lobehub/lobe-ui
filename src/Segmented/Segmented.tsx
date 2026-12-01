@@ -36,9 +36,6 @@ const normalizeOption = <Value extends string>(
 ): SegmentedOption<Value> =>
   typeof option === 'string' ? { label: option, value: option } : option;
 
-const isPrimitiveContent = (node: unknown) =>
-  node == null || typeof node === 'string' || typeof node === 'number' || typeof node === 'boolean';
-
 const segmentedMeasureQueue = new Map<HTMLDivElement, () => (() => void) | null>();
 let segmentedMeasureScheduled = false;
 let sharedSegmentedResizeObserver: ResizeObserver | null = null;
@@ -132,18 +129,6 @@ const SegmentedInner = <Value extends string = string>({
     [options],
   );
 
-  const optionsKey = useMemo(() => {
-    if (normalizedOptions.every((o) => isPrimitiveContent(o.label) && o.icon == null)) {
-      return normalizedOptions
-        .map(
-          (o) =>
-            `${String(o.value)}:${o.label == null ? '' : String(o.label)}:${o.className ?? ''}:${o.disabled ? 1 : 0}`,
-        )
-        .join('|');
-    }
-    return normalizedOptions;
-  }, [normalizedOptions]);
-
   const readIndicator = useCallback((): (() => void) | null => {
     const list = listRef.current;
     if (!list) return null;
@@ -193,7 +178,19 @@ const SegmentedInner = <Value extends string = string>({
     return () => {
       segmentedMeasureQueue.delete(list);
     };
-  }, [hasIndicator, innerValue, optionsKey, vertical, size, block, readIndicator]);
+  }, [
+    hasIndicator,
+    innerValue,
+    normalizedOptions,
+    vertical,
+    size,
+    block,
+    className,
+    classNames,
+    style,
+    customStyles,
+    readIndicator,
+  ]);
 
   useEffect(() => {
     const list = listRef.current;

@@ -120,33 +120,57 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
     if (!root) return;
     let frame = 0;
 
-    const observedTables = new Set<HTMLTableElement>();
+    const observedElements = new Set<Element>();
     // Consumers render Table in jsdom without a ResizeObserver polyfill.
     const resize =
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => schedule());
     resize?.observe(root);
 
-    const syncTableObservers = (table: HTMLElement | null) => {
+    const syncResizeObservers = (table: HTMLElement | null) => {
       if (!resize) return;
-      const nextTables = new Set<HTMLTableElement>();
+      const nextElements = new Set<Element>();
       if (table) {
-        const hosts = table.querySelectorAll<HTMLElement>(`${p}-content, ${p}-header, ${p}-body`);
+        const hosts = table.querySelectorAll<HTMLElement>(
+          `${p}-content, ${p}-header, ${p}-body, ${p}-tbody-virtual-holder-inner`,
+        );
         for (const host of Array.from(hosts)) {
           if (host.closest(p) !== table || host.closest(`${p}-sticky-holder`)) continue;
-          const tableEl = host.querySelector<HTMLTableElement>(':scope > table');
-          if (tableEl) nextTables.add(tableEl);
+          let sampleRow: Element | undefined;
+          if (host.classList.contains(`${PREFIX_CLS}-tbody-virtual-holder-inner`)) {
+            sampleRow = Array.from(host.querySelectorAll(`${p}-row`)).find(
+              (el) => el.closest(p) === table && !el.classList.contains(`${PREFIX_CLS}-row-extra`),
+            );
+          } else {
+            const tableEl = host.querySelector<HTMLTableElement>(':scope > table');
+            if (tableEl) {
+              nextElements.add(tableEl);
+              sampleRow = Array.from(
+                tableEl.querySelectorAll(':scope > thead > tr, :scope > tbody > tr'),
+              ).find((row) => !row.classList.contains(`${PREFIX_CLS}-measure-row`));
+            }
+          }
+          if (sampleRow) {
+            for (const cell of Array.from(sampleRow.children)) {
+              if (
+                cell.classList.contains(`${PREFIX_CLS}-cell-fix-start`) ||
+                cell.classList.contains(`${PREFIX_CLS}-cell-fix-end`)
+              ) {
+                nextElements.add(cell);
+              }
+            }
+          }
         }
       }
-      for (const prev of observedTables) {
-        if (!nextTables.has(prev)) {
+      for (const prev of observedElements) {
+        if (!nextElements.has(prev)) {
           resize.unobserve(prev);
-          observedTables.delete(prev);
+          observedElements.delete(prev);
         }
       }
-      for (const nextTable of nextTables) {
-        if (!observedTables.has(nextTable)) {
-          resize.observe(nextTable);
-          observedTables.add(nextTable);
+      for (const nextEl of nextElements) {
+        if (!observedElements.has(nextEl)) {
+          resize.observe(nextEl);
+          observedElements.add(nextEl);
         }
       }
     };
@@ -154,7 +178,7 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
     const update = () => {
       frame = 0;
       const table = root.querySelector<HTMLElement>(p);
-      syncTableObservers(table);
+      syncResizeObservers(table);
       const next = table ? collectRails(table) : [];
       for (const rail of next) {
         if (!rail.fill && getComputedStyle(rail.host).position === 'static') {

@@ -409,4 +409,69 @@ describe('Table FixedFrost', () => {
     widthSpy.mockRestore();
     heightSpy.mockRestore();
   });
+
+  it('observes fixed cells with ResizeObserver so content-driven column resizes update frost width', async () => {
+    const OriginalRO = globalThis.ResizeObserver;
+    const observers: { callback: ResizeObserverCallback; targets: Set<Element> }[] = [];
+    class MockResizeObserver {
+      private entry: { callback: ResizeObserverCallback; targets: Set<Element> };
+      constructor(callback: ResizeObserverCallback) {
+        this.entry = { callback, targets: new Set() };
+        observers.push(this.entry);
+      }
+      disconnect() {
+        this.entry.targets.clear();
+      }
+      observe(target: Element) {
+        this.entry.targets.add(target);
+      }
+      unobserve(target: Element) {
+        this.entry.targets.delete(target);
+      }
+    }
+    globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
+
+    let fixedWidth = 100;
+    const widthSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(() => fixedWidth);
+
+    try {
+      const { container } = render(
+        <ConfigProvider motion={motion}>
+          <Table<LoadingRow>
+            columns={loadingColumns}
+            dataSource={data}
+            pagination={false}
+            rowKey="id"
+            scroll={{ x: 800 }}
+            tableLayout="auto"
+          />
+        </ConfigProvider>,
+      );
+      await flush();
+      await scrollUnder(container, 'start');
+      await flush();
+
+      const fixedCell = container.querySelector('.lobe-table-cell-fix-start')!;
+      const frostObserver = observers.find((o) => o.targets.has(fixedCell));
+      expect(frostObserver).toBeDefined();
+      expect(
+        (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+      ).toBe('100px');
+
+      fixedWidth = 175;
+      await act(async () => {
+        frostObserver!.callback([], {} as ResizeObserver);
+      });
+      await flush();
+
+      expect(
+        (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+      ).toBe('175px');
+    } finally {
+      globalThis.ResizeObserver = OriginalRO;
+      widthSpy.mockRestore();
+    }
+  });
 });
