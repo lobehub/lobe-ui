@@ -91,6 +91,45 @@ describe('Segmented indicator measurement batching', () => {
     expect(unobserved.size).toBe(3);
   });
 
+  it('remeasures when a non-primitive ReactNode option label changes size', async () => {
+    let activeWidth = 48;
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(4);
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(2);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => activeWidth);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(24);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+
+    const { container, rerender } = render(
+      <Segmented
+        block
+        defaultValue="a"
+        options={[
+          { label: <span>Short</span>, value: 'a' },
+          { label: <span>Other</span>, value: 'b' },
+        ]}
+      />,
+    );
+    await flushMicrotasks();
+
+    const group = container.querySelector<HTMLElement>('[role="group"]')!;
+    expect(group.style.getPropertyValue('--active-item-width')).toBe('48px');
+
+    activeWidth = 96;
+    rerender(
+      <Segmented
+        block
+        defaultValue="a"
+        options={[
+          { label: <span>Much Longer Label</span>, value: 'a' },
+          { label: <span>Other</span>, value: 'b' },
+        ]}
+      />,
+    );
+    await flushMicrotasks();
+
+    expect(group.style.getPropertyValue('--active-item-width')).toBe('96px');
+  });
+
   it('skips ResizeObserver and indicator CSS variables for variant="a2ui"', async () => {
     let observerCount = 0;
     class SpyResizeObserver {

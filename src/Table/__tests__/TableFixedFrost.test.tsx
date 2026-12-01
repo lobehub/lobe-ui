@@ -297,4 +297,65 @@ describe('Table FixedFrost', () => {
     await scrollUnder(container, 'start');
     expect(rafSpy).toHaveBeenCalled();
   });
+
+  it('recomputes frost width when a fixed column width changes via colgroup without MeasureRow', async () => {
+    let fixedWidth = 100;
+    const widthSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(() => fixedWidth);
+
+    const makeColumns = (w: number): TableColumn<LoadingRow>[] => [
+      { dataIndex: 'id', fixed: 'start', title: 'ID', width: w },
+      { dataIndex: 'a', title: 'A', width: 600 },
+      { dataIndex: 'op', fixed: 'end', title: 'Op', width: 80 },
+    ];
+
+    const { container, rerender } = render(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={makeColumns(100)}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800 }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+    expect(container.querySelector('.lobe-table-measure-row')).toBeNull();
+
+    const scrollHost = container.querySelector<HTMLElement>('.lobe-table-content')!;
+    Object.defineProperty(scrollHost, 'clientWidth', { configurable: true, value: 400 });
+    Object.defineProperty(scrollHost, 'scrollWidth', { configurable: true, value: 800 });
+    Object.defineProperty(scrollHost, 'scrollLeft', {
+      configurable: true,
+      value: 50,
+      writable: true,
+    });
+    await act(async () => {
+      scrollHost.dispatchEvent(new Event('scroll'));
+    });
+    await flush();
+    expect(
+      (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+    ).toBe('100px');
+
+    fixedWidth = 160;
+    rerender(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={makeColumns(160)}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800 }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+    expect(
+      (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+    ).toBe('160px');
+    widthSpy.mockRestore();
+  });
 });
