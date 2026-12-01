@@ -83,7 +83,9 @@ describe('ActionIcon', () => {
 
     const root = screen.getByRole('button');
 
-    expect(container.querySelector('svg.lucide-settings')).toBeNull();
+    expect(
+      container.querySelector('svg.lucide-settings')?.closest('[aria-hidden="true"]'),
+    ).not.toBeNull();
     expect(root.getAttribute('aria-busy')).toBe('true');
 
     fireEvent.click(root);
