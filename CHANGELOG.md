@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.27.1](https://github.com/lobehub/lobe-ui/compare/v6.27.0...v6.27.1)
+
+<sup>Released on **2026-12-01**</sup>
+
+#### 🐛 Bug Fixes
+
+- **button**: Keep width fixed while loading toggles with an icon.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **button**: Keep width fixed while loading toggles with an icon ([1059086](https://github.com/lobehub/lobe-ui/commit/1059086))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ## [Version&nbsp;6.27.0](https://github.com/lobehub/lobe-ui/compare/v6.26.1...v6.27.0)
 
 <sup>Released on **2026-11-30**</sup>
