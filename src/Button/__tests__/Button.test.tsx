@@ -27,7 +27,7 @@ describe('Button', () => {
     expect(getSpinner(slot)).toBeNull();
   });
 
-  test('cleans up without a width transition and restores the icon across repeated changes', async () => {
+  test('stacks the spinner over a mounted icon across repeated changes', async () => {
     const content = (loading: boolean) => (
       <ConfigProvider motion={motion}>
         <Button icon={<span data-testid={'button-icon'} />} loading={loading}>
@@ -48,7 +48,9 @@ describe('Button', () => {
       ).toBe(slot);
       expect(slot?.getAttribute('aria-hidden')).toBe(String(!loading));
       expect(Boolean(getSpinner(slot))).toBe(loading);
-      expect(Boolean(screen.queryByTestId('button-icon'))).toBe(!loading);
+      const icon = screen.getByTestId('button-icon');
+      expect(icon.closest('.lobe-button__icon')).toBe(slot?.parentElement);
+      expect(icon.parentElement?.getAttribute('aria-hidden')).toBe(loading ? 'true' : null);
       expect(screen.getByRole('button', { name: 'Save' }).getAttribute('aria-busy')).toBe(
         loading ? 'true' : null,
       );

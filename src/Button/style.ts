@@ -153,6 +153,31 @@ export const styles = stylex.create({
     width: 12,
   },
 
+  spinnerStacked: {
+    gridColumn: 1,
+    gridRow: 1,
+    flexShrink: 0,
+    position: 'relative',
+    height: 12,
+    width: 12,
+  },
+
+  iconStack: {
+    placeItems: 'center',
+    display: 'inline-grid',
+  },
+
+  iconGlyph: {
+    gridColumn: 1,
+    gridRow: 1,
+    transition: `transform 180ms ${slotEase}, opacity 180ms ease-out`,
+  },
+
+  iconGlyphHide: {
+    opacity: 0,
+    transform: 'scale(0.5)',
+  },
+
   spinnerVisual: {
     transition: `transform 180ms ${slotEase}, opacity 180ms ease-out`,
     insetBlockStart: 0,
@@ -438,6 +463,10 @@ export const buttonStyles = {
   spinnerSlotShow: stylex.props(styles.spinnerSlotShow).className ?? '',
   spinnerVisual: stylex.props(styles.spinnerVisual).className ?? '',
   spinnerVisualShow: stylex.props(styles.spinnerVisualShow).className ?? '',
+  spinnerStacked: stylex.props(styles.spinnerStacked).className ?? '',
+  iconStack: stylex.props(styles.iconStack).className ?? '',
+  iconGlyph: stylex.props(styles.iconGlyph).className ?? '',
+  iconGlyphHide: stylex.props(styles.iconGlyphHide).className ?? '',
   variantDefault: stylex.props(styles.variantDefault).className ?? '',
   variantPrimary: stylex.props(styles.variantPrimary).className ?? '',
   variantDashed: stylex.props(styles.variantDashed).className ?? '',

@@ -146,8 +146,9 @@ const ButtonImpl = ({
 
   const hasChildren =
     children !== undefined && children !== null && children !== false && children !== '';
+  const hasIcon = !!icon;
   const renderIcon = loading || icon;
-  const iconOnly = !hasChildren && !!renderIcon;
+  const iconOnly = !hasChildren && (!!renderIcon || loading !== undefined);
   const iconOnlySizeCls = iconOnly ? resolveIconOnlySizeCls(size) : undefined;
 
   // `outdent` belongs to the deprecated `type="text"`, which keeps its padding as `ghost`.
@@ -190,20 +191,24 @@ const ButtonImpl = ({
       variant: appearance.variant,
     });
 
+  // With an icon, the spinner takes the icon's cell, and a lone spinner keeps a fixed slot,
+  // so the button width never moves. Only a label without an icon grows a slot for it.
   const spinnerNode = (
     <span
       aria-hidden={!loading}
       ref={spinnerRef}
-      {...styleProps(
-        [
-          styles.iconBox,
-          styles.spinnerSlot,
-          iconPosition === 'end' && styles.spinnerSlotEnd,
-          loading && styles.spinnerSlotShow,
-        ],
-        clsx(buttonClasses('spinner'), classNames?.icon),
-        userStyles?.icon,
-      )}
+      {...(hasIcon
+        ? styleProps([styles.iconBox, styles.spinnerStacked], buttonClasses('spinner'))
+        : styleProps(
+            [
+              styles.iconBox,
+              styles.spinnerSlot,
+              iconPosition === 'end' && styles.spinnerSlotEnd,
+              (loading || !hasChildren) && styles.spinnerSlotShow,
+            ],
+            clsx(buttonClasses('spinner'), classNames?.icon),
+            userStyles?.icon,
+          ))}
     >
       <span
         ref={spinnerVisualRef}
@@ -214,23 +219,27 @@ const ButtonImpl = ({
     </span>
   );
 
-  const iconNode =
-    icon && !loading ? (
+  const iconNode = hasIcon ? (
+    <span
+      {...styleProps(
+        [styles.iconBox, styles.iconStack],
+        clsx(buttonClasses('icon'), classNames?.icon),
+        userStyles?.icon,
+      )}
+    >
       <span
-        {...styleProps(
-          styles.iconBox,
-          clsx(buttonClasses('icon'), classNames?.icon),
-          userStyles?.icon,
-        )}
+        aria-hidden={loading || undefined}
+        {...stylex.props(styles.iconBox, styles.iconGlyph, loading && styles.iconGlyphHide)}
       >
         {resolveIconNode(icon)}
       </span>
-    ) : null;
+      {spinnerNode}
+    </span>
+  ) : null;
 
   const inner = (
     <>
-      {spinnerNode}
-      {iconNode}
+      {hasIcon ? iconNode : spinnerNode}
       {children}
     </>
   );
