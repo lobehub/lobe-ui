@@ -120,9 +120,41 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
     if (!root) return;
     let frame = 0;
 
+    const observedTables = new Set<HTMLTableElement>();
+    // Consumers render Table in jsdom without a ResizeObserver polyfill.
+    const resize =
+      typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => schedule());
+    resize?.observe(root);
+
+    const syncTableObservers = (table: HTMLElement | null) => {
+      if (!resize) return;
+      const nextTables = new Set<HTMLTableElement>();
+      if (table) {
+        const hosts = table.querySelectorAll<HTMLElement>(`${p}-content, ${p}-header, ${p}-body`);
+        for (const host of Array.from(hosts)) {
+          if (host.closest(p) !== table || host.closest(`${p}-sticky-holder`)) continue;
+          const tableEl = host.querySelector<HTMLTableElement>(':scope > table');
+          if (tableEl) nextTables.add(tableEl);
+        }
+      }
+      for (const prev of observedTables) {
+        if (!nextTables.has(prev)) {
+          resize.unobserve(prev);
+          observedTables.delete(prev);
+        }
+      }
+      for (const nextTable of nextTables) {
+        if (!observedTables.has(nextTable)) {
+          resize.observe(nextTable);
+          observedTables.add(nextTable);
+        }
+      }
+    };
+
     const update = () => {
       frame = 0;
       const table = root.querySelector<HTMLElement>(p);
+      syncTableObservers(table);
       const next = table ? collectRails(table) : [];
       for (const rail of next) {
         if (!rail.fill && getComputedStyle(rail.host).position === 'static') {
@@ -136,9 +168,6 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
     };
 
     update();
-    // Consumers render Table in jsdom without a ResizeObserver polyfill.
-    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(schedule);
-    resize?.observe(root);
     const structuralSelector = `${p}-wrapper, [data-table-wrapper], ${p}, ${p}-container, ${p}-content, ${p}-header, ${p}-body, ${p}-tbody-virtual-holder-inner, table, colgroup, thead, tbody, tr`;
     const mutation = new MutationObserver((records) => {
       const relevant = records.some((r) => {
@@ -147,6 +176,7 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
         if (r.type === 'attributes') {
           if (target.classList?.contains(PREFIX_CLS)) return r.attributeName === 'class';
           if (target.tagName === 'COL') return r.attributeName === 'style';
+          if (target.tagName === 'TR' || target.tagName === 'TABLE') return true;
           return Boolean(
             target.classList?.contains(`${PREFIX_CLS}-cell-fix-start`) ||
             target.classList?.contains(`${PREFIX_CLS}-cell-fix-end`),

@@ -358,4 +358,55 @@ describe('Table FixedFrost', () => {
     ).toBe('160px');
     widthSpy.mockRestore();
   });
+
+  it('recomputes frost height when an expanded row collapses via tr style.display', async () => {
+    let tableHeight = 240;
+    const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    const heightSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(() => tableHeight);
+
+    const { container } = render(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={loadingColumns}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800, y: 200 }}
+          expandable={{
+            defaultExpandedRowKeys: ['1'],
+            expandedRowRender: (record) => <div>Detail {record.id}</div>,
+          }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+
+    const bodyHost = container.querySelector<HTMLElement>('.lobe-table-body')!;
+    Object.defineProperty(bodyHost, 'clientWidth', { configurable: true, value: 400 });
+    Object.defineProperty(bodyHost, 'scrollWidth', { configurable: true, value: 800 });
+    Object.defineProperty(bodyHost, 'scrollLeft', {
+      configurable: true,
+      value: 50,
+      writable: true,
+    });
+    await act(async () => {
+      bodyHost.dispatchEvent(new Event('scroll'));
+    });
+    await flush();
+
+    const bodyRail = () => bodyHost.querySelector<HTMLElement>(':scope > [data-table-frost]')!;
+    expect(bodyRail().style.height).toBe('240px');
+
+    tableHeight = 120;
+    await act(async () => {
+      container.querySelector<HTMLElement>('.lobe-table-row-expand-icon')!.click();
+    });
+    await flush();
+
+    expect(bodyRail().style.height).toBe('120px');
+    widthSpy.mockRestore();
+    heightSpy.mockRestore();
+  });
 });

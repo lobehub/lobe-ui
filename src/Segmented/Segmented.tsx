@@ -137,7 +137,7 @@ const SegmentedInner = <Value extends string = string>({
       return normalizedOptions
         .map(
           (o) =>
-            `${String(o.value)}:${o.label == null ? '' : String(o.label)}:${o.disabled ? 1 : 0}`,
+            `${String(o.value)}:${o.label == null ? '' : String(o.label)}:${o.className ?? ''}:${o.disabled ? 1 : 0}`,
         )
         .join('|');
     }

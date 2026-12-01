@@ -130,6 +130,45 @@ describe('Segmented indicator measurement batching', () => {
     expect(group.style.getPropertyValue('--active-item-width')).toBe('96px');
   });
 
+  it('remeasures when a primitive option className changes size', async () => {
+    let activeWidth = 52;
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(4);
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(2);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => activeWidth);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(24);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+
+    const { container, rerender } = render(
+      <Segmented
+        block
+        defaultValue="a"
+        options={[
+          { className: 'compact', label: 'A', value: 'a' },
+          { label: 'B', value: 'b' },
+        ]}
+      />,
+    );
+    await flushMicrotasks();
+
+    const group = container.querySelector<HTMLElement>('[role="group"]')!;
+    expect(group.style.getPropertyValue('--active-item-width')).toBe('52px');
+
+    activeWidth = 84;
+    rerender(
+      <Segmented
+        block
+        defaultValue="a"
+        options={[
+          { className: 'wide', label: 'A', value: 'a' },
+          { label: 'B', value: 'b' },
+        ]}
+      />,
+    );
+    await flushMicrotasks();
+
+    expect(group.style.getPropertyValue('--active-item-width')).toBe('84px');
+  });
+
   it('skips ResizeObserver and indicator CSS variables for variant="a2ui"', async () => {
     let observerCount = 0;
     class SpyResizeObserver {
