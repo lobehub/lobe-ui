@@ -12,6 +12,7 @@ import {
 import ConfigProvider from '@/ConfigProvider';
 
 import type { TableInternalHandle, TableInternalProps } from '../internal';
+import { createTableStore } from '../store/createTableStore';
 import Table from '../Table';
 import type {
   TableColumn,
@@ -240,6 +241,73 @@ describe('render granularity', () => {
     });
     expect(screen.getByText('Detail Gamma')).toBeTruthy();
     expect([...renders.keys()]).toEqual(['3']);
+  });
+  test('hovering a cell notifies only affected row hover listeners and skips same-row moves', () => {
+    const store = createTableStore();
+    const generalListener = vi.fn();
+    const row0Listener = vi.fn();
+    const row1Listener = vi.fn();
+    const row2Listener = vi.fn();
+    const spanListener = vi.fn();
+
+    store.subscribe(generalListener);
+    store.subscribeHover(0, 0, row0Listener);
+    store.subscribeHover(1, 1, row1Listener);
+    store.subscribeHover(2, 2, row2Listener);
+    store.subscribeHover(1, 2, spanListener);
+
+    store.setState({ hover: [0, 0] });
+    expect(generalListener).not.toHaveBeenCalled();
+    expect(row0Listener).toHaveBeenCalledTimes(1);
+    expect(row1Listener).not.toHaveBeenCalled();
+    expect(row2Listener).not.toHaveBeenCalled();
+    expect(spanListener).not.toHaveBeenCalled();
+
+    // Moving horizontally across cells in the same row is a no-op.
+    store.setState({ hover: [0, 0] });
+    expect(row0Listener).toHaveBeenCalledTimes(1);
+
+    // Moving to a multi-row span notifies old row and each affected listener once.
+    store.setState({ hover: [1, 2] });
+    expect(generalListener).not.toHaveBeenCalled();
+    expect(row0Listener).toHaveBeenCalledTimes(2);
+    expect(row1Listener).toHaveBeenCalledTimes(1);
+    expect(row2Listener).toHaveBeenCalledTimes(1);
+    expect(spanListener).toHaveBeenCalledTimes(1);
+  });
+
+  test('skips MeasureRow in single-table mode unless multi-fixed or non-edge fixed columns exist', () => {
+    const singleEdgeFixed: TableColumn<Row>[] = [
+      { dataIndex: 'name', fixed: 'start', key: 'name', title: 'Name', width: 120 },
+      { dataIndex: 'provider', fixed: 'end', key: 'provider', title: 'Provider', width: 120 },
+    ];
+    const multiStartFixed: TableColumn<Row>[] = [
+      { dataIndex: 'name', fixed: 'start', key: 'name', title: 'Name', width: 120 },
+      { dataIndex: 'provider', fixed: 'start', key: 'provider', title: 'Provider', width: 120 },
+      { dataIndex: 'key', key: 'key', title: 'Key', width: 120 },
+    ];
+
+    const first = render(
+      <Table columns={singleEdgeFixed} dataSource={rows} pagination={false} scroll={{ x: 600 }} />,
+    );
+    expect(first.container.querySelector('.lobe-table-measure-row')).toBeNull();
+    first.unmount();
+
+    const second = render(
+      <Table columns={multiStartFixed} dataSource={rows} pagination={false} scroll={{ x: 600 }} />,
+    );
+    expect(second.container.querySelector('.lobe-table-measure-row')).not.toBeNull();
+    second.unmount();
+
+    const split = render(
+      <Table
+        columns={singleEdgeFixed}
+        dataSource={rows}
+        pagination={false}
+        scroll={{ x: 600, y: 200 }}
+      />,
+    );
+    expect(split.container.querySelector('.lobe-table-measure-row')).not.toBeNull();
   });
 });
 

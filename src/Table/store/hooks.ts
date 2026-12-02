@@ -27,13 +27,24 @@ export const useRowHalfSelected = (key: Key) =>
 export const useRowExpanded = (key: Key) =>
   useTableStore(useCallback((state: TableStoreState) => state.expandedKeys.has(key), [key]));
 
-export const useCellHovered = (index: number, rowSpan: number) =>
-  useTableStore(
-    useCallback(
-      ({ hover: [start, end] }: TableStoreState) => start <= index + rowSpan - 1 && end >= index,
-      [index, rowSpan],
-    ),
+const NOOP_UNSUBSCRIBE = () => {};
+
+export const useCellHovered = (index: number, rowSpan: number) => {
+  const store = use(TableStoreContext);
+  const active = rowSpan > 0;
+  const end = index + rowSpan - 1;
+  const subscribe = useCallback(
+    (listener: () => void) =>
+      active ? store.subscribeHover(index, end, listener) : NOOP_UNSUBSCRIBE,
+    [store, active, index, end],
   );
+  const getSnapshot = useCallback(() => {
+    if (!active) return false;
+    const [start, stop] = store.getState().hover;
+    return start <= end && stop >= index;
+  }, [store, active, index, end]);
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+};
 
 export const useColumnSorted = (columnId: string) =>
   useTableStore(

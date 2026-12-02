@@ -321,7 +321,7 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                     </Block>
                   </div>
                 )}
-                <FixedFrost rootRef={rootRef} />
+                {hasFixedColumn && <FixedFrost rootRef={rootRef} />}
               </div>
               {pager.bottom}
             </div>

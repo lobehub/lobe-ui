@@ -170,7 +170,13 @@ const flush = () =>
 const renderLoadingTable = (props: Partial<Parameters<typeof Table<LoadingRow>>[0]>) =>
   render(
     <ConfigProvider motion={motion}>
-      <Table<LoadingRow> columns={loadingColumns} pagination={false} rowKey="id" scroll={{ x: 800 }} {...props} />
+      <Table<LoadingRow>
+        columns={loadingColumns}
+        pagination={false}
+        rowKey="id"
+        scroll={{ x: 800 }}
+        {...props}
+      />
     </ConfigProvider>,
   );
 
@@ -246,5 +252,226 @@ describe('Table FixedFrost', () => {
     expect(Number(root.style.getPropertyValue('--columns-count'))).toBeGreaterThanOrEqual(
       loadingColumns.length,
     );
+  });
+
+  it('ignores inner cell attribute mutations instead of scheduling redundant frost passes', async () => {
+    const columnsWithInner: TableColumn<LoadingRow>[] = [
+      { dataIndex: 'id', fixed: 'start', title: 'ID', width: 100 },
+      {
+        dataIndex: 'a',
+        render: (val: string) => (
+          <span className="inner-control" data-testid="inner-control">
+            {val}
+          </span>
+        ),
+        title: 'A',
+        width: 600,
+      },
+      { dataIndex: 'op', fixed: 'end', title: 'Op', width: 80 },
+    ];
+    const { container } = render(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={columnsWithInner}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800 }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+
+    const rafSpy = vi.spyOn(window, 'requestAnimationFrame');
+    rafSpy.mockClear();
+
+    await act(async () => {
+      const inner = container.querySelector<HTMLElement>('[data-testid="inner-control"]')!;
+      inner.style.setProperty('--active-item-left', '24px');
+      inner.classList.add('is-active');
+      await Promise.resolve();
+    });
+    expect(rafSpy).not.toHaveBeenCalled();
+
+    // Scroll shadow class toggle on .lobe-table still triggers frost recalculation.
+    await scrollUnder(container, 'start');
+    expect(rafSpy).toHaveBeenCalled();
+  });
+
+  it('recomputes frost width when a fixed column width changes via colgroup without MeasureRow', async () => {
+    let fixedWidth = 100;
+    const widthSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(() => fixedWidth);
+
+    const makeColumns = (w: number): TableColumn<LoadingRow>[] => [
+      { dataIndex: 'id', fixed: 'start', title: 'ID', width: w },
+      { dataIndex: 'a', title: 'A', width: 600 },
+      { dataIndex: 'op', fixed: 'end', title: 'Op', width: 80 },
+    ];
+
+    const { container, rerender } = render(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={makeColumns(100)}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800 }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+    expect(container.querySelector('.lobe-table-measure-row')).toBeNull();
+
+    const scrollHost = container.querySelector<HTMLElement>('.lobe-table-content')!;
+    Object.defineProperty(scrollHost, 'clientWidth', { configurable: true, value: 400 });
+    Object.defineProperty(scrollHost, 'scrollWidth', { configurable: true, value: 800 });
+    Object.defineProperty(scrollHost, 'scrollLeft', {
+      configurable: true,
+      value: 50,
+      writable: true,
+    });
+    await act(async () => {
+      scrollHost.dispatchEvent(new Event('scroll'));
+    });
+    await flush();
+    expect(
+      (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+    ).toBe('100px');
+
+    fixedWidth = 160;
+    rerender(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={makeColumns(160)}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800 }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+    expect(
+      (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+    ).toBe('160px');
+    widthSpy.mockRestore();
+  });
+
+  it('recomputes frost height when an expanded row collapses via tr style.display', async () => {
+    let tableHeight = 240;
+    const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    const heightSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(() => tableHeight);
+
+    const { container } = render(
+      <ConfigProvider motion={motion}>
+        <Table<LoadingRow>
+          columns={loadingColumns}
+          dataSource={data}
+          pagination={false}
+          rowKey="id"
+          scroll={{ x: 800, y: 200 }}
+          expandable={{
+            defaultExpandedRowKeys: ['1'],
+            expandedRowRender: (record) => <div>Detail {record.id}</div>,
+          }}
+        />
+      </ConfigProvider>,
+    );
+    await flush();
+
+    const bodyHost = container.querySelector<HTMLElement>('.lobe-table-body')!;
+    Object.defineProperty(bodyHost, 'clientWidth', { configurable: true, value: 400 });
+    Object.defineProperty(bodyHost, 'scrollWidth', { configurable: true, value: 800 });
+    Object.defineProperty(bodyHost, 'scrollLeft', {
+      configurable: true,
+      value: 50,
+      writable: true,
+    });
+    await act(async () => {
+      bodyHost.dispatchEvent(new Event('scroll'));
+    });
+    await flush();
+
+    const bodyRail = () => bodyHost.querySelector<HTMLElement>(':scope > [data-table-frost]')!;
+    expect(bodyRail().style.height).toBe('240px');
+
+    tableHeight = 120;
+    await act(async () => {
+      container.querySelector<HTMLElement>('.lobe-table-row-expand-icon')!.click();
+    });
+    await flush();
+
+    expect(bodyRail().style.height).toBe('120px');
+    widthSpy.mockRestore();
+    heightSpy.mockRestore();
+  });
+
+  it('observes fixed cells with ResizeObserver so content-driven column resizes update frost width', async () => {
+    const OriginalRO = globalThis.ResizeObserver;
+    const observers: { callback: ResizeObserverCallback; targets: Set<Element> }[] = [];
+    class MockResizeObserver {
+      private entry: { callback: ResizeObserverCallback; targets: Set<Element> };
+      constructor(callback: ResizeObserverCallback) {
+        this.entry = { callback, targets: new Set() };
+        observers.push(this.entry);
+      }
+      disconnect() {
+        this.entry.targets.clear();
+      }
+      observe(target: Element) {
+        this.entry.targets.add(target);
+      }
+      unobserve(target: Element) {
+        this.entry.targets.delete(target);
+      }
+    }
+    globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
+
+    let fixedWidth = 100;
+    const widthSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(() => fixedWidth);
+
+    try {
+      const { container } = render(
+        <ConfigProvider motion={motion}>
+          <Table<LoadingRow>
+            columns={loadingColumns}
+            dataSource={data}
+            pagination={false}
+            rowKey="id"
+            scroll={{ x: 800 }}
+            tableLayout="auto"
+          />
+        </ConfigProvider>,
+      );
+      await flush();
+      await scrollUnder(container, 'start');
+      await flush();
+
+      const fixedCell = container.querySelector('.lobe-table-cell-fix-start')!;
+      const frostObserver = observers.find((o) => o.targets.has(fixedCell));
+      expect(frostObserver).toBeDefined();
+      expect(
+        (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+      ).toBe('100px');
+
+      fixedWidth = 175;
+      await act(async () => {
+        frostObserver!.callback([], {} as ResizeObserver);
+      });
+      await flush();
+
+      expect(
+        (container.querySelector('[data-table-frost]')!.children[0] as HTMLElement).style.width,
+      ).toBe('175px');
+    } finally {
+      globalThis.ResizeObserver = OriginalRO;
+      widthSpy.mockRestore();
+    }
   });
 });

@@ -22,6 +22,29 @@ import { useScrollSync } from './useScrollSync';
 import type { TableViewProps } from './viewTypes';
 import VirtualBody from './VirtualBody';
 
+const needsSingleTableMeasure = (leaves: readonly { fixed?: 'start' | 'end' }[]) => {
+  let startCount = 0;
+  let endCount = 0;
+  let seenNonStart = false;
+  let seenEnd = false;
+  for (const leaf of leaves) {
+    if (leaf.fixed === 'start') {
+      startCount += 1;
+      if (startCount > 1 || seenNonStart) return true;
+    } else {
+      seenNonStart = true;
+      if (leaf.fixed === 'end') {
+        endCount += 1;
+        seenEnd = true;
+        if (endCount > 1) return true;
+      } else if (seenEnd) {
+        return true;
+      }
+    }
+  }
+  return false;
+};
+
 const TableView = <T,>({
   bodyRef,
   className,
@@ -203,7 +226,7 @@ const TableView = <T,>({
           {showHeader && headerRowsNode}
           <Body
             emptyNode={emptyNode}
-            measure={horizonScroll}
+            measure={horizonScroll && needsSingleTableMeasure(leafColumns)}
             rows={rows}
             onColumnResize={onColumnResize}
           />

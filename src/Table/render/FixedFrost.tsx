@@ -120,9 +120,65 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
     if (!root) return;
     let frame = 0;
 
+    const observedElements = new Set<Element>();
+    // Consumers render Table in jsdom without a ResizeObserver polyfill.
+    const resize =
+      typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => schedule());
+    resize?.observe(root);
+
+    const syncResizeObservers = (table: HTMLElement | null) => {
+      if (!resize) return;
+      const nextElements = new Set<Element>();
+      if (table) {
+        const hosts = table.querySelectorAll<HTMLElement>(
+          `${p}-content, ${p}-header, ${p}-body, ${p}-tbody-virtual-holder-inner`,
+        );
+        for (const host of Array.from(hosts)) {
+          if (host.closest(p) !== table || host.closest(`${p}-sticky-holder`)) continue;
+          let sampleRow: Element | undefined;
+          if (host.classList.contains(`${PREFIX_CLS}-tbody-virtual-holder-inner`)) {
+            sampleRow = Array.from(host.querySelectorAll(`${p}-row`)).find(
+              (el) => el.closest(p) === table && !el.classList.contains(`${PREFIX_CLS}-row-extra`),
+            );
+          } else {
+            const tableEl = host.querySelector<HTMLTableElement>(':scope > table');
+            if (tableEl) {
+              nextElements.add(tableEl);
+              sampleRow = Array.from(
+                tableEl.querySelectorAll(':scope > thead > tr, :scope > tbody > tr'),
+              ).find((row) => !row.classList.contains(`${PREFIX_CLS}-measure-row`));
+            }
+          }
+          if (sampleRow) {
+            for (const cell of Array.from(sampleRow.children)) {
+              if (
+                cell.classList.contains(`${PREFIX_CLS}-cell-fix-start`) ||
+                cell.classList.contains(`${PREFIX_CLS}-cell-fix-end`)
+              ) {
+                nextElements.add(cell);
+              }
+            }
+          }
+        }
+      }
+      for (const prev of observedElements) {
+        if (!nextElements.has(prev)) {
+          resize.unobserve(prev);
+          observedElements.delete(prev);
+        }
+      }
+      for (const nextEl of nextElements) {
+        if (!observedElements.has(nextEl)) {
+          resize.observe(nextEl);
+          observedElements.add(nextEl);
+        }
+      }
+    };
+
     const update = () => {
       frame = 0;
       const table = root.querySelector<HTMLElement>(p);
+      syncResizeObservers(table);
       const next = table ? collectRails(table) : [];
       for (const rail of next) {
         if (!rail.fill && getComputedStyle(rail.host).position === 'static') {
@@ -136,11 +192,23 @@ const FixedFrost = memo<{ rootRef: RefObject<HTMLElement | null> }>(({ rootRef }
     };
 
     update();
-    // Consumers render Table in jsdom without a ResizeObserver polyfill.
-    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(schedule);
-    resize?.observe(root);
+    const structuralSelector = `${p}-wrapper, [data-table-wrapper], ${p}, ${p}-container, ${p}-content, ${p}-header, ${p}-body, ${p}-tbody-virtual-holder-inner, table, colgroup, thead, tbody, tr`;
     const mutation = new MutationObserver((records) => {
-      if (records.every((r) => (r.target as Element).closest?.('[data-table-frost]'))) return;
+      const relevant = records.some((r) => {
+        const target = r.target as Element;
+        if (target.closest?.('[data-table-frost]')) return false;
+        if (r.type === 'attributes') {
+          if (target.classList?.contains(PREFIX_CLS)) return r.attributeName === 'class';
+          if (target.tagName === 'COL') return r.attributeName === 'style';
+          if (target.tagName === 'TR' || target.tagName === 'TABLE') return true;
+          return Boolean(
+            target.classList?.contains(`${PREFIX_CLS}-cell-fix-start`) ||
+            target.classList?.contains(`${PREFIX_CLS}-cell-fix-end`),
+          );
+        }
+        return Boolean(target.matches?.(structuralSelector));
+      });
+      if (!relevant) return;
       schedule();
     });
     mutation.observe(root, { attributeFilter: ['class', 'style'], childList: true, subtree: true });
