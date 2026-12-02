@@ -202,7 +202,7 @@
     "lucide-react": "^1.55.0",
     "mdast-util-gfm-autolink-literal": "^2.0.1",
     "motion": "^13.0.0 || ^14.0.0",
-    "open-bot-avatar": "0.3.0",
+    "open-bot-avatar": "0.5.2",
     "pele": "^1.6.0",
     "re-resizable": "^6.11.2",
     "react-avatar-editor": "^16.0.0",
