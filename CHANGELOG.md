@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.27.2](https://github.com/lobehub/lobe-ui/compare/v6.27.1...v6.27.2)
+
+<sup>Released on **2026-12-02**</sup>
+
+#### ⚡ Performance Improvements
+
+- **misc**: Optimize Table and Segmented rendering performance.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### Performance improvements
+
+- **misc**: Optimize Table and Segmented rendering performance, closes [#833](https://github.com/lobehub/lobe-ui/issues/833) ([fee23bb](https://github.com/lobehub/lobe-ui/commit/fee23bb))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.27.1](https://github.com/lobehub/lobe-ui/compare/v6.27.0...v6.27.1)
 
 <sup>Released on **2026-12-01**</sup>
