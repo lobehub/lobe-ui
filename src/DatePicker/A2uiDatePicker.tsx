@@ -14,6 +14,7 @@ import { toDataAttributes } from '@/utils/bem';
 
 import { styles } from './a2uiStyle';
 import type { GenerateConfig } from './core/generate';
+import type { DisabledDate } from './core/interface';
 import { datePickerClasses } from './stable';
 
 interface Parts {
@@ -27,7 +28,7 @@ export interface A2uiDatePickerProps<DateType> {
   defaultOpen?: boolean;
   defaultValue?: DateType | null;
   disabled?: boolean;
-  disabledDate?: (date: DateType) => boolean;
+  disabledDate?: DisabledDate<DateType>;
   generateConfig: GenerateConfig<DateType>;
   id?: string;
   label?: ReactNode;
@@ -136,7 +137,7 @@ const A2uiDatePicker = <DateType,>({
     return (
       (minKey !== undefined && k < minKey) ||
       (maxKey !== undefined && k > maxKey) ||
-      !!disabledDate?.(date)
+      !!disabledDate?.(date, { type: 'date' })
     );
   };
 

@@ -203,7 +203,7 @@ const generateSinglePicker = <DateType extends object>(
           defaultOpen={props.defaultOpen}
           defaultValue={props.defaultValue as DateType | null | undefined}
           disabled={props.disabled as boolean | undefined}
-          disabledDate={props.disabledDate as ((date: DateType) => boolean) | undefined}
+          disabledDate={props.disabledDate}
           generateConfig={generateConfig}
           id={props.id}
           label={props.label}
