@@ -108,8 +108,8 @@ const Modal = memo<ModalComponentProps>(
     allowFullscreen = false,
   }) => {
     const { t } = useTranslation(modalMessages);
-    const okText = okTextProp ?? t('modal.ok');
-    const cancelText = cancelTextProp ?? t('modal.cancel');
+    const okText = okTextProp === undefined ? t('modal.ok') : okTextProp;
+    const cancelText = cancelTextProp === undefined ? t('modal.cancel') : cancelTextProp;
     const dragControls = useDragControls();
     const constraintsRef = useRef<HTMLDivElement>(null);
     const [isFullscreen, setIsFullscreen] = useState(false);

@@ -39,4 +39,13 @@ describe('modal default button text follows the locale', () => {
     });
     expect(await screen.findByRole('button', { name: 'Nope' })).toBeTruthy();
   });
+
+  it('an explicit null label is kept, not replaced by the localized default', () => {
+    renderIn(
+      'zh-CN',
+      <Modal open cancelText={null} okText={null} title="T" onCancel={() => {}} onOk={() => {}} />,
+    );
+    expect(screen.queryByRole('button', { name: '取消' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '确定' })).toBeNull();
+  });
 });

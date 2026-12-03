@@ -62,8 +62,8 @@ const ConfirmBody = ({ config }: { config: ModalConfirmConfig }) => {
     onOk,
   } = config;
   const { t } = useTranslation(modalMessages);
-  const cancelText = cancelTextProp ?? t('modal.cancel');
-  const okText = okTextProp ?? t('modal.ok');
+  const cancelText = cancelTextProp === undefined ? t('modal.cancel') : cancelTextProp;
+  const okText = okTextProp === undefined ? t('modal.ok') : okTextProp;
 
   const handleCancel = useCallback(() => {
     close();
