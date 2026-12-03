@@ -17,6 +17,7 @@ export { default as highlighter } from './highlighter';
 export { default as hotkey } from './hotkey';
 export { default as image } from './image';
 export { default as messageModal } from './messageModal';
+export { default as modal } from './modal';
 export { default as progress } from './progress';
 export { default as qrCode } from './qrCode';
 export { default as rate } from './rate';
