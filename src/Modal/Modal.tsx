@@ -6,6 +6,8 @@ import type React from 'react';
 import type { MouseEvent, PointerEvent } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import modalMessages from '@/i18n/resources/en/modal';
+import { useTranslation } from '@/i18n/useTranslation';
 import { focusRing } from '@/styles/stylex/focusRing';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
@@ -78,8 +80,8 @@ const Modal = memo<ModalComponentProps>(
     children,
     onOk,
     onCancel,
-    okText = 'OK',
-    cancelText = 'Cancel',
+    okText: okTextProp,
+    cancelText: cancelTextProp,
     okButtonProps,
     cancelButtonProps,
     confirmLoading,
@@ -105,6 +107,9 @@ const Modal = memo<ModalComponentProps>(
     draggable = true,
     allowFullscreen = false,
   }) => {
+    const { t } = useTranslation(modalMessages);
+    const okText = okTextProp ?? t('modal.ok');
+    const cancelText = cancelTextProp ?? t('modal.cancel');
     const dragControls = useDragControls();
     const constraintsRef = useRef<HTMLDivElement>(null);
     const [isFullscreen, setIsFullscreen] = useState(false);

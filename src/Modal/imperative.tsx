@@ -6,6 +6,8 @@ import { createPortal } from 'react-dom';
 
 import { useAppElement } from '@/ConfigProvider/AppElementContext';
 import { useIsClient } from '@/hooks/useIsClient';
+import modalMessages from '@/i18n/resources/en/modal';
+import { useTranslation } from '@/i18n/useTranslation';
 import { registerDevSingleton } from '@/utils/devSingleton';
 
 import { Button } from '../Button';
@@ -51,14 +53,17 @@ const ConfirmBody = ({ config }: { config: ModalConfirmConfig }) => {
   const [loading, setLoading] = useState(false);
 
   const {
-    cancelText = 'Cancel',
+    cancelText: cancelTextProp,
     content,
     footerVariant = 'filled',
     okButtonProps,
-    okText = 'OK',
+    okText: okTextProp,
     onCancel,
     onOk,
   } = config;
+  const { t } = useTranslation(modalMessages);
+  const cancelText = cancelTextProp ?? t('modal.cancel');
+  const okText = okTextProp ?? t('modal.ok');
 
   const handleCancel = useCallback(() => {
     close();

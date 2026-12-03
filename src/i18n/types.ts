@@ -19,6 +19,7 @@ type BuiltinTranslationResources = typeof import('./resources/en/agenda').defaul
   typeof import('./resources/en/hotkey').default &
   typeof import('./resources/en/image').default &
   typeof import('./resources/en/messageModal').default &
+  typeof import('./resources/en/modal').default &
   typeof import('./resources/en/progress').default &
   typeof import('./resources/en/qrCode').default &
   typeof import('./resources/en/rate').default &

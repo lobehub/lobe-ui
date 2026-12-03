@@ -142,8 +142,8 @@ const { close, destroy } = confirmModal({
 | --- | --- | --- | --- |
 | title | Dialog title | `ReactNode` | - |
 | content | Dialog body content | `ReactNode` | - |
-| okText | OK button label | `ReactNode` | `'OK'` |
-| cancelText | Cancel button label | `ReactNode` | `'Cancel'` |
+| okText | OK button label | `ReactNode` | `'OK'` (localized) |
+| cancelText | Cancel button label | `ReactNode` | `'Cancel'` (localized) |
 | footerVariant | `filled` puts the footer on a tinted band; `borderless` keeps it plain | `'filled' \| 'borderless'` | `'filled'` |
 | okButtonProps | OK button extra props, supports `danger` | `ButtonHTMLAttributes & { danger?: boolean }` | - |
 | onOk | OK callback. Async functions keep the button in a loading state until resolved | `() => void \| Promise<void>` | - |
