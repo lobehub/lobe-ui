@@ -1,10 +1,12 @@
 'use client';
 
+import * as Lightbox from '@ramka/react/lightbox';
 import clsx from 'clsx';
 import {
   memo,
-  type MouseEvent,
-  type PointerEvent,
+  type ReactElement,
+  type Ref,
+  type RefObject,
   type SyntheticEvent,
   useCallback,
   useEffect,
@@ -20,6 +22,7 @@ import { styleProps } from '@/styles/stylex/props';
 import { stylish } from '@/styles/stylex/stylish';
 import { useThemeMode } from '@/styles/theme/scope';
 import { toDataAttributes } from '@/utils/bem';
+import { useMergeRefs } from '@/utils/mergeRefs';
 
 import { imageMarker } from './marker.stylex';
 import { usePreviewGroupContext } from './PreviewGroup';
@@ -27,8 +30,8 @@ import { imageClasses } from './stable';
 import { FALLBACK_DARK, FALLBACK_LIGHT, styles } from './style';
 import type { ImagePreviewOptions, ImageProps } from './type';
 import { DEFAULT_AUTO_ZOOM_THRESHOLD, DEFAULT_MAX_SCALE } from './viewer/geometry';
-import PreviewOutlet from './viewer/PreviewOutlet';
-import { openPreview, type PreviewEntry } from './viewer/registry';
+import { ImageViewerRoot } from './viewer/ImageViewer';
+import { entryFromImage, type ViewerEntry } from './viewer/types';
 
 const resolvePreview = (
   groupPreview: boolean | ImagePreviewOptions | undefined,
@@ -47,6 +50,19 @@ const variantStyles = {
   borderless: stylish.variantBorderlessWithoutHover,
   filled: styles.filled,
   outlined: stylish.variantOutlinedWithoutHover,
+};
+
+const ImageElement = ({
+  extraRef,
+  imgRef,
+  render,
+}: {
+  extraRef?: (node: HTMLImageElement | null) => void;
+  imgRef: RefObject<HTMLImageElement | null>;
+  render: (ref: Ref<HTMLImageElement>) => ReactElement;
+}) => {
+  const ref = useMergeRefs<HTMLImageElement>(extraRef ? [imgRef, extraRef] : [imgRef]);
+  return render(ref);
 };
 
 const Image = memo<ImageProps>(
@@ -68,7 +84,6 @@ const Image = memo<ImageProps>(
     styles: customStyles,
     onClick,
     onError,
-    onPointerDown,
     width,
     height,
     size,
@@ -79,14 +94,13 @@ const Image = memo<ImageProps>(
   }) => {
     const { isDarkMode } = useThemeMode();
     const [hasError, setHasError] = useState(false);
-    const lastSrcRef = useRef(src);
+    const [lastSrc, setLastSrc] = useState(src);
     const imgRef = useRef<HTMLImageElement>(null);
-    const preOpenFocusRef = useRef<HTMLElement | null>(null);
     const id = useId();
     const group = usePreviewGroupContext();
 
-    if (lastSrcRef.current !== src) {
-      lastSrcRef.current = src;
+    if (lastSrc !== src) {
+      setLastSrc(src);
       if (hasError) setHasError(false);
     }
 
@@ -128,58 +142,48 @@ const Image = memo<ImageProps>(
       [onError],
     );
 
-    const handlePointerDown = useCallback(
-      (event: PointerEvent<HTMLImageElement>) => {
-        onPointerDown?.(event);
-        const active = document.activeElement;
-        preOpenFocusRef.current =
-          active instanceof HTMLElement &&
-          active !== document.body &&
-          active !== document.documentElement
-            ? active
-            : null;
-      },
-      [onPointerDown],
-    );
+    const markOpener = useCallback(() => group?.markOpener(id), [group, id]);
 
-    const handleClick = useCallback(
-      (event: MouseEvent<HTMLImageElement>) => {
-        onClick?.(event);
-        if (!previewEnabled || !imgRef.current || !resolvedOptions) return;
-        const clickedEntry: PreviewEntry = {
-          element: imgRef.current,
-          options: resolvedOptions,
-          previewSrc,
-          src: imgRef.current.currentSrc || imgRef.current.src,
-        };
-        const openerFocusElement = preOpenFocusRef.current;
+    const getEntries = useCallback((): ViewerEntry[] => {
+      const element = imgRef.current;
+      if (!element || !resolvedOptions) return [];
+      return [entryFromImage(id, element, resolvedOptions, previewSrc)];
+    }, [id, previewSrc, resolvedOptions]);
 
-        if (!group) {
-          openPreview(clickedEntry, undefined, 0, openerFocusElement);
-          return;
-        }
-
-        const galleryEntries: PreviewEntry[] = [];
-        let clickedIndex = -1;
-        for (const groupEntry of group.getEntries()) {
-          const element = groupEntry.getElement();
-          if (!element || !groupEntry.options) continue;
-          if (element === imgRef.current) clickedIndex = galleryEntries.length;
-          galleryEntries.push({
-            element,
-            options: groupEntry.options,
-            previewSrc: groupEntry.previewSrc,
-            src: element.currentSrc || element.src,
-          });
-        }
-        openPreview(
-          clickedEntry,
-          galleryEntries,
-          clickedIndex >= 0 ? clickedIndex : 0,
-          openerFocusElement,
-        );
-      },
-      [onClick, previewEnabled, resolvedOptions, previewSrc, group],
+    const renderImage = (extraRef?: (node: HTMLImageElement | null) => void) => (
+      <ImageElement
+        extraRef={extraRef}
+        imgRef={imgRef}
+        render={(ref) => (
+          <img
+            alt={alt}
+            height={resolvedHeight}
+            loading={loading}
+            ref={ref}
+            src={hasError ? (isDarkMode ? FALLBACK_DARK : FALLBACK_LIGHT) : src}
+            width={resolvedWidth}
+            className={
+              styleProps(
+                [styles.image, previewEnabled && styles.previewable],
+                clsx(imageClasses('image'), classNames?.image),
+              ).className
+            }
+            style={{
+              height: resolvedHeight,
+              maxHeight,
+              maxWidth,
+              minHeight,
+              minWidth,
+              objectFit,
+              width: resolvedWidth,
+              ...customStyles?.image,
+            }}
+            onClick={onClick}
+            onError={handleError}
+            {...rest}
+          />
+        )}
+      />
     );
 
     if (isLoading)
@@ -193,7 +197,7 @@ const Image = memo<ImageProps>(
         </div>
       );
 
-    return (
+    const content = (
       <Flexbox
         ref={ref}
         {...toDataAttributes({ variant })}
@@ -213,44 +217,40 @@ const Image = memo<ImageProps>(
             {actions}
           </div>
         )}
-        <div
-          {...styleProps(
-            styles.wrapper,
-            clsx(imageClasses('wrapper'), classNames?.wrapper),
-            customStyles?.wrapper,
-          )}
-        >
-          <img
-            alt={alt}
-            height={resolvedHeight}
-            loading={loading}
-            ref={imgRef}
-            src={hasError ? (isDarkMode ? FALLBACK_DARK : FALLBACK_LIGHT) : src}
-            width={resolvedWidth}
-            className={
-              styleProps(
-                [styles.image, previewEnabled && styles.previewable],
-                clsx(imageClasses('image'), classNames?.image),
-              ).className
-            }
-            style={{
-              height: resolvedHeight,
-              maxHeight,
-              maxWidth,
-              minHeight,
-              minWidth,
-              objectFit,
-              width: resolvedWidth,
-              ...customStyles?.image,
-            }}
-            onClick={handleClick}
-            onError={handleError}
-            onPointerDown={handlePointerDown}
-            {...rest}
-          />
-        </div>
-        {previewEnabled && <PreviewOutlet elementRef={imgRef} />}
+        {previewEnabled ? (
+          <Lightbox.Trigger
+            itemId={id}
+            render={<div />}
+            onClickCapture={markOpener}
+            onKeyDownCapture={markOpener}
+            {...styleProps(
+              styles.wrapper,
+              clsx(imageClasses('wrapper'), classNames?.wrapper),
+              customStyles?.wrapper,
+            )}
+          >
+            {({ imageRef }) => renderImage(imageRef)}
+          </Lightbox.Trigger>
+        ) : (
+          <div
+            {...styleProps(
+              styles.wrapper,
+              clsx(imageClasses('wrapper'), classNames?.wrapper),
+              customStyles?.wrapper,
+            )}
+          >
+            {renderImage()}
+          </div>
+        )}
       </Flexbox>
+    );
+
+    if (!previewEnabled || group) return content;
+
+    return (
+      <ImageViewerRoot getEntries={getEntries} onOpenChange={resolvedOptions?.onOpenChange}>
+        {content}
+      </ImageViewerRoot>
     );
   },
 );

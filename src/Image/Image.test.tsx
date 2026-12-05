@@ -1,8 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import Image from './Image';
 import PreviewGroup from './PreviewGroup';
-import { openPreview } from './viewer/registry';
+import { renderWithMotion } from './viewer/testUtils';
 
 vi.mock('@/styles/css', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/styles/css')>();
@@ -14,11 +14,6 @@ vi.mock('@/styles/css', async (importOriginal) => {
     }),
   };
 });
-
-vi.mock('./viewer/registry', () => ({
-  openPreview: vi.fn(),
-  usePreviewSession: () => null,
-}));
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -114,48 +109,36 @@ describe('Image', () => {
     expect(getComputedStyle(screen.getByAltText('cat')).cursor).not.toBe('zoom-in');
   });
 
-  it('calls openPreview with a resolved entry on click when preview is enabled', () => {
-    render(<Image alt="cat" src="https://example.com/cat.png" />);
-
-    fireEvent.click(screen.getByAltText('cat'));
-
-    expect(openPreview).toHaveBeenCalledTimes(1);
-    const entry = (openPreview as any).mock.calls[0][0];
-    expect(entry.src).toBe('https://example.com/cat.png');
-    expect(entry.options.maxScale).toBe(8);
-  });
-
-  it('calls a consumer onPointerDown while still capturing focus for openPreview', () => {
-    const onPointerDown = vi.fn();
-    render(
-      <div>
-        <button type="button">External</button>
-        <Image alt="cat" src="https://example.com/cat.png" onPointerDown={onPointerDown} />
-      </div>,
+  it('opens the viewer on the clicked image and reports the open state', async () => {
+    const onOpenChange = vi.fn();
+    renderWithMotion(
+      <Image
+        alt="cat"
+        preview={{ onOpenChange, src: 'https://example.com/cat-full.png' }}
+        src="https://example.com/cat.png"
+      />,
     );
 
-    const externalButton = screen.getByText('External');
-    externalButton.focus();
+    fireEvent.click(screen.getByAltText('cat'));
 
-    const img = screen.getByAltText('cat');
-    fireEvent.pointerDown(img);
-    expect(onPointerDown).toHaveBeenCalledTimes(1);
-
-    fireEvent.click(img);
-    const [, , , openerFocusElement] = (openPreview as any).mock.calls[0];
-    expect(openerFocusElement).toBe(externalButton);
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.getAttribute('aria-label')).toBe('cat');
+    expect(within(dialog).getByAltText('cat').getAttribute('src')).toBe(
+      'https://example.com/cat-full.png',
+    );
+    expect(onOpenChange).toHaveBeenCalledWith(true);
   });
 
-  it('does not call openPreview when preview is false', () => {
-    render(<Image alt="cat" preview={false} src="https://example.com/cat.png" />);
+  it('does not open the viewer when preview is false', () => {
+    renderWithMotion(<Image alt="cat" preview={false} src="https://example.com/cat.png" />);
 
     fireEvent.click(screen.getByAltText('cat'));
 
-    expect(openPreview).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('lets a per-image preview=false override an enabled group preview', () => {
-    render(
+    renderWithMotion(
       <PreviewGroup preview={{ maxScale: 4 }}>
         <Image alt="cat" preview={false} src="https://example.com/cat.png" />
       </PreviewGroup>,
@@ -164,11 +147,11 @@ describe('Image', () => {
     expect(screen.getByAltText('cat').className).not.toContain('previewable');
 
     fireEvent.click(screen.getByAltText('cat'));
-    expect(openPreview).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('applies a group preview=false only to images that do not set their own', () => {
-    render(
+  it('applies a group preview=false only to images that do not set their own', async () => {
+    renderWithMotion(
       <PreviewGroup preview={false}>
         <Image alt="cat" src="https://example.com/cat.png" />
         <Image alt="dog" preview={{ maxScale: 4 }} src="https://example.com/dog.png" />
@@ -179,10 +162,11 @@ describe('Image', () => {
     expect(getComputedStyle(screen.getByAltText('dog')).cursor).toBe('zoom-in');
 
     fireEvent.click(screen.getByAltText('cat'));
-    expect(openPreview).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).toBeNull();
 
     fireEvent.click(screen.getByAltText('dog'));
-    expect(openPreview).toHaveBeenCalledTimes(1);
-    expect((openPreview as any).mock.calls[0][0].options.maxScale).toBe(4);
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByAltText('dog')).toBeTruthy();
+    expect(within(dialog).queryByAltText('cat')).toBeNull();
   });
 });

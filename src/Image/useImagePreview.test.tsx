@@ -1,17 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { useRef } from 'react';
 
 import { useImagePreview } from './useImagePreview';
-import { openPreview } from './viewer/registry';
-
-vi.mock('./viewer/registry', () => ({
-  openPreview: vi.fn(),
-  usePreviewSession: () => null,
-}));
-
-beforeEach(() => {
-  vi.clearAllMocks();
-});
+import { renderWithMotion } from './viewer/testUtils';
 
 const Harness = ({ src }: { src?: string }) => {
   const imgRef = useRef<HTMLImageElement>(null);
@@ -28,33 +19,33 @@ const Harness = ({ src }: { src?: string }) => {
 };
 
 describe('useImagePreview', () => {
-  it('opens the viewer anchored to the referenced img with resolved defaults', () => {
-    render(<Harness src="https://example.com/full.png" />);
+  it('opens the viewer on the referenced img, showing the preview source', async () => {
+    renderWithMotion(<Harness src="https://example.com/full.png" />);
     fireEvent.click(screen.getByText('zoom'));
 
-    expect(openPreview).toHaveBeenCalledTimes(1);
-    const [entry, entries] = (openPreview as any).mock.calls[0];
-    expect(entry.element).toBe(screen.getByAltText('doc'));
-    expect(entry.src).toBe('https://example.com/thumb.png');
-    expect(entry.previewSrc).toBe('https://example.com/full.png');
-    expect(entry.options.defaultZoom).toBe('auto');
-    expect(entry.options.maxScale).toBeGreaterThan(0);
-    expect(entries).toBeUndefined();
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.getAttribute('aria-label')).toBe('doc');
+    expect(within(dialog).getByAltText('doc').getAttribute('src')).toBe(
+      'https://example.com/full.png',
+    );
   });
 
   it('does nothing when the ref has no element yet', () => {
     const NoImg = () => {
       const imgRef = useRef<HTMLImageElement>(null);
-      const { open } = useImagePreview(imgRef);
+      const { open, outlet } = useImagePreview(imgRef);
       return (
-        <button type="button" onClick={open}>
-          zoom
-        </button>
+        <>
+          <button type="button" onClick={open}>
+            zoom
+          </button>
+          {outlet}
+        </>
       );
     };
-    render(<NoImg />);
+    renderWithMotion(<NoImg />);
     fireEvent.click(screen.getByText('zoom'));
 
-    expect(openPreview).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

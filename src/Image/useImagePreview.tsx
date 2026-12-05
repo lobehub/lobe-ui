@@ -1,11 +1,12 @@
 'use client';
 
-import { type ReactNode, type RefObject, useCallback, useMemo } from 'react';
+import * as Lightbox from '@ramka/react/lightbox';
+import { type ReactNode, type RefObject, useCallback, useId, useMemo, useState } from 'react';
 
 import type { ImagePreviewOptions } from './type';
 import { DEFAULT_AUTO_ZOOM_THRESHOLD, DEFAULT_MAX_SCALE } from './viewer/geometry';
-import PreviewOutlet from './viewer/PreviewOutlet';
-import { openPreview, type ResolvedPreviewOptions } from './viewer/registry';
+import { ImageViewerRoot } from './viewer/ImageViewer';
+import { entryFromImage, type ResolvedPreviewOptions, type ViewerEntry } from './viewer/types';
 
 export interface UseImagePreviewResult {
   open: () => void;
@@ -16,6 +17,8 @@ export const useImagePreview = (
   elementRef: RefObject<HTMLImageElement | null>,
   options?: ImagePreviewOptions,
 ): UseImagePreviewResult => {
+  const id = useId();
+  const [handle] = useState(() => Lightbox.createHandle());
   const resolvedOptions = useMemo<ResolvedPreviewOptions>(
     () => ({
       autoZoomThreshold: DEFAULT_AUTO_ZOOM_THRESHOLD,
@@ -26,22 +29,24 @@ export const useImagePreview = (
     [options],
   );
 
-  const open = useCallback(() => {
+  const getEntries = useCallback((): ViewerEntry[] => {
     const element = elementRef.current;
-    if (!element) return;
-    const active = document.activeElement;
-    openPreview(
-      {
-        element,
-        options: resolvedOptions,
-        previewSrc: resolvedOptions.src,
-        src: element.currentSrc || element.src,
-      },
-      undefined,
-      0,
-      active instanceof HTMLElement && active !== document.body ? active : null,
-    );
-  }, [elementRef, resolvedOptions]);
+    if (!element) return [];
+    return [entryFromImage(id, element, resolvedOptions, resolvedOptions.src)];
+  }, [elementRef, id, resolvedOptions]);
 
-  return { open, outlet: <PreviewOutlet elementRef={elementRef} /> };
+  const open = useCallback(() => {
+    if (elementRef.current) handle.open(id);
+  }, [elementRef, handle, id]);
+
+  return {
+    open,
+    outlet: (
+      <ImageViewerRoot
+        getEntries={getEntries}
+        handle={handle}
+        onOpenChange={resolvedOptions.onOpenChange}
+      />
+    ),
+  };
 };

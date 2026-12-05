@@ -63,29 +63,26 @@ Opening above the fitted size also means the image overflows the viewport, so it
 
 ## Interaction Model
 
-The preview viewer opens with a FLIP transition from the clicked thumbnail's on-screen position and returns to it on close (or fades, if the thumbnail is no longer available or `prefers-reduced-motion` is set).
+The preview viewer is built on [ramka](https://github.com/arturbien/ramka). Opening morphs the clicked thumbnail into the viewer with a View Transition, and closing morphs it back; browsers without View Transitions, and `prefers-reduced-motion`, get a fade instead.
 
 **Zoom & pan**
 
-- Scrolling up always zooms in, at any scale. Scrolling down zooms out until the fitted size, which is the zoom floor.
-- Ctrl/Cmd + wheel (trackpad pinch) zooms from any state, in either direction.
-- The toolbar zoom buttons zoom around the viewport center; the wheel zooms around the cursor.
-- The toolbar's expand/shrink button toggles between the fitted size and 100%, and is disabled for an image small enough that the two coincide. The toolbar percentage beside it is a readout only.
+- Scrolling up zooms in around the cursor at any scale; scrolling down zooms out until the fitted size, which is the zoom floor. Ctrl/Cmd + wheel and trackpad or touch pinch zoom too.
+- Double-click (double-tap on touch) toggles between fitted and twice the fitted size, or 100% when that is larger.
+- The toolbar zoom buttons and `+`/`-` step by 1.5×. The expand/shrink button toggles between the fitted size and 100%, and is disabled for an image small enough that the two coincide. The percentage beside it is a readout only.
+- Dragging pans a zoomed image, clamped to its edges.
 - `0` resets to the opening state, which also clears rotation and flips.
-- Double-click toggles between fitted and a zoomed-in target scale.
-- Dragging pans whenever the image overflows the viewport, clamped so it can't be dragged past its edges. An image that fits entirely stays centered — there is nothing off-screen to reveal.
 
 **Closing**
 
-- Scrolling down while already at the fitted size closes the viewer once the accumulated scroll passes a threshold — the dismiss gesture is the continuation of zooming out. A large zoom-out overshoot re-arms after ~300ms of wheel idle rather than closing immediately, and a rotated or flipped image is never dismissed this way.
-- Clicking the backdrop, the close button, or pressing Esc while the viewer is untouched closes immediately. "Untouched" means still at the opening scale with no rotation or flip — so an image that opened at 100% under `defaultZoom` still closes on the first Esc or click.
-- Clicking the image itself closes after a short delay unless a second click arrives in time (in which case it double-click-zooms instead of closing).
-- Esc is layered: once zoomed away from the opening scale, or rotated or flipped, the first Esc resets; only a second Esc closes.
+- The close button, a click outside the image, or a touch pull-down closes the viewer.
+- Scrolling down while already at the fitted size closes the viewer once the accumulated scroll passes a threshold. A scroll that zoomed first re-arms only after ~300ms of wheel idle, and a rotated or flipped image is never dismissed this way.
+- Clicking the image itself closes after a short delay unless a second click arrives in time, which double-click-zooms instead. This only applies while the image is untouched (still at its opening scale, unrotated and unflipped).
+- Esc is layered: once zoomed away from the opening scale, or rotated or flipped, the first Esc resets; only a second Esc closes. An image that opened at 100% under `defaultZoom` still closes on the first Esc.
 
 **Gallery**
 
-- Inside `Image.PreviewGroup`, the arrow buttons, on-screen counter, and `←`/`→` keys navigate between images; rotation and flips clear on every switch, and each image lands at its own `defaultZoom` scale.
-- Outside a gallery (a single previewable `Image`), `←`/`→` are left alone for the browser/page to handle.
+- Inside `Image.PreviewGroup`, swiping, the arrow buttons and `←`/`→` move between images, and the counter shows the position. The arrow keys switch images even while zoomed. Rotation and flips clear on every switch, and each image lands at its own `defaultZoom` scale.
 
 ## Breaking Changes
 

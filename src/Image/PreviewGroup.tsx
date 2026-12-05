@@ -3,7 +3,8 @@
 import { createContext, memo, use, useCallback, useMemo, useRef } from 'react';
 
 import type { ImagePreviewOptions, PreviewGroupProps } from './type';
-import type { ResolvedPreviewOptions } from './viewer/registry';
+import { ImageViewerRoot } from './viewer/ImageViewer';
+import { entryFromImage, type ResolvedPreviewOptions, type ViewerEntry } from './viewer/types';
 
 export interface PreviewGroupEntry {
   getElement: () => HTMLImageElement | null;
@@ -15,6 +16,7 @@ export interface PreviewGroupEntry {
 
 interface PreviewGroupContextValue {
   getEntries: () => PreviewGroupEntry[];
+  markOpener: (id: string) => void;
   preview?: boolean | ImagePreviewOptions;
   register: (entry: PreviewGroupEntry) => () => void;
 }
@@ -35,6 +37,7 @@ const compareEntries = (a: PreviewGroupEntry, b: PreviewGroupEntry) => {
 
 const PreviewGroup = memo<PreviewGroupProps>(({ children, enable = true, preview }) => {
   const entriesRef = useRef(new Map<string, PreviewGroupEntry>());
+  const openerIdRef = useRef<string | null>(null);
 
   const register = useCallback((entry: PreviewGroupEntry) => {
     entriesRef.current.set(entry.id, entry);
@@ -45,14 +48,39 @@ const PreviewGroup = memo<PreviewGroupProps>(({ children, enable = true, preview
 
   const getEntries = useCallback(() => [...entriesRef.current.values()].sort(compareEntries), []);
 
+  const getViewerEntries = useCallback((): ViewerEntry[] => {
+    const result: ViewerEntry[] = [];
+    for (const entry of getEntries()) {
+      const element = entry.getElement();
+      if (element && entry.options)
+        result.push(entryFromImage(entry.id, element, entry.options, entry.previewSrc));
+    }
+    return result;
+  }, [getEntries]);
+
+  const markOpener = useCallback((id: string) => {
+    openerIdRef.current = id;
+  }, []);
+
+  const handleOpenChange = useCallback((open: boolean) => {
+    const entry = openerIdRef.current ? entriesRef.current.get(openerIdRef.current) : undefined;
+    entry?.options?.onOpenChange?.(open);
+  }, []);
+
   const value = useMemo<PreviewGroupContextValue>(
-    () => ({ getEntries, preview, register }),
-    [getEntries, preview, register],
+    () => ({ getEntries, markOpener, preview, register }),
+    [getEntries, markOpener, preview, register],
   );
 
   if (!enable) return children;
 
-  return <PreviewGroupContext value={value}>{children}</PreviewGroupContext>;
+  return (
+    <PreviewGroupContext value={value}>
+      <ImageViewerRoot getEntries={getViewerEntries} onOpenChange={handleOpenChange}>
+        {children}
+      </ImageViewerRoot>
+    </PreviewGroupContext>
+  );
 });
 
 PreviewGroup.displayName = 'PreviewGroup';

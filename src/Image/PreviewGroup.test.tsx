@@ -1,8 +1,9 @@
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { useEffect } from 'react';
 
 import Image from './Image';
 import PreviewGroup, { usePreviewGroupContext } from './PreviewGroup';
+import { renderWithMotion } from './viewer/testUtils';
 
 vi.mock('@/styles/css', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/styles/css')>();
@@ -103,5 +104,43 @@ describe('PreviewGroup', () => {
     );
 
     expect(context).toBeNull();
+  });
+
+  it('opens a gallery of the group images in DOM order at the clicked one', async () => {
+    renderWithMotion(
+      <PreviewGroup>
+        <Image alt="a" src="https://example.com/a.png" />
+        <Image alt="b" src="https://example.com/b.png" />
+        <Image alt="c" src="https://example.com/c.png" />
+      </PreviewGroup>,
+    );
+
+    fireEvent.click(screen.getByAltText('b'));
+
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.getAttribute('aria-label')).toBe('b');
+    expect(within(dialog).getByText('2 / 3')).toBeTruthy();
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Next' }));
+
+    expect(await within(dialog).findByText('3 / 3')).toBeTruthy();
+    expect(dialog.getAttribute('aria-label')).toBe('c');
+  });
+
+  it("reports the open state to the opened image's own onOpenChange", async () => {
+    const onOpenA = vi.fn();
+    const onOpenB = vi.fn();
+    renderWithMotion(
+      <PreviewGroup>
+        <Image alt="a" preview={{ onOpenChange: onOpenA }} src="https://example.com/a.png" />
+        <Image alt="b" preview={{ onOpenChange: onOpenB }} src="https://example.com/b.png" />
+      </PreviewGroup>,
+    );
+
+    fireEvent.click(screen.getByAltText('a'));
+    await screen.findByRole('dialog');
+
+    expect(onOpenA).toHaveBeenCalledWith(true);
+    expect(onOpenB).not.toHaveBeenCalled();
   });
 });
