@@ -14,6 +14,8 @@ const expectStyled = (el: Element | null, style: SkinStyle) => {
   for (const name of classesOf(style)) expect(el!.classList).toContain(name);
 };
 
+const sharedBorderBox = classesOf(stylex.create({ root: { boxSizing: 'border-box' } }).root);
+
 afterEach(cleanup);
 
 const props = {
@@ -57,7 +59,7 @@ describe('EntityCard in A2uiScope', () => {
 
   test('outside the scope the card keeps lobe-ui Tag and Button', () => {
     const { container } = render(<EntityCard {...props} />);
-    for (const name of classesOf(a2uiStyles.base))
+    for (const name of classesOf(a2uiStyles.base).filter((n) => !sharedBorderBox.includes(n)))
       expect(container.querySelector('.lobe-entity-card')!.classList).not.toContain(name);
     expect(container.querySelector('.lobe-tag')).not.toBeNull();
   });

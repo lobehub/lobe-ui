@@ -10,6 +10,7 @@ import { a2ui } from './tokens.stylex';
 export const a2uiStyles = stylex.create({
   /** Typography baseline every a2ui root sets, so it does not inherit the host's. */
   base: {
+    boxSizing: 'border-box',
     color: a2ui.fg,
     fontFamily: a2ui.fontFamily,
     fontFeatureSettings: 'normal',
@@ -30,6 +31,7 @@ export const a2uiStyles = stylex.create({
     backgroundColor: a2ui.surface,
     backgroundImage: `linear-gradient(180deg, ${a2ui.cardSheen}, transparent 40%)`,
     boxShadow: a2ui.cardShadow,
+    boxSizing: 'border-box',
   },
   /** `.a2-label`: a heading's muted context line (12.5px / 500). */
   label: {
@@ -59,6 +61,7 @@ export const a2uiStyles = stylex.create({
     borderStyle: 'solid',
     borderWidth: 1,
     backgroundColor: a2ui.ink3,
+    boxSizing: 'border-box',
   },
 });
 
