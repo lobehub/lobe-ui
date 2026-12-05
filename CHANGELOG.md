@@ -2,6 +2,32 @@
 
 # Changelog
 
+### [Version&nbsp;6.29.2](https://github.com/lobehub/lobe-ui/compare/v6.29.1...v6.29.2)
+
+<sup>Released on **2026-12-05**</sup>
+
+#### 🐛 Bug Fixes
+
+- **a2ui**: Keep horizontal Steps in their default look inside A2uiScope, size A2UI-skinned roots, cards and wells border-box.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **a2ui**: Keep horizontal Steps in their default look inside A2uiScope, closes [#839](https://github.com/lobehub/lobe-ui/issues/839) ([02a96d9](https://github.com/lobehub/lobe-ui/commit/02a96d9))
+- **a2ui**: Size A2UI-skinned roots, cards and wells border-box, closes [#840](https://github.com/lobehub/lobe-ui/issues/840) ([a8b88ff](https://github.com/lobehub/lobe-ui/commit/a8b88ff))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.29.1](https://github.com/lobehub/lobe-ui/compare/v6.29.0...v6.29.1)
 
 <sup>Released on **2026-12-05**</sup>
