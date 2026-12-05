@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.29.1](https://github.com/lobehub/lobe-ui/compare/v6.29.0...v6.29.1)
+
+<sup>Released on **2026-12-05**</sup>
+
+#### 🐛 Bug Fixes
+
+- **a2ui**: Keep a stat card's wrapped delta 4px under its value.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **a2ui**: Keep a stat card's wrapped delta 4px under its value, closes [#838](https://github.com/lobehub/lobe-ui/issues/838) [lobehub/docs-kit#1](https://github.com/lobehub/docs-kit/issues/1) ([c95fa04](https://github.com/lobehub/lobe-ui/commit/c95fa04))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ## [Version&nbsp;6.29.0](https://github.com/lobehub/lobe-ui/compare/v6.28.0...v6.29.0)
 
 <sup>Released on **2026-12-05**</sup>
