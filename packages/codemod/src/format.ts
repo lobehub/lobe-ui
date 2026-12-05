@@ -40,6 +40,7 @@ const RULE_TITLES: Record<RuleId, string> = {
   R11: 'Table / ProTable props',
   R12: 'DatePicker props',
   R13: 'Test mocks',
+  R14: 'A2UI variant',
 };
 
 const groupTasks = (items: ReportItem[]) => {

@@ -1,4 +1,5 @@
 import type { Rule } from '../../report';
+import { a2uiVariant } from './a2uiVariant';
 import { antClassNames } from './antClassNames';
 import { antdImports } from './antdImports';
 import { changedComponents } from './changedComponents';
@@ -27,4 +28,5 @@ export const v6Rules: Rule[] = [
   tableProps,
   datePickerProps,
   testMocks,
+  a2uiVariant,
 ];

@@ -60,6 +60,7 @@ Reported with file, line and fix, linking the [migration guide](https://ui.lobeh
 | R11  | removed `Table` / `ProTable` props and aliases                                                                                            |
 | R12  | removed `DatePicker` / `DateRangePicker` aliases                                                                                          |
 | R13  | whole-package `vi.mock` / `jest.mock` calls that may lose real exports such as `createStaticStyles` and `Text`                            |
+| R14  | `variant="a2ui"` / `"a2ui-callout"` on lobe-ui components and `[data-variant="a2ui"]` selectors (6.23 – 6.28 → `A2uiScope`)               |
 
 Stylesheets are scanned without rewriting them. Known mappings name the replacement slot or token; unknown matches explicitly require a manual choice. Selectors in JS/TS strings are reported at the containing string's location. Dynamic selector construction, preprocessor expansion and other file types (such as Vue / Svelte / MDX) need a manual search. Only the selected paths are scanned; use `.` to include config and tests, and check ignored / generated sources separately if the app consumes them.
 
