@@ -2,6 +2,31 @@
 
 # Changelog
 
+## [Version&nbsp;1.3.0](https://github.com/lobehub/lobe-ui/compare/codemod@1.2.0...codemod@1.3.0)
+
+<sup>Released on **2026-12-05**</sup>
+
+#### ✨ Features
+
+- **codemod**: Report the A2UI variant removal of 6.29 (R14).
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **codemod**: Report the A2UI variant removal of 6.29 (R14), closes [#841](https://github.com/lobehub/lobe-ui/issues/841) ([831a83a](https://github.com/lobehub/lobe-ui/commit/831a83a))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 # [1.2.0](https://github.com/lobehub/lobe-ui/compare/codemod@1.1.0...codemod@1.2.0) (2026-10-16)
 
 ### ✨ Features
