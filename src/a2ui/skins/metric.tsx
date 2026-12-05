@@ -95,9 +95,11 @@ const styles = stylex.create({
   },
   statCell: {
     containerType: 'inline-size',
-    gap: 8,
+    columnGap: 8,
+    rowGap: 4,
     paddingBlock: 14,
     paddingInline: 16,
+    alignContent: 'flex-start',
     alignItems: 'baseline',
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -107,6 +109,12 @@ const styles = stylex.create({
   },
   statLine: {
     flexBasis: '100%',
+  },
+  statLineAfter: {
+    marginBlockStart: 4,
+  },
+  statLineBefore: {
+    marginBlockEnd: 4,
   },
   statRoot: {
     flex: '1',
@@ -206,10 +214,10 @@ export const statCardSkin: SkinRegistry['statCard'] = {
   styles: ({ valueTone }) => ({
     ...metricSlots,
     cell: styles.statCell,
-    chart: [styles.chart, styles.statLine],
+    chart: [styles.chart, styles.statLine, styles.statLineAfter],
     foot: styles.statFoot,
-    head: [styles.head, styles.statLine],
-    hint: [styles.caption, styles.statLine],
+    head: [styles.head, styles.statLine, styles.statLineBefore],
+    hint: [styles.caption, styles.statLine, styles.statLineAfter],
     mark: [styles.mark, valueTone ? a2uiToneSoft[TONE[valueTone]] : styles.markTile],
     root: [a2uiCard, styles.statRoot],
   }),

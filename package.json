@@ -233,7 +233,7 @@
   "devDependencies": {
     "@bramus/specificity": "2.4.3",
     "@commitlint/cli": "^21.2.3",
-    "@lobehub/docs-kit": "^6.2.1",
+    "@lobehub/docs-kit": "^6.5.0",
     "@lobehub/eslint-config": "4.0.1",
     "@lobehub/fluent-emoji": "^5.0.0",
     "@lobehub/icons": "^6.0.0",
