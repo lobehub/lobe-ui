@@ -2,6 +2,31 @@
 
 # Changelog
 
+## [Version&nbsp;6.29.0](https://github.com/lobehub/lobe-ui/compare/v6.28.0...v6.29.0)
+
+<sup>Released on **2026-12-05**</sup>
+
+#### ✨ Features
+
+- **a2ui**: Move the A2UI look into @lobehub/ui/a2ui.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **a2ui**: Move the A2UI look into @lobehub/ui/a2ui, closes [#837](https://github.com/lobehub/lobe-ui/issues/837) ([0217778](https://github.com/lobehub/lobe-ui/commit/0217778))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ## [Version&nbsp;6.28.0](https://github.com/lobehub/lobe-ui/compare/v6.27.3...v6.28.0)
 
 <sup>Released on **2026-12-05**</sup>
