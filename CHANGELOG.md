@@ -2,6 +2,31 @@
 
 # Changelog
 
+## [Version&nbsp;6.28.0](https://github.com/lobehub/lobe-ui/compare/v6.27.3...v6.28.0)
+
+<sup>Released on **2026-12-05**</sup>
+
+#### ✨ Features
+
+- **image**: Rebuild the preview viewer on ramka.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **image**: Rebuild the preview viewer on ramka, closes [#836](https://github.com/lobehub/lobe-ui/issues/836) ([52f579e](https://github.com/lobehub/lobe-ui/commit/52f579e))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.27.3](https://github.com/lobehub/lobe-ui/compare/v6.27.2...v6.27.3)
 
 <sup>Released on **2026-12-03**</sup>
