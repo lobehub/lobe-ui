@@ -116,4 +116,18 @@ describe('Steps in A2uiScope', () => {
     expect(container.querySelectorAll('li')[1].querySelector('.lucide-x')).not.toBeNull();
     expect(container.querySelector('[aria-current]')).toBeNull();
   });
+
+  test('horizontal steps keep the default look', () => {
+    const items = [{ title: 'A' }, { title: 'B' }];
+    const outside = render(<Steps current={1} items={items} orientation="horizontal" />);
+    const plain = outside.container.innerHTML;
+    outside.unmount();
+
+    const { container } = render(
+      <A2uiScope>
+        <Steps current={1} items={items} orientation="horizontal" />
+      </A2uiScope>,
+    );
+    expect(container.innerHTML).toBe(plain);
+  });
 });
