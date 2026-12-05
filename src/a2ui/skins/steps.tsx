@@ -117,20 +117,26 @@ const renderMarker = ({ status }: StepIndicatorInfo) => {
 };
 
 export const stepsSkin: SkinRegistry['steps'] = {
-  props: ({ current, items }) => ({
-    indicatorRender: renderMarker,
-    orientation: 'vertical',
-    ...(current === undefined ? { current: items.length } : {}),
-  }),
-  styles: () => ({
-    body: styles.body,
-    connector: styles.connector,
-    description: styles.description,
-    head: styles.head,
-    indicator: styles.marker,
-    item: styles.item,
-    root: [a2uiStyles.base, a2uiStyles.card, styles.root],
-    time: styles.time,
-    title: styles.title,
-  }),
+  props: ({ current, items, orientation }) =>
+    orientation === 'horizontal'
+      ? {}
+      : {
+          indicatorRender: renderMarker,
+          orientation: 'vertical',
+          ...(current === undefined ? { current: items.length } : {}),
+        },
+  styles: ({ orientation }) =>
+    orientation === 'horizontal'
+      ? {}
+      : {
+          body: styles.body,
+          connector: styles.connector,
+          description: styles.description,
+          head: styles.head,
+          indicator: styles.marker,
+          item: styles.item,
+          root: [a2uiStyles.base, a2uiStyles.card, styles.root],
+          time: styles.time,
+          title: styles.title,
+        },
 };
