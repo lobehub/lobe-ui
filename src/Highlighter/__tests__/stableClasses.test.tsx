@@ -33,4 +33,19 @@ describe('Highlighter stable classes', () => {
     );
     expect(container.querySelector('.lobe-highlighter')?.hasAttribute('data-expanded')).toBe(false);
   });
+
+  it('collapsible={false} drops the toggle and keeps the code shown', () => {
+    const { container } = render(
+      <Highlighter fullFeatured collapsible={false} defaultExpand={false} language="ts">
+        const a = 1;
+      </Highlighter>,
+    );
+    const root = container.querySelector<HTMLElement>('.lobe-highlighter')!;
+
+    expect(container.querySelector('.lobe-highlighter__expand-toggle')).toBeNull();
+    expect(root.hasAttribute('data-expanded')).toBe(true);
+
+    fireEvent.click(container.querySelector('.lobe-highlighter__header')!);
+    expect(root.hasAttribute('data-expanded')).toBe(true);
+  });
 });

@@ -114,6 +114,10 @@ export const styles = stylex.create({
     width: { default: null, [layoutAnimation]: 'var(--popup-width, auto)' },
   },
 
+  popupInheritFontSize: {
+    fontSize: 'var(--lobe-popover-font-size, inherit)',
+  },
+
   positioner: {
     '--lobe-popover-animation-duration': '150ms',
     '--lobe-popover-animation-duration-exit': '75ms',

@@ -5,7 +5,7 @@ import type { ImagePreviewOptions } from '@/Image';
 export interface ImageGalleryItem {
   /** Alt text; defaults to the caption. */
   alt?: string;
-  /** Laid over the bottom of the image (`a2ui`) or under it (`default`). */
+  /** Shown under the image, or over its bottom edge with `captionPlacement="overlay"`. */
   caption?: string;
   url: string;
 }
@@ -22,9 +22,14 @@ export interface ImageGalleryStyles {
   root?: CSSProperties;
 }
 
-export type ImageGalleryVariant = 'default' | 'a2ui';
+export type ImageGalleryCaptionPlacement = 'below' | 'overlay';
 
 export interface ImageGalleryProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * Where captions go: `below` each tile, or `overlay` on a dark fade over the bottom of the image.
+   * @default 'below'
+   */
+  captionPlacement?: ImageGalleryCaptionPlacement;
   classNames?: ImageGalleryClassNames;
   /** Columns, 2 to 4. @default 3 */
   columns?: number;
@@ -37,10 +42,4 @@ export interface ImageGalleryProps extends HTMLAttributes<HTMLDivElement> {
   preview?: boolean | ImagePreviewOptions;
   ref?: Ref<HTMLDivElement>;
   styles?: ImageGalleryStyles;
-  /**
-   * `default`: lobe-ui image tiles with the caption below.
-   * `a2ui`: the A2UI playground gallery (12px hairline tiles, captions on a dark fade, hover zoom).
-   * @default 'default'
-   */
-  variant?: ImageGalleryVariant;
 }

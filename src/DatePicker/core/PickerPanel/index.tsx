@@ -81,15 +81,17 @@ export interface BasePickerPanelProps<DateType extends object = any>
   defaultPickerValue?: DateType | null;
 
   direction?: 'ltr' | 'rtl';
+  fixedWeeks?: boolean;
   format?: string | null;
+
   /** @private This is internal usage. Do not use in your production env */
   hideHeader?: boolean;
-
   /** @private Used for Picker passing */
   hoverRangeValue?: [start: DateType, end: DateType] | null;
   // Hover
   /** @private Used for Picker passing */
   hoverValue?: DateType[] | null;
+
   // Mode
   mode?: PanelMode;
 
@@ -104,19 +106,18 @@ export interface BasePickerPanelProps<DateType extends object = any>
    * Not mean the PickerPanel `onChange` event.
    */
   onPanelChange?: OnPanelChange<DateType>;
-
   onPickerValueChange?: (date: DateType) => void;
+
   // Value
   onSelect?: (date: DateType) => void;
-
   picker?: PickerMode;
   pickerValue?: DateType | null;
+
   // Style
   prefixCls?: string;
 
   // Time
   showTime?: true | SharedTimeProps<DateType> | null;
-
   // Week
   /**
    * Only worked in `date` mode. Show the current week
@@ -409,6 +410,7 @@ function PickerPanel<DateType extends object = any>(
   const panelProps = pickProps(props, [
     // Week
     'showWeek',
+    'fixedWeeks',
 
     // Icons
     'prevIcon',

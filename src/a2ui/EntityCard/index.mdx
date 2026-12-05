@@ -1,0 +1,23 @@
+---
+title: EntityCard
+description: The A2UI look of EntityCard, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import A2ui from './demos/index.tsx?demo';
+import A2uiImage from './demos/Image.tsx?demo';
+import A2uiHorizontal from './demos/Horizontal.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, `EntityCard` takes the look of the [A2UI playground](https://a2ui.open.bot/components/EntityCard) entity card (the CopilotKit standard `EntityCard`): a 16px card, compact type that follows the surrounding font size, a soft badge pill and pill buttons. Colours stay the lobe-ui theme's.
+
+<Demo of={A2ui} layout="bare" />
+
+With images and actions, side by side at a fixed `width`:
+
+<Demo of={A2uiImage} layout="bare" />
+
+`layout="horizontal"`, with and without an image:
+
+<Demo of={A2uiHorizontal} layout="bare" />
+
+See [EntityCard](/components/entity-card) for the component's API and its default look.

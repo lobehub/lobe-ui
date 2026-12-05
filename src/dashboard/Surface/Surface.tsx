@@ -6,9 +6,9 @@ import clsx from 'clsx';
 import { ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { a2uiStyles } from '@/internal/a2ui/styles';
 import Skeleton from '@/Skeleton';
 import Spin from '@/Spin';
+import { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
 
@@ -25,23 +25,23 @@ const defined = (node: ReactNode) => node !== null && node !== undefined && node
  * `description` or `extra` it gets a header and a padded body that lets a
  * trailing table meet the card edges.
  */
-function Surface({
-  bleed = false,
-  chart,
-  children,
-  className,
-  description,
-  extra,
-  href,
-  loading,
-  padded,
-  renderLink,
-  style,
-  title,
-  variant = 'default',
-  ...rest
-}: SurfaceProps) {
-  const isA2ui = variant === 'a2ui';
+function Surface(rawProps: SurfaceProps) {
+  const [props, skin] = useSkin('surface', rawProps);
+  const {
+    bleed = false,
+    chart,
+    children,
+    className,
+    description,
+    extra,
+    href,
+    loading,
+    padded,
+    renderLink,
+    style,
+    title,
+    ...rest
+  } = props;
   const depth = useSurfaceDepth();
   const link = useSurfaceLink(renderLink);
   const cardStyles = useSurfaceCardStyles();
@@ -53,19 +53,12 @@ function Surface({
   const heading = (
     <div {...styleProps(styles.heading, dashboardSurfaceClasses('heading'))}>
       {defined(title) ? (
-        <div
-          {...styleProps(
-            [styles.title, isA2ui && [a2uiStyles.title, styles.a2uiTitle]],
-            dashboardSurfaceClasses('title'),
-          )}
-        >
+        <div {...styleProps([styles.title, skin.title], dashboardSurfaceClasses('title'))}>
           {title}
         </div>
       ) : null}
       {defined(description) ? (
-        <div
-          {...styleProps([styles.desc, isA2ui && styles.a2uiDesc], dashboardSurfaceClasses('desc'))}
-        >
+        <div {...styleProps([styles.desc, skin.desc], dashboardSurfaceClasses('desc'))}>
           {description}
         </div>
       ) : null}
@@ -98,10 +91,11 @@ function Surface({
       <div
         {...styleProps(
           [
-            isA2ui ? [a2uiStyles.base, a2uiStyles.card] : cardStyles,
+            cardStyles,
             styles.content,
             styles.clip,
             Boolean(href) && [styles.cardLinked, surfaceMarker],
+            skin.root,
           ],
           clsx(
             dashboardSurfaceClasses(),
@@ -114,17 +108,11 @@ function Surface({
         {...toDataAttributes({
           bleed,
           linked: Boolean(href),
-          variant: isA2ui ? variant : undefined,
         })}
         {...rest}
       >
         {hasHeader ? (
-          <div
-            {...styleProps(
-              [styles.header, isA2ui && styles.a2uiHeader],
-              dashboardSurfaceClasses('header'),
-            )}
-          >
+          <div {...styleProps([styles.header, skin.header], dashboardSurfaceClasses('header'))}>
             {href
               ? link({
                   children: (
@@ -161,7 +149,7 @@ function Surface({
         {pad ? (
           <div
             {...styleProps(
-              [styles.body, isA2ui && styles.a2uiBody],
+              [styles.body, skin.body],
               clsx(dashboardSurfaceClasses('body'), surfaceClassNames.tableBleed),
             )}
           >

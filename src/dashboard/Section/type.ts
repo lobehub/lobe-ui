@@ -8,8 +8,8 @@ export interface SectionProps extends Omit<FlexboxProps, 'title'> {
   desc?: ReactNode;
   extra?: ReactNode;
   /**
-   * Context after the title on the same baseline (`variant="a2ui"`): a muted, sentence-case label
-   * such as "Overview", never a tracked uppercase kicker above it.
+   * Context after the title on the same baseline: a muted, sentence-case label such as "Overview",
+   * never a tracked uppercase kicker above it. Not shown with `variant="card"`.
    */
   eyebrow?: ReactNode;
   fontSize?: number;
@@ -23,8 +23,8 @@ export interface SectionProps extends Omit<FlexboxProps, 'title'> {
   renderLink?: SurfaceRenderLink;
   title?: ReactNode;
   /**
-   * `default` is a titled page section; `card` wraps it in a Surface; `a2ui` is the A2UI playground
-   * `Section` (15px title with its `eyebrow` after it, a muted description, children 12px apart).
+   * `default` is a titled page section; `card` wraps it in a Surface.
+   * @default 'default'
    */
-  variant?: 'default' | 'card' | 'a2ui';
+  variant?: 'default' | 'card';
 }

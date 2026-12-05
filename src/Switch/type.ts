@@ -20,11 +20,11 @@ export type SwitchClickEventHandler = SwitchChangeEventHandler;
 
 export interface SwitchClassNames {
   content?: string;
-  /** The description under the label (`variant="a2ui"`). */
+  /** The description under the label. */
   description?: string;
-  /** The well row around label and switch (`variant="a2ui"`). */
+  /** The row around the label, the description and the switch. */
   field?: string;
-  /** The label (`variant="a2ui"`). */
+  /** The label. */
   label?: string;
   root?: string;
   thumb?: string;
@@ -38,8 +38,6 @@ export interface SwitchStyles {
   root?: CSSProperties;
   thumb?: CSSProperties;
 }
-
-export type SwitchVariant = 'default' | 'a2ui';
 
 export interface SwitchContextType {
   isChecked: boolean;
@@ -56,6 +54,11 @@ export type SwitchRootProps = Omit<ComponentProps<typeof Switch.Root>, 'render'>
 export type SwitchThumbProps = Omit<ComponentProps<typeof Switch.Thumb>, 'render'> &
   ComponentProps<'span'> & {
     size?: SwitchSize;
+    /**
+     * Widen the thumb while the switch is pressed
+     * @default true
+     */
+    stretchOnPress?: boolean;
   };
 
 export type SwitchIconPosition = 'left' | 'right' | 'thumb';
@@ -99,7 +102,7 @@ export interface SwitchProps extends AriaAttributes {
    */
   defaultValue?: boolean;
   /**
-   * Muted line under `label` (`variant="a2ui"`)
+   * Muted line under `label`
    */
   description?: ReactNode;
   /**
@@ -111,7 +114,7 @@ export interface SwitchProps extends AriaAttributes {
    */
   id?: string;
   /**
-   * Label on the left of the switch, in one well row with `description` (`variant="a2ui"`)
+   * Label on the left of the switch, in one row with `description`; clicking it toggles the switch
    */
   label?: ReactNode;
   /**
@@ -144,6 +147,11 @@ export interface SwitchProps extends AriaAttributes {
    */
   size?: SwitchSize;
   /**
+   * Widen the thumb while the switch is pressed
+   * @default true
+   */
+  stretchOnPress?: boolean;
+  /**
    * Custom inline style
    */
   style?: CSSProperties;
@@ -167,10 +175,4 @@ export interface SwitchProps extends AriaAttributes {
    * Alias for `checked`
    */
   value?: boolean;
-  /**
-   * `a2ui`: the A2UI playground switch, a 32 × 18px track with a 16px thumb; with `label` or
-   * `description` it sits on the right of a well row that holds them.
-   * @default 'default'
-   */
-  variant?: SwitchVariant;
 }

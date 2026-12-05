@@ -10,9 +10,10 @@ export type AvatarGeneratedFallbackVariant =
 
 /**
  * How the avatar renders when there is no image, emoji or custom node:
- * `text` renders the uppercase initials, every other value draws a generated `boring-avatars` SVG.
+ * `text` renders the uppercase text, `initials` the initials of the name on a preset palette tint
+ * picked by the name, every other value draws a generated `boring-avatars` SVG.
  */
-export type AvatarFallbackVariant = 'text' | AvatarGeneratedFallbackVariant;
+export type AvatarFallbackVariant = 'text' | 'initials' | AvatarGeneratedFallbackVariant;
 
 export interface AvatarClassNames {
   content?: string;
@@ -81,7 +82,9 @@ export interface AvatarProps extends ComponentProps<'div'> {
   /**
    * Rendering when there is no image, emoji or custom node. A plain text `avatar` is treated as a
    * name: the generated variants are seeded by `title`, then `alt`, then the `avatar` string;
-   * `text` renders the uppercase text instead.
+   * `text` renders the uppercase text instead; `initials` renders the first letters of the first
+   * and last word of the `avatar` string, `title` or `alt`, tinted with a lobe-ui preset palette
+   * picked by that name (unless `background` is set).
    * @default 'marble'
    */
   fallbackVariant?: AvatarFallbackVariant;
@@ -178,7 +181,7 @@ export interface AvatarGroupProps
     count?: string;
   };
   items: AvatarGroupItemType[];
-  /** Muted text after the stack, e.g. "9 reviewers on this PR" (`variant="a2ui"`). */
+  /** Muted text after the stack, e.g. "9 reviewers on this PR". */
   label?: ReactNode;
   max?: number;
   onClick?: (props: { item: AvatarGroupItemType; key: string }) => void;
@@ -188,10 +191,9 @@ export interface AvatarGroupProps
     count?: CSSProperties;
   };
   /**
-   * Avatar variant; `a2ui` draws the A2UI playground group instead: initials tinted by the
-   * name's hue (`title`, then `label`, `alt`), a 2px ring, a `+N` count and `label`.
+   * Avatar variant
    * @default 'borderless'
    */
-  variant?: AvatarProps['variant'] | 'a2ui';
+  variant?: AvatarProps['variant'];
   zIndexReverse?: boolean;
 }

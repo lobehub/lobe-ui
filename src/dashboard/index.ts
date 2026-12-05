@@ -50,7 +50,12 @@ export {
   formatInteger,
 } from './FilterStrip';
 export { default as LabelWithKey, type LabelWithKeyProps } from './LabelWithKey';
-export { type MetricItem, default as MetricStrip, type MetricStripProps } from './MetricStrip';
+export {
+  type MetricDirection,
+  type MetricItem,
+  default as MetricStrip,
+  type MetricStripProps,
+} from './MetricStrip';
 export { default as PageHeader, type PageHeaderProps } from './PageHeader';
 export {
   LoadingAnnouncer,

@@ -15,21 +15,19 @@ import {
 
 import formMessages from '@/i18n/resources/en/form';
 import { useTranslation } from '@/i18n/useTranslation';
-import { a2uiFieldStyles } from '@/internal/a2ui/standardField';
 import { styleProps } from '@/styles/stylex/props';
 import { useResponsive } from '@/styles/theme/scope';
 
 import FormDivider from '../Form/components/FormDivider';
 import FormTitle from '../Form/components/FormTitle';
 import { fieldLayoutStyles, fieldStyles } from '../Form/style';
-import { styles as a2uiFormStyles } from './a2uiStyle';
 import { resolveBinding } from './binding';
 import { useFormKitContext } from './context';
 import type { FieldValidator } from './engine/types';
 import { getInternals } from './instance';
 import { toFieldValidator } from './schema';
 import { formKitClasses } from './stable';
-import { fieldKitStyles } from './style';
+import { fieldKitStyles, plainStyles } from './style';
 import type { FieldRenderProps, FormFieldProps, FormValues } from './type';
 import { useStoreSelector } from './useStoreSelector';
 
@@ -251,24 +249,30 @@ const FormField = memo<FormFieldProps>(
     const mergedLayout = layout || (mobile ? 'vertical' : config.layout);
     const mergedVariant = variant || config.variant;
 
-    if (mergedVariant === 'a2ui') {
-      // Adapted from CopilotKit Gen UI 2.0 standard catalog (MIT): `Field`, the label above the
-      // control.
+    if (mergedVariant === 'plain') {
       const note = extra ?? desc;
+      const skin = config.skin ?? {};
       return (
         <div
-          {...styleProps(a2uiFieldStyles.field, clsx(formKitClasses('field'), className), style)}
+          {...styleProps(
+            [plainStyles.field, skin.field],
+            clsx(formKitClasses('field'), className),
+            style,
+          )}
         >
           {label != null && label !== '' && (
             <label
-              {...styleProps(a2uiFieldStyles.label, formKitClasses('field-label'))}
+              {...styleProps([plainStyles.label, skin.label], formKitClasses('field-label'))}
               htmlFor={labelFor}
             >
               {label}
               {required ? (
                 <span
                   aria-hidden
-                  {...styleProps(a2uiFormStyles.required, formKitClasses('field-required'))}
+                  {...styleProps(
+                    [plainStyles.required, skin.required],
+                    formKitClasses('field-required'),
+                  )}
                 >
                   *
                 </span>
@@ -277,7 +281,9 @@ const FormField = memo<FormFieldProps>(
           )}
           {control}
           {note != null && (
-            <div {...styleProps(a2uiFormStyles.extra, formKitClasses('field-extra'))}>{note}</div>
+            <div {...styleProps([plainStyles.extra, skin.extra], formKitClasses('field-extra'))}>
+              {note}
+            </div>
           )}
         </div>
       );

@@ -1,3 +1,3 @@
 export default {
-  'progress.a2uiCaption': '{value} of {total}',
+  'progress.ofTotal': '{value} of {total}',
 } as const;

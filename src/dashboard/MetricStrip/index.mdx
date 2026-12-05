@@ -5,7 +5,6 @@ category: Data Display
 order: 5
 ---
 
-import DemoA2ui from './demos/a2ui.tsx?demo';
 import DemoIndex from './demos/index.tsx?demo';
 import DemoCompact from './demos/compact.tsx?demo';
 import DemoSplit from './demos/split.tsx?demo';
@@ -28,11 +27,13 @@ import { dashboardMetricStripClasses } from './stable';
 
 <Demo of={DemoCompact} />
 
+## Delta arrows and figures
+
+`deltaIcon` prefixes each delta with an arrow for its direction, and `inferDirection` reads a missing `direction` from the delta's sign (a leading `-` is down, any other delta up). `valueRender` renders each figure in place of the plain `value`, for example to format numbers or fit a long figure to its cell.
+
 ## A2UI
 
-`variant="a2ui"` is the [A2UI playground](https://a2ui.open.bot/components/StatGroup) `StatGroup`: one card whose cells are divided by hairlines, each with a label, a figure that scales with its cell and a delta whose arrow follows `direction` (or the delta's sign). `hint` becomes a caption under the delta.
-
-<Demo of={DemoA2ui} layout="bare" />
+For the A2UI look, see [A2UI MetricStrip](/components/a2ui/metric-strip).
 
 ## APIs
 

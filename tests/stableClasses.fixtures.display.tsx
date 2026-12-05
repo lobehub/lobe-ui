@@ -240,7 +240,7 @@ export const DISPLAY_FIXTURES: Record<string, StableFixture> = {
   },
   Carousel: {
     classes: carouselClasses,
-    conditional: ['prev', 'next', 'scroller'],
+    conditional: ['prev', 'next'],
     render: ({ className }) => (
       <Carousel className={className}>
         <div>One</div>
@@ -283,12 +283,11 @@ export const DISPLAY_FIXTURES: Record<string, StableFixture> = {
   },
   Descriptions: {
     classes: descriptionsClasses,
-    conditional: ['item', 'hint'],
     render: ({ className }) => (
       <Descriptions
         className={className}
         extra="Extra"
-        items={[{ children: 'Value', label: 'Label' }]}
+        items={[{ children: 'Value', hint: 'Hint', label: 'Label' }]}
         title="Title"
       />
     ),
@@ -425,8 +424,7 @@ export const DISPLAY_FIXTURES: Record<string, StableFixture> = {
   },
   List: {
     classes: listClasses,
-    // a2ui-only parts (`variant="a2ui"`).
-    conditional: ['marker', 'value', 'children', 'button'],
+    conditional: ['marker', 'head', 'children'],
     render: ({ className }) => (
       <List
         glide
@@ -469,7 +467,7 @@ export const DISPLAY_FIXTURES: Record<string, StableFixture> = {
   },
   Progress: {
     classes: progressClasses,
-    conditional: ['caption', 'segment', 'rest'],
+    conditional: ['caption', 'segment', 'rest', 'ring'],
     render: ({ className }) => <Progress className={className} label="Label" percent={40} />,
   },
   ProgressiveBlur: {
@@ -514,7 +512,7 @@ export const DISPLAY_FIXTURES: Record<string, StableFixture> = {
   },
   Skeleton: {
     classes: skeletonClasses,
-    // `variant="a2ui"` parts.
+    // Parts of `type="text" | "card" | "chart"`.
     conditional: ['line', 'avatar', 'body', 'bar'],
     render: ({ className }) => <Skeleton className={className} />,
   },
@@ -559,7 +557,7 @@ export const DISPLAY_FIXTURES: Record<string, StableFixture> = {
   },
   Steps: {
     classes: stepsClasses,
-    conditional: ['time'],
+    conditional: ['head', 'time'],
     render: ({ className }) => (
       <Steps
         className={className}

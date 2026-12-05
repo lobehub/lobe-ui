@@ -1,81 +1,14 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `ComparisonTable` in `renderers/data.tsx`.
-// The `d*` entries restyle the same markup for `variant="default"`, the plain lobe-ui card.
+const fillBorder = `var(--lobe-fill-border, ${cssVar.colorFill})`;
+
+// Adapted from CopilotKit (MIT), `ComparisonTable` in `renderers/data.tsx`.
 export const styles = stylex.create({
-  dCard: {
-    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
-    borderRadius: cssVar.borderRadiusLG,
-    borderStyle: 'solid',
-    borderWidth: 1,
-    backgroundColor: cssVar.colorBgContainer,
-    color: cssVar.colorText,
-    fontFamily: cssVar.fontFamily,
-    fontSize: cssVar.fontSize,
-    lineHeight: cssVar.lineHeight,
-  },
-  dCell: {
+  cell: {
     paddingBlock: 12,
     paddingInline: 16,
-  },
-  dCheck: {
-    backgroundColor: 'transparent',
-    color: cssVar.colorSuccess,
-    verticalAlign: 'middle',
-  },
-  dCross: {
-    color: cssVar.colorTextQuaternary,
-  },
-  dFeature: {
-    paddingBlock: 12,
-    color: cssVar.colorText,
-    fontSize: cssVar.fontSize,
-  },
-  dFeatureHead: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSizeSM,
-    fontWeight: 400,
-  },
-  dHeader: {
-    paddingBlock: 12,
-  },
-  dHighlight: {
-    backgroundColor: cssVar.colorFillQuaternary,
-  },
-  dHighlightHead: {
-    backgroundColor: cssVar.colorFillQuaternary,
-    boxShadow: `inset 0 2px 0 ${cssVar.colorPrimary}`,
-  },
-  dLine: {
-    borderBlockEndColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
-  },
-  dOptionName: {
-    color: cssVar.colorText,
-    fontSize: cssVar.fontSize,
-    fontWeight: 500,
-  },
-  dRowHover: {
-    backgroundColor: { 'default': null, ':hover': cssVar.colorFillQuaternary },
-  },
-  dTableRuled: {
-    borderBlockStartColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
-  },
-  dTitle: {
-    color: cssVar.colorTextHeading,
-    fontSize: cssVar.fontSize,
-    fontWeight: 500,
-    letterSpacing: 'normal',
-  },
-  dValue: {
-    color: cssVar.colorText,
-    fontSize: cssVar.fontSize,
-  },
-  cell: {
-    paddingBlock: 10,
-    paddingInline: 12,
     fontVariantNumeric: 'tabular-nums',
     textAlign: 'center',
     verticalAlign: 'middle',
@@ -84,27 +17,26 @@ export const styles = stylex.create({
   check: {
     borderRadius: 999,
     placeItems: 'center',
-    backgroundColor: `color-mix(in oklch, ${a2ui.positive} 16%, transparent)`,
-    color: a2ui.positive,
+    backgroundColor: 'transparent',
+    color: cssVar.colorSuccess,
     display: 'inline-grid',
-    // Baseline-aligned like the playground: the chip's bottom sits on the text baseline.
-    verticalAlign: 'baseline',
+    verticalAlign: 'middle',
     height: 20,
     width: 20,
   },
   cross: {
-    color: `color-mix(in oklab, ${a2ui.fgMuted} 45%, transparent)`,
+    color: cssVar.colorTextQuaternary,
     display: 'inline',
     verticalAlign: 'middle',
   },
   empty: {
-    color: `color-mix(in oklab, ${a2ui.fgMuted} 40%, transparent)`,
+    color: `color-mix(in oklab, ${cssVar.colorTextSecondary} 40%, transparent)`,
   },
   feature: {
-    paddingBlock: 10,
+    paddingBlock: 12,
     paddingInline: 16,
-    color: a2ui.fg85,
-    fontSize: 12.5,
+    color: cssVar.colorText,
+    fontSize: cssVar.fontSize,
     textAlign: 'start',
     verticalAlign: 'middle',
     whiteSpace: 'normal',
@@ -112,9 +44,9 @@ export const styles = stylex.create({
   featureHead: {
     paddingBlock: 12,
     paddingInline: 16,
-    color: a2ui.fgMuted,
-    fontSize: 11.5,
-    fontWeight: 500,
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSizeSM,
+    fontWeight: 400,
     textAlign: 'start',
     verticalAlign: 'bottom',
     whiteSpace: 'nowrap',
@@ -126,16 +58,16 @@ export const styles = stylex.create({
     minWidth: 0,
   },
   highlight: {
-    backgroundColor: `color-mix(in oklch, ${a2ui.accent} 7%, transparent)`,
+    backgroundColor: cssVar.colorFillQuaternary,
   },
   highlightHead: {
-    backgroundColor: `color-mix(in oklch, ${a2ui.accent} 7%, transparent)`,
-    boxShadow: `inset 0 2px 0 ${a2ui.accent}`,
+    backgroundColor: cssVar.colorFillQuaternary,
+    boxShadow: `inset 0 2px 0 ${cssVar.colorPrimary}`,
   },
   optionHead: {
     paddingBlock: 12,
-    paddingInline: 12,
-    color: a2ui.fg,
+    paddingInline: 16,
+    color: cssVar.colorText,
     fontWeight: 500,
     textAlign: 'center',
     verticalAlign: 'bottom',
@@ -148,29 +80,35 @@ export const styles = stylex.create({
     flexDirection: 'column',
   },
   optionName: {
-    color: a2ui.fg80,
-    fontSize: 12.5,
-    fontWeight: 600,
-  },
-  optionNameActive: {
-    color: a2ui.fg,
+    color: cssVar.colorText,
+    fontSize: cssVar.fontSize,
+    fontWeight: 500,
   },
   root: {
+    borderColor: fillBorder,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
     overflow: 'hidden',
+    backgroundColor: cssVar.colorBgContainer,
+    color: cssVar.colorText,
     display: 'flex',
     flexDirection: 'column',
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
     minWidth: 0,
     width: '100%',
   },
   row: {
     transition: 'background-color 150ms',
-    backgroundColor: { 'default': null, ':hover': a2ui.overlay2 },
-    borderBlockEndColor: a2ui.line,
+    backgroundColor: { 'default': null, ':hover': cssVar.colorFillQuaternary },
+    borderBlockEndColor: fillBorder,
     borderBlockEndStyle: { 'default': 'solid', ':last-child': 'none' },
     borderBlockEndWidth: 1,
   },
   headRow: {
-    borderBlockEndColor: a2ui.line,
+    borderBlockEndColor: fillBorder,
     borderBlockEndStyle: 'solid',
     borderBlockEndWidth: 1,
   },
@@ -197,12 +135,23 @@ export const styles = stylex.create({
     width: '100%',
   },
   tableRuled: {
-    borderBlockStartColor: a2ui.line,
+    borderBlockStartColor: fillBorder,
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
   },
+  title: {
+    margin: 0,
+    overflow: 'hidden',
+    color: cssVar.colorTextHeading,
+    fontSize: cssVar.fontSize,
+    fontWeight: 500,
+    letterSpacing: 'normal',
+    lineHeight: 1.5,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
   value: {
-    color: a2ui.fg90,
-    fontSize: 12.5,
+    color: cssVar.colorText,
+    fontSize: cssVar.fontSize,
   },
 });

@@ -1,13 +1,16 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
 const WIDE = '@container (min-width: 520px)';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/domain.tsx` RecipeCard.
-// The `d*` entries restyle the same markup for `variant="default"`, the plain lobe-ui card.
+// Adapted from CopilotKit (MIT), `renderers/domain.tsx` RecipeCard.
 export const styles = stylex.create({
+  chips: {
+    gap: 6,
+    display: 'flex',
+    flexWrap: 'wrap',
+  },
   column: {
     gap: 8,
     display: 'flex',
@@ -29,24 +32,24 @@ export const styles = stylex.create({
     paddingBlockStart: '14px',
   },
   count: {
-    color: a2ui.fgMuted,
-    fontSize: 11,
+    color: cssVar.colorTextDescription,
+    fontSize: cssVar.fontSizeSM,
     fontVariantNumeric: 'tabular-nums',
   },
   cover: {
     overflow: 'hidden',
-    backgroundColor: a2ui.overlay2_5,
+    backgroundColor: cssVar.colorFillQuaternary,
     blockSize: 160,
     position: 'relative',
   },
   coverFade: {
     inset: 0,
-    backgroundImage: `linear-gradient(to top, ${a2ui.surface}, color-mix(in srgb, ${a2ui.surface} 45%, transparent), color-mix(in srgb, ${a2ui.surface} 10%, transparent))`,
+    backgroundImage: `linear-gradient(to top, ${cssVar.colorBgElevated}, color-mix(in srgb, ${cssVar.colorBgElevated} 45%, transparent), color-mix(in srgb, ${cssVar.colorBgElevated} 10%, transparent))`,
     position: 'absolute',
   },
   done: {
-    color: a2ui.fgMuted,
-    textDecorationColor: a2ui.overlay15,
+    color: cssVar.colorTextSecondary,
+    textDecorationColor: cssVar.colorFill,
     textDecorationLine: 'line-through',
   },
   header: {
@@ -62,27 +65,33 @@ export const styles = stylex.create({
     marginBlockStart: -40,
     position: 'relative',
   },
+  img: {
+    blockSize: '100%',
+    display: 'block',
+    inlineSize: '100%',
+    objectFit: 'cover',
+  },
   ingredient: {
-    borderRadius: 6,
+    borderRadius: cssVar.borderRadiusSM,
     gap: 10,
     paddingBlock: 6,
     paddingInline: 4,
     alignItems: 'flex-start',
-    backgroundColor: { 'default': null, ':hover': a2ui.overlay2_5 },
+    backgroundColor: { 'default': null, ':hover': cssVar.colorFillQuaternary },
     cursor: 'pointer',
     display: 'flex',
     transitionDuration: '150ms',
     transitionProperty: 'background-color',
   },
-  ingredientBox: {
-    flexShrink: 0,
-    marginBlockStart: 1,
-  },
   ingredientText: {
-    fontSize: 13,
-    lineHeight: 1.375,
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
     transitionDuration: '150ms',
     transitionProperty: 'color',
+  },
+  label: {
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSizeSM,
   },
   list: {
     margin: 0,
@@ -94,20 +103,29 @@ export const styles = stylex.create({
   progress: {
     borderRadius: 999,
     overflow: 'hidden',
-    backgroundColor: a2ui.overlay6,
+    backgroundColor: cssVar.colorFillSecondary,
     blockSize: 3,
   },
   progressBar: {
     borderRadius: 999,
-    backgroundColor: 'var(--lobe-purple-8)',
+    backgroundColor: cssVar.colorPrimary,
     blockSize: '100%',
     transitionDuration: '300ms',
     transitionProperty: 'width',
   },
   root: {
+    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
     overflow: 'hidden',
+    backgroundColor: cssVar.colorBgContainer,
+    color: cssVar.colorText,
     containerType: 'inline-size',
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
     inlineSize: '100%',
+    lineHeight: cssVar.lineHeight,
     minInlineSize: 0,
   },
   sectionHead: {
@@ -122,14 +140,16 @@ export const styles = stylex.create({
   stepNumber: {
     borderRadius: 999,
     borderStyle: 'solid',
-    borderWidth: 1,
+    borderWidth: 0,
     alignItems: 'center',
+    backgroundColor: cssVar.colorFillSecondary,
     blockSize: 20,
+    color: cssVar.colorText,
     display: 'flex',
     flexShrink: 0,
-    fontSize: 10.5,
+    fontSize: cssVar.fontSizeSM,
     fontVariantNumeric: 'tabular-nums',
-    fontWeight: 600,
+    fontWeight: 500,
     inlineSize: 20,
     justifyContent: 'center',
   },
@@ -142,55 +162,15 @@ export const styles = stylex.create({
     flexDirection: 'column',
   },
   stepText: {
-    color: a2ui.fg85,
-    fontSize: 13,
-    lineHeight: 1.625,
+    color: cssVar.colorText,
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
   },
   title: {
-    fontSize: 16,
-    fontWeight: 600,
-    letterSpacing: '-0.025em',
-    lineHeight: 1.375,
-  },
-
-  // variant="default": the plain lobe-ui card.
-  dCount: {
-    color: cssVar.colorTextDescription,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dIngredient: {
-    borderRadius: cssVar.borderRadiusSM,
-    backgroundColor: { 'default': null, ':hover': cssVar.colorFillQuaternary },
-  },
-  dIngredientText: {
-    fontSize: cssVar.fontSize,
-    lineHeight: cssVar.lineHeight,
-  },
-  dLabel: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dProgress: {
-    backgroundColor: cssVar.colorFillSecondary,
-  },
-  dProgressBar: {
-    backgroundColor: cssVar.colorPrimary,
-  },
-  dStepNumber: {
-    borderWidth: 0,
-    backgroundColor: cssVar.colorFillSecondary,
-    color: cssVar.colorText,
-    fontSize: cssVar.fontSizeSM,
-    fontWeight: 500,
-  },
-  dStepText: {
-    color: cssVar.colorText,
-    fontSize: cssVar.fontSize,
-    lineHeight: cssVar.lineHeight,
-  },
-  dTitle: {
     color: cssVar.colorTextHeading,
     fontSize: cssVar.fontSizeHeading4,
+    fontWeight: 600,
     letterSpacing: 'normal',
+    lineHeight: 1.375,
   },
 });

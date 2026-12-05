@@ -1,0 +1,15 @@
+---
+title: Table
+description: The A2UI look of Table, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Table takes the look of the [A2UI playground](https://a2ui.open.bot/components/DataTable) data table: the table sits in a card whose title bar carries the `title` and the row count, hairline rows under a tinted header row, and the compact pager footer (`1-5 of 8  ‹ 1 / 2 ›`) that appears once the rows outnumber `pagination.pageSize`. `searchable` adds a search box that filters rows by any text or number value. Cells never wrap: a table wider than its card scrolls inside it and fades the edge that still hides columns, and sort icons stay hidden until the header is hovered. Give numeric columns `align: 'right'` (their values then read at full contrast) and render status columns with `Tag shape="round" size="small"`.
+
+The scope only fills props you leave unset: `titleBar`, `paginationVariant="compact"`, `emptyIcon={null}` and `scroll={{ x: 'max-content' }}`. Each of them also works on its own outside the scope.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [Table](/components/table) for the component's API and its default look.

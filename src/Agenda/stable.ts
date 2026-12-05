@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const agendaClasses = stableClasses({
   block: 'agenda',
-  dataAttributes: ['tone', 'variant'],
+  dataAttributes: ['tone'],
   elements: [
     'header',
     'title',

@@ -146,6 +146,7 @@ Additionally, Button forwards the native `<button>` attributes.
 | `status`      | no              | `stable` \| `beta` \| `experimental` \| `deprecated`                                                                          |
 | `since`       | no              | Version string                                                                                                                |
 | `route`       | no              | Override the URL; component pages must stay under `/components/`                                                              |
+| `importFrom`  | no              | Module for the header import line when the page documents another entry's export (docs-kit > 6.4.1)                           |
 
 Anything else (`group`, `nav`, `apiHeader`, dumi's `hero`) is ignored — remove it.
 

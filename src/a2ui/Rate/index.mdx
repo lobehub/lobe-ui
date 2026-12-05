@@ -1,0 +1,15 @@
+---
+title: Rate
+description: The A2UI look of Rate, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Entry
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Any Rate takes a `label` above the stars, `showValue` for the value to one decimal and a `reviewCount` after them. `character` can also be a function of `{ index, part }` that draws the `empty` and the `fill` glyph separately.
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Rate takes the look of the [A2UI playground](https://a2ui.open.bot/components/Rating) rating: a read-only row of 16px outlined stars with the value shown.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [Rate](/components/rate) for the component's API and its default look.

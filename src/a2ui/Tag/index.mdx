@@ -1,0 +1,18 @@
+---
+title: Tag
+description: The A2UI look of Tag, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+import DemoA2uiTones from './demos/Tones.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, `Tag` takes the look of the [A2UI playground](https://a2ui.open.bot/components/TagList) tag list: a soft tinted chip with a hairline. With `shape="round"` it is the playground's badge pill. Apps that never import `@lobehub/ui/a2ui` ship none of this styling.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+Inside the scope, `color` picks the tone: `success` / `green` positive, `error` / `red` negative, `warning` / `gold` / `orange` warning, `info` / `processing` / `blue` info, `purple` / `discovery` accent; anything else is neutral, and a hex colour tints with that colour.
+
+<Demo of={DemoA2uiTones} layout="bare" />
+
+See [Tag](/components/tag) for the component's API and its default look.

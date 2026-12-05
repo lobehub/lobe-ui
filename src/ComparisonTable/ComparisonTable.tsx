@@ -1,14 +1,13 @@
 'use client';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `ComparisonTable` in `renderers/data.tsx`.
+// Adapted from CopilotKit (MIT), `ComparisonTable` in `renderers/data.tsx`.
 import clsx from 'clsx';
 import { Check, X } from 'lucide-react';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import comparisonTableMessages from '@/i18n/resources/en/comparisonTable';
 import { useTranslation } from '@/i18n/useTranslation';
-import { a2uiStyles } from '@/internal/a2ui/styles';
-import { formatA2uiNumber } from '@/internal/a2ui/utils';
+import { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 import Tag from '@/Tag';
 
@@ -18,7 +17,8 @@ import type { ComparisonTableProps, ComparisonTableValue } from './type';
 
 type Fade = 'none' | 'left' | 'right' | 'both';
 
-/** Which edge of a horizontally scrolled table still hides columns. */
+const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+
 const useScrollFade = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [fade, setFade] = useState<Fade>('none');
@@ -51,8 +51,10 @@ const fadeStyles = {
   right: styles.fadeRight,
 };
 
-const ComparisonTable = memo<ComparisonTableProps>(
-  ({
+const ComparisonTable = memo<ComparisonTableProps>((rawProps) => {
+  const [props, skin] = useSkin('comparisonTable', rawProps);
+  const {
+    badgeRender,
     className,
     classNames,
     featureLabel,
@@ -64,164 +66,132 @@ const ComparisonTable = memo<ComparisonTableProps>(
     style,
     styles: customStyles,
     title,
-    variant = 'default',
     ...rest
-  }) => {
-    const isA2ui = variant === 'a2ui';
-    const { t } = useTranslation(comparisonTableMessages);
-    const { fade, ref: scrollRef } = useScrollFade();
-    const hasTitle = title !== undefined && title !== null && title !== false;
+  } = props;
+  const { t } = useTranslation(comparisonTableMessages);
+  const { fade, ref: scrollRef } = useScrollFade();
+  const hasTitle = title !== undefined && title !== null && title !== false;
+  const badgeLabel = recommendedLabel ?? t('comparisonTable.recommended');
 
-    const renderValue = (value: ComparisonTableValue): ReactNode => {
-      if (value === true)
-        return (
-          <span {...styleProps([styles.check, !isA2ui && styles.dCheck])}>
-            <Check aria-label={t('comparisonTable.yes')} size={12} strokeWidth={3} />
-          </span>
-        );
-      if (value === false)
-        return (
-          <X
-            {...styleProps([styles.cross, !isA2ui && styles.dCross])}
-            aria-label={t('comparisonTable.no')}
-            size={14}
-          />
-        );
-      if (value === null || value === undefined || value === '')
-        return <span {...styleProps(styles.empty)}>-</span>;
+  const renderValue = (value: ComparisonTableValue): ReactNode => {
+    if (value === true)
       return (
-        <span {...styleProps([styles.value, !isA2ui && styles.dValue])}>
-          {typeof value === 'number' ? formatA2uiNumber(value) : value}
+        <span {...styleProps([styles.check, skin.check])}>
+          <Check aria-label={t('comparisonTable.yes')} size={12} strokeWidth={3} />
         </span>
       );
-    };
-
+    if (value === false)
+      return (
+        <X
+          {...styleProps([styles.cross, skin.cross])}
+          aria-label={t('comparisonTable.no')}
+          size={14}
+        />
+      );
+    if (value === null || value === undefined || value === '')
+      return <span {...styleProps(styles.empty)}>-</span>;
     return (
-      <div
-        ref={ref}
-        {...styleProps(
-          isA2ui ? [a2uiStyles.base, a2uiStyles.card, styles.root] : [styles.root, styles.dCard],
-          clsx(comparisonTableClasses(), className, classNames?.root),
-          { ...customStyles?.root, ...style },
-        )}
-        data-variant={variant}
-        {...rest}
-      >
-        {hasTitle && (
-          <div
+      <span {...styleProps([styles.value, skin.value])}>
+        {typeof value === 'number' ? numberFormat.format(value) : value}
+      </span>
+    );
+  };
+
+  return (
+    <div
+      ref={ref}
+      {...styleProps(
+        [styles.root, skin.root],
+        clsx(comparisonTableClasses(), className, classNames?.root),
+        { ...customStyles?.root, ...style },
+      )}
+      {...rest}
+    >
+      {hasTitle && (
+        <div
+          {...styleProps(
+            styles.header,
+            clsx(comparisonTableClasses('header'), classNames?.header),
+            customStyles?.header,
+          )}
+        >
+          <h3
             {...styleProps(
-              [styles.header, !isA2ui && styles.dHeader],
-              clsx(comparisonTableClasses('header'), classNames?.header),
-              customStyles?.header,
+              [styles.title, skin.title],
+              clsx(comparisonTableClasses('title'), classNames?.title),
+              customStyles?.title,
             )}
           >
-            <h3
-              {...styleProps(
-                [a2uiStyles.title, !isA2ui && styles.dTitle],
-                clsx(comparisonTableClasses('title'), classNames?.title),
-                customStyles?.title,
-              )}
-            >
-              {title}
-            </h3>
-          </div>
-        )}
-        <div ref={scrollRef} {...styleProps([styles.scroll, fadeStyles[fade]])}>
-          <table
-            {...styleProps(
-              [styles.table, hasTitle && [styles.tableRuled, !isA2ui && styles.dTableRuled]],
-              clsx(comparisonTableClasses('table'), classNames?.table),
-              customStyles?.table,
-            )}
-          >
-            <thead>
-              <tr {...styleProps([styles.headRow, !isA2ui && styles.dLine])}>
+            {title}
+          </h3>
+        </div>
+      )}
+      <div ref={scrollRef} {...styleProps([styles.scroll, fadeStyles[fade]])}>
+        <table
+          {...styleProps(
+            [styles.table, hasTitle && styles.tableRuled, skin.table],
+            clsx(comparisonTableClasses('table'), classNames?.table),
+            customStyles?.table,
+          )}
+        >
+          <thead>
+            <tr {...styleProps([styles.headRow, skin.headRow])}>
+              <th {...styleProps([styles.featureHead, skin.featureHead])} scope="col">
+                {featureLabel ?? t('comparisonTable.feature')}
+              </th>
+              {options.map((option, index) => (
                 <th
-                  {...styleProps([
-                    styles.featureHead,
-                    !isA2ui && [styles.dCell, styles.dFeatureHead],
-                  ])}
+                  data-highlighted={index === highlight || undefined}
+                  key={index}
                   scope="col"
+                  {...styleProps(
+                    [styles.optionHead, index === highlight && styles.highlightHead, skin.option],
+                    comparisonTableClasses('option'),
+                  )}
                 >
-                  {featureLabel ?? t('comparisonTable.feature')}
+                  <div {...styleProps(styles.optionInner)}>
+                    {index === highlight &&
+                      (badgeRender ? (
+                        badgeRender(badgeLabel)
+                      ) : (
+                        <Tag color="purple" size="small">
+                          {badgeLabel}
+                        </Tag>
+                      ))}
+                    <span {...styleProps([styles.optionName, skin.optionName])}>{option}</span>
+                  </div>
                 </th>
-                {options.map((option, index) => (
-                  <th
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, rowIndex) => (
+              <tr key={rowIndex} {...styleProps([styles.row, skin.row])}>
+                <td
+                  {...styleProps([styles.feature, skin.feature], comparisonTableClasses('feature'))}
+                >
+                  {row.feature}
+                </td>
+                {options.map((_, index) => (
+                  <td
+                    data-highlighted={index === highlight || undefined}
                     key={index}
-                    scope="col"
                     {...styleProps(
-                      [
-                        styles.optionHead,
-                        !isA2ui && styles.dCell,
-                        index === highlight &&
-                          (isA2ui ? styles.highlightHead : styles.dHighlightHead),
-                      ],
-                      comparisonTableClasses('option'),
+                      [styles.cell, index === highlight && styles.highlight, skin.cell],
+                      comparisonTableClasses('cell'),
                     )}
                   >
-                    <div {...styleProps(styles.optionInner)}>
-                      {index === highlight && (
-                        <Tag
-                          color={isA2ui ? 'accent' : 'purple'}
-                          shape={isA2ui ? 'round' : 'normal'}
-                          size="small"
-                          variant={isA2ui ? 'a2ui' : 'filled'}
-                        >
-                          {recommendedLabel ?? t('comparisonTable.recommended')}
-                        </Tag>
-                      )}
-                      <span
-                        {...styleProps([
-                          styles.optionName,
-                          index === highlight && styles.optionNameActive,
-                          !isA2ui && styles.dOptionName,
-                        ])}
-                      >
-                        {option}
-                      </span>
-                    </div>
-                  </th>
+                    {renderValue(row.values?.[index])}
+                  </td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, rowIndex) => (
-                <tr
-                  key={rowIndex}
-                  {...styleProps([styles.row, !isA2ui && [styles.dLine, styles.dRowHover]])}
-                >
-                  <td
-                    {...styleProps(
-                      [styles.feature, !isA2ui && [styles.dCell, styles.dFeature]],
-                      comparisonTableClasses('feature'),
-                    )}
-                  >
-                    {row.feature}
-                  </td>
-                  {options.map((_, index) => (
-                    <td
-                      key={index}
-                      {...styleProps(
-                        [
-                          styles.cell,
-                          !isA2ui && styles.dCell,
-                          index === highlight && (isA2ui ? styles.highlight : styles.dHighlight),
-                        ],
-                        comparisonTableClasses('cell'),
-                      )}
-                    >
-                      {renderValue(row.values?.[index])}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </div>
-    );
-  },
-);
+    </div>
+  );
+});
 
 ComparisonTable.displayName = 'ComparisonTable';
 

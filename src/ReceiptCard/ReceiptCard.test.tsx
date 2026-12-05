@@ -39,16 +39,18 @@ describe('ReceiptCard', () => {
     expect(container.querySelectorAll('.lobe-receipt-card__item')).toHaveLength(0);
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
-    const { container, rerender } = render(<ReceiptCard {...props} />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const defaultClass = root.className;
-    rerender(<ReceiptCard {...props} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(container.querySelector('.lobe-receipt-card__meta')?.textContent).toBe(
-      'Order #FN-48213  ·  Oct 14, 2026',
+  test('metaSeparator joins the order line and the date', () => {
+    render(<ReceiptCard {...props} metaSeparator=" / " />);
+    expect(screen.getByText('Order #FN-48213 / Oct 14, 2026')).toBeTruthy();
+  });
+
+  test('statusRender draws the badge with the status and its tone', () => {
+    const statusRender = vi.fn((status: string, tone: string) => <b data-tone={tone}>{status}</b>);
+    const { container } = render(
+      <ReceiptCard {...props} status="Refunded" statusRender={statusRender} />,
     );
-    expect(root.className).not.toBe(defaultClass);
+    expect(statusRender).toHaveBeenCalledWith('Refunded', 'negative');
+    expect((screen.getByText('Refunded') as HTMLElement).dataset.tone).toBe('negative');
+    expect(container.querySelector('.lobe-tag')).toBeNull();
   });
 });

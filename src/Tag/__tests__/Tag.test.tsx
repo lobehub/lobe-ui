@@ -17,6 +17,8 @@ const renderTag = (children: ReactNode, props: TagProps = {}) =>
     </ConfigProvider>,
   );
 
+const rootOf = (text: string) => screen.getByText(text).closest('.lobe-tag') as HTMLElement;
+
 describe('Tag', () => {
   afterEach(cleanup);
 
@@ -30,48 +32,48 @@ describe('Tag', () => {
   test('applies preset color tokens for the filled variant', () => {
     renderTag('red', { color: 'red' });
 
-    const tag = screen.getByText('red');
-    expect(tag.style.background).toBe(colorsPreset('red', 'fillTertiary'));
-    expect(tag.style.borderColor).toBe(colorsPreset('red', 'fillQuaternary'));
-    expect(tag.style.color).toBe(colorsPreset('red', 'active'));
+    const tag = rootOf('red');
+    expect(tag.getAttribute('style')).toContain(colorsPreset('red', 'fillTertiary'));
+    expect(tag.getAttribute('style')).toContain(colorsPreset('red', 'fillQuaternary'));
+    expect(tag.getAttribute('style')).toContain(colorsPreset('red', 'active'));
   });
 
   test('applies system color tokens', () => {
     renderTag('success', { color: 'success' });
 
-    const tag = screen.getByText('success');
-    expect(tag.style.background).toBe(colorsPresetSystem('success', 'fillTertiary'));
-    expect(tag.style.color).toBe(colorsPresetSystem('success'));
+    const tag = rootOf('success');
+    expect(tag.getAttribute('style')).toContain(colorsPresetSystem('success', 'fillTertiary'));
+    expect(tag.getAttribute('style')).toContain(colorsPresetSystem('success'));
   });
 
   test('maps processing to info tokens', () => {
     renderTag('processing', { color: 'processing' });
 
-    const tag = screen.getByText('processing');
-    expect(tag.style.background).toBe(colorsPresetSystem('info', 'fillTertiary'));
+    const tag = rootOf('processing');
+    expect(tag.getAttribute('style')).toContain(colorsPresetSystem('info', 'fillTertiary'));
   });
 
   test('solid variant uses the solid background and a readable text color', () => {
     renderTag('blue', { color: 'blue', variant: 'solid' });
 
-    const tag = screen.getByText('blue');
-    expect(tag.style.background).toBe(colorsPreset('blue'));
+    const tag = rootOf('blue');
+    expect(tag.getAttribute('style')).toContain(colorsPreset('blue'));
     expect(tag.getAttribute('style')).toContain(safeReadableColor(colorsPreset('blue')));
   });
 
   test('passes raw hex colors through', () => {
     renderTag('hex', { color: '#f59e0b' });
 
-    const tag = screen.getByText('hex');
-    expect(tag.style.background).toBe('rgb(245, 158, 11)');
-    expect(tag.style.color).toBe(cssVar.colorBgLayout);
+    const tag = rootOf('hex');
+    expect(tag.getAttribute('style')).toContain('#f59e0b');
+    expect(tag.getAttribute('style')).toContain(cssVar.colorBgLayout);
   });
 
   test('borderless variant keeps a transparent background', () => {
     renderTag('cyan', { color: 'cyan', variant: 'borderless' });
 
-    const tag = screen.getByText('cyan');
-    expect(tag.style.background).toBe('transparent');
+    const tag = rootOf('cyan');
+    expect(tag.getAttribute('style')).toContain('transparent');
   });
 
   test('shows pointer cursor only when onClick is provided', () => {
@@ -80,14 +82,14 @@ describe('Tag', () => {
         <Tag onClick={() => {}}>clickable</Tag>
       </ConfigProvider>,
     );
-    expect(getComputedStyle(screen.getByText('clickable')).cursor).toBe('pointer');
+    expect(getComputedStyle(rootOf('clickable')).cursor).toBe('pointer');
 
     rerender(
       <ConfigProvider motion={motion}>
         <Tag>static</Tag>
       </ConfigProvider>,
     );
-    expect(getComputedStyle(screen.getByText('static')).cursor).not.toBe('pointer');
+    expect(getComputedStyle(rootOf('static')).cursor).not.toBe('pointer');
   });
 
   test.each([
@@ -97,13 +99,13 @@ describe('Tag', () => {
   ] as const)('applies %s size height', (size, height) => {
     renderTag(size, { size });
 
-    expect(getComputedStyle(screen.getByText(size)).height).toBe(height);
+    expect(getComputedStyle(rootOf(size)).height).toBe(height);
   });
 
   test('round shape uses a pill radius', () => {
     renderTag('pill', { shape: 'round' });
 
-    expect(getComputedStyle(screen.getByText('pill')).borderRadius).toBe('999px');
+    expect(getComputedStyle(rootOf('pill')).borderRadius).toBe('999px');
   });
 
   test('closable fires onClose and removes the tag without triggering onClick', () => {
@@ -142,26 +144,5 @@ describe('Tag', () => {
 
     expect(spanRef.current).toBeInstanceOf(HTMLSpanElement);
     expect((spanRef.current as HTMLSpanElement | null)?.textContent).toContain('ref');
-  });
-});
-
-describe('Tag a2ui variant', () => {
-  afterEach(cleanup);
-
-  test('renders a soft tone chip without preset inline colours', () => {
-    renderTag('Active', { color: 'success', variant: 'a2ui' });
-
-    const tag = screen.getByText('Active').parentElement!;
-    expect(tag.dataset.variant).toBe('a2ui');
-    expect(tag.className).toContain('lobe-tag');
-    expect(tag.style.background).toBe('');
-    expect(tag.style.color).toBe('');
-  });
-
-  test('tints with a hex colour', () => {
-    renderTag('Hex', { color: '#ff0000', variant: 'a2ui' });
-
-    const tag = screen.getByText('Hex').parentElement!;
-    expect(tag.style.color).toBe('rgb(255, 0, 0)');
   });
 });

@@ -23,13 +23,15 @@ describe('ImageGallery', () => {
     );
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
+  test('captions go under the tile, or over the image with captionPlacement="overlay"', () => {
     const { container, rerender } = render(<ImageGallery images={images} />);
     const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const item = container.querySelector('.lobe-image-gallery__item')!.className;
-    rerender(<ImageGallery images={images} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(container.querySelector('.lobe-image-gallery__item')!.className).not.toBe(item);
+    const captionParent = () =>
+      container.querySelector('.lobe-image-gallery__caption')!.parentElement!;
+    expect(root.dataset.captionPlacement).toBe('below');
+    expect(captionParent().tagName).toBe('FIGURE');
+    rerender(<ImageGallery captionPlacement="overlay" images={images} />);
+    expect(root.dataset.captionPlacement).toBe('overlay');
+    expect(captionParent().className).toContain('lobe-image-gallery__item');
   });
 });

@@ -41,6 +41,70 @@ describe('MetricStrip', () => {
     expect(grid.style.getPropertyValue('--metric-columns')).toBe('4');
   });
 
+  test('deltaIcon prefixes each delta with an arrow for its direction', () => {
+    const { container } = render(
+      <MetricStrip
+        deltaIcon
+        items={[
+          { delta: '+1%', direction: 'up', label: 'A', value: '1' },
+          { delta: '-1%', direction: 'down', label: 'B', value: '2' },
+        ]}
+      />,
+    );
+    const icons = container.querySelectorAll('.lobe-dashboard-metric-strip__delta-icon');
+    expect(icons).toHaveLength(2);
+    expect(icons[0].classList).toContain('lucide-arrow-up-right');
+    expect(icons[1].classList).toContain('lucide-arrow-down-right');
+  });
+
+  test('without deltaIcon a delta has no arrow', () => {
+    const { container } = render(<MetricStrip items={items} />);
+    expect(container.querySelector('.lobe-dashboard-metric-strip__delta svg')).toBeNull();
+  });
+
+  test('inferDirection reads a missing direction from the sign', () => {
+    const deltas = [
+      { delta: '+8.1%', label: 'A', value: '1' },
+      { delta: '-0.3%', label: 'B', value: '2' },
+      { delta: 3, label: 'C', value: '3' },
+      { delta: '-2%', direction: 'flat' as const, label: 'D', value: '4' },
+    ];
+    const directions = (container: HTMLElement) =>
+      [...container.querySelectorAll<HTMLElement>('.lobe-dashboard-metric-strip__delta')].map(
+        (el) => el.dataset.direction,
+      );
+    const inferred = render(<MetricStrip inferDirection items={deltas} />);
+    expect(directions(inferred.container)).toEqual(['up', 'down', 'up', 'flat']);
+    inferred.unmount();
+    const plain = render(<MetricStrip items={deltas} />);
+    expect(directions(plain.container)).toEqual(['flat', 'flat', 'flat', 'flat']);
+  });
+
+  test('valueRender renders each figure inside the value element', () => {
+    const { container } = render(
+      <MetricStrip items={items} valueRender={(value) => <b>{`#${value}`}</b>} />,
+    );
+    const values = container.querySelectorAll('.lobe-dashboard-metric-strip__value');
+    expect([...values].map((el) => el.innerHTML)).toEqual(['<b>#10</b>', '<b>#2</b>']);
+  });
+
+  test('StatCard takes deltaIcon, inferDirection and valueRender', () => {
+    const { container } = render(
+      <StatCard
+        deltaIcon
+        inferDirection
+        delta="-4%"
+        label="Churn"
+        value={12}
+        valueRender={(value) => `${value} pts`}
+      />,
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.dataset.direction).toBe('down');
+    expect(container.querySelector('.lobe-dashboard-stat-card__delta-icon')).not.toBeNull();
+    expect(screen.getByText('12 pts').className).toContain('lobe-dashboard-stat-card__value');
+  });
+
   test('a default strip keeps fitting columns and carries no size attribute', () => {
     const { container } = render(<MetricStrip items={items} />);
     expect((container.firstElementChild as HTMLElement).dataset.size).toBeUndefined();
@@ -48,4 +112,3 @@ describe('MetricStrip', () => {
     expect(grid.style.getPropertyValue('--metric-columns')).toBe('');
   });
 });
-

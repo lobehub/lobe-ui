@@ -6,6 +6,7 @@ import clsx from 'clsx';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 import { stylish } from '@/styles/stylex/stylish';
 
+import { highlighterMarker } from './marker.stylex';
 import type { HighlighterProps } from './type';
 
 export const actionsHoverCls = 'lobe-highlighter-actions';
@@ -15,6 +16,25 @@ export const expandCls = 'lobe-highlighter-body-expand';
 export const styles = stylex.create({
   content: {
     height: '100%',
+  },
+  panelActions: {
+    transition: `opacity 0.2s ${cssVar.motionEaseInOut}`,
+    opacity: { default: 0, [stylex.when.ancestor(':hover', highlighterMarker)]: 1 },
+  },
+  title: {
+    transition: `opacity, grayscale 0.2s ${cssVar.motionEaseInOut}`,
+    filter: {
+      default: 'grayscale(100%)',
+      [stylex.when.ancestor(':hover', highlighterMarker)]: 'grayscale(0%)',
+    },
+    opacity: { default: 0.5, [stylex.when.ancestor(':hover', highlighterMarker)]: 1 },
+  },
+  titleText: {
+    overflow: 'hidden',
+    color: cssVar.colorText,
+    fontSize: 13,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
   },
   langSelect: {
     maxWidth: 240,
@@ -43,8 +63,10 @@ export const styles = stylex.create({
     backgroundColor: cssVar.colorFillQuaternary,
   },
   header: {
-    cursor: 'pointer',
     position: 'relative',
+  },
+  headerToggle: {
+    cursor: 'pointer',
   },
   headerFilled: {
     backgroundColor: 'transparent',
@@ -64,7 +86,6 @@ export const styles = stylex.create({
 type Variant = NonNullable<HighlighterProps['variant']>;
 
 const variantStyles = {
-  a2ui: stylish.variantBorderlessWithoutHover,
   borderless: stylish.variantBorderlessWithoutHover,
   filled: [stylish.variantFilledWithoutHover, styles.filled],
   outlined: stylish.variantOutlinedWithoutHover,
@@ -81,8 +102,9 @@ export const rootStyles = ({
 export const rootClassName = (wrap?: boolean, className?: string) =>
   clsx('lobe-highlighter', wrap ? 'lobe-highlighter-wrap' : 'lobe-highlighter-nowrap', className);
 
-export const headerStyles = (variant: Variant = 'filled') => [
+export const headerStyles = (variant: Variant = 'filled', collapsible = true) => [
   styles.header,
+  collapsible && styles.headerToggle,
   variant === 'filled' && styles.headerFilled,
 ];
 

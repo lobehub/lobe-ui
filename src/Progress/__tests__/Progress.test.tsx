@@ -150,6 +150,43 @@ describe('Progress', () => {
     expect(screen.getByText('62.5%').style.fontSize).toBe(font);
   });
 
+  test('renders a caption under the line bar', () => {
+    const { container } = render(<Progress caption="72 GB of 100 GB" percent={72} />);
+
+    const caption = screen.getByText('72 GB of 100 GB');
+    expect(caption.classList).toContain('lobe-progress__caption');
+    expect(container.querySelector('.lobe-progress__track')?.nextElementSibling).toBe(caption);
+  });
+
+  test('renders label and caption beside the ring on the circle type', () => {
+    const { container } = render(
+      <Progress caption="68 of 100" label="Sprint" percent={68} type="circle" />,
+    );
+
+    const meta = container.querySelector('.lobe-progress__meta')!;
+    expect(meta.previousElementSibling?.classList).toContain('lobe-progress__ring');
+    expect(meta.textContent).toBe('Sprint68 of 100');
+  });
+
+  test('keeps the number on success and exception when showStatusIcon is false', () => {
+    const { container, rerender } = render(
+      <Progress percent={100} showStatusIcon={false} status="success" />,
+    );
+    expect(screen.getByText('100%')).toBeTruthy();
+    expect(container.querySelector('svg')).toBeNull();
+
+    rerender(<Progress percent={33} showStatusIcon={false} status="exception" />);
+    expect(screen.getByText('33%')).toBeTruthy();
+  });
+
+  test('strokeWidth sets the ring thickness and lets it reach the box edge', () => {
+    const { container } = render(<Progress percent={50} size={76} strokeWidth={7} type="circle" />);
+
+    const circle = container.querySelector('circle')!;
+    expect(circle.getAttribute('stroke-width')).toBe('7');
+    expect(circle.getAttribute('r')).toBe('34.5');
+  });
+
   test('exposes progressbar aria attributes on the circle type', () => {
     render(<Progress percent={33} type="circle" />);
 

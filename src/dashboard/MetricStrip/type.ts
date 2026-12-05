@@ -4,13 +4,16 @@ import type { IconProps } from '@/Icon';
 
 import type { SurfaceRenderLink } from '../Surface/type';
 
+export type MetricDirection = 'up' | 'down' | 'flat';
+
 export interface MetricItem {
   /** Control on the label row, such as a menu. */
   action?: ReactNode;
   /** Full-width chart (sparkline, area) under the delta and hint. */
   chart?: ReactNode;
   delta?: ReactNode;
-  direction?: 'up' | 'down' | 'flat';
+  /** Colors the delta. Unset, the delta is `flat` unless `inferDirection` reads it from the sign. */
+  direction?: MetricDirection;
   hint?: ReactNode;
   href?: string;
   label: ReactNode;
@@ -33,6 +36,16 @@ export interface MetricStripProps {
    * Set it to choose the rows yourself, e.g. every figure on one row in a narrow container.
    */
   columns?: number;
+  /**
+   * Prefix every delta with an arrow for its direction (up right, down right, or a dash for flat).
+   * @default false
+   */
+  deltaIcon?: boolean;
+  /**
+   * Read a missing `direction` from the delta's sign: a leading `-` is down, any other delta up.
+   * @default false
+   */
+  inferDirection?: boolean;
   items: MetricItem[];
   /** First load only: values become placeholders, labels stay. */
   loading?: boolean;
@@ -44,11 +57,14 @@ export interface MetricStripProps {
    */
   size?: MetricStripSize;
   /**
+   * Renders each figure in place of the plain `value`, e.g. to format numbers or fit long figures to
+   * the cell. The result sits inside the `value` element.
+   */
+  valueRender?: (value: ReactNode) => ReactNode;
+  /**
    * `joined`: one card divided into cells. `split`: every item is its own card (the StatCard look)
-   * on a responsive grid with a gap. `a2ui`: the A2UI playground `StatGroup`, one card of
-   * hairline-divided cells with a figure that scales with its cell and a delta whose arrow
-   * follows `direction` (or the delta's sign); `hint` becomes a caption.
+   * on a responsive grid with a gap.
    * @default 'joined'
    */
-  variant?: 'joined' | 'split' | 'a2ui';
+  variant?: 'joined' | 'split';
 }

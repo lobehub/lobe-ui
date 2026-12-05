@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const entityCardClasses = stableClasses({
   block: 'entity-card',
-  dataAttributes: ['variant', 'layout', 'clickable', 'tone'],
+  dataAttributes: ['layout', 'clickable', 'tone'],
   elements: [
     'image',
     'body',

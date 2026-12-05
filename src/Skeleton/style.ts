@@ -23,6 +23,11 @@ export const styles = stylex.create({
   avatarCircle: {
     borderRadius: '50%',
   },
+  bar: {
+    borderRadius: cssVar.borderRadiusSM,
+    flex: '1',
+    minWidth: 0,
+  },
   base: {
     borderRadius: cssVar.borderRadius,
     overflow: 'hidden',
@@ -32,12 +37,46 @@ export const styles = stylex.create({
     height: '1em',
     width: '100%',
   },
+  body: {
+    flex: '1',
+    gap: 8,
+    display: 'flex',
+    flexDirection: 'column',
+    paddingBlockStart: 4,
+    minWidth: 0,
+  },
+  card: {
+    padding: 16,
+    gap: 12,
+    display: 'flex',
+  },
+  cardAvatar: {
+    borderRadius: '50%',
+    flex: 'none',
+    height: 40,
+    width: 40,
+  },
+  chart: {
+    padding: 16,
+    gap: 8,
+    alignItems: 'flex-end',
+    display: 'flex',
+    height: 192,
+  },
   fade: {
     animationDuration: '1.6s',
     animationIterationCount: 'infinite',
     animationName: { default: fade, [reducedMotion]: 'none' },
     animationTimingFunction: 'ease-in-out',
     willChange: 'opacity',
+  },
+  surface: {
+    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
+    boxSizing: 'border-box',
+    width: '100%',
   },
   sweep: {
     '::after': {
@@ -53,6 +92,17 @@ export const styles = stylex.create({
       position: 'absolute',
       willChange: 'transform',
     },
+  },
+  line: {
+    borderRadius: cssVar.borderRadiusSM,
+    flex: 'none',
+    height: 12,
+  },
+  lines: {
+    gap: 8,
+    display: 'flex',
+    flexDirection: 'column',
+    width: '100%',
   },
   row: {
     marginBlock: `round(calc(${cssVar.fontSize} * 0.15), 1px)`,

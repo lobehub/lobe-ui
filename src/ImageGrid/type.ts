@@ -28,7 +28,7 @@ export interface ImageGridStyles {
 
 export type ImageGridLayout = 'grid' | 'bento';
 
-export type ImageGridVariant = 'default' | 'a2ui';
+export type ImageGridVariant = 'filled' | 'outlined' | 'borderless';
 
 export interface ImageGridProps extends HTMLAttributes<HTMLDivElement> {
   /** Aspect ratio of each image (the bento lead image fills its 2×2 area). @default '1 / 1' */
@@ -50,9 +50,9 @@ export interface ImageGridProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
   styles?: ImageGridStyles;
   /**
-   * `default`: lobe-ui image tiles (filled, hairline border, theme radius).
-   * `a2ui`: the CopilotKit Gen UI standard image grid (flat images, 8px radius, 12px captions).
-   * @default 'default'
+   * Variant of each image tile, as the lobe-ui `Image` `variant`: `filled` tiles have a fill and
+   * a hairline border, `borderless` ones show the bare image.
+   * @default 'filled'
    */
   variant?: ImageGridVariant;
 }

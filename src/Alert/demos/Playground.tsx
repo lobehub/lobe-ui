@@ -44,7 +44,7 @@ export default () => {
       },
       variant: {
         label: 'Surface',
-        options: ['soft', 'outlined', 'plain'],
+        options: ['soft', 'outlined', 'plain', 'callout'],
         value: 'soft',
       },
       withAction: true,

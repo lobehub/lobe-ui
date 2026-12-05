@@ -4,6 +4,8 @@ export const selectClasses = stableClasses({
   block: 'select',
   dataAttributes: ['variant', 'size', 'shadow', 'mode'],
   elements: [
+    'field',
+    'label',
     'prefix',
     'value',
     'search',

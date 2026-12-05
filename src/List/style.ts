@@ -32,8 +32,18 @@ export const styles = stylex.create({
     flexShrink: 1,
     minWidth: 0,
   },
+  children: {
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
+  },
   compactRow: {
     paddingInline: 8,
+  },
+  connector: {
+    borderInlineStartColor: cssVar.colorBorderSecondary,
+    borderInlineStartStyle: 'solid',
+    borderInlineStartWidth: 2,
   },
   danger: {
     color: cssVar.colorError,
@@ -54,6 +64,7 @@ export const styles = stylex.create({
   divider: {
     marginBlock: 4,
     backgroundColor: cssVar.colorBorderSecondary,
+    listStyleType: 'none',
     height: 1,
   },
   extra: {
@@ -70,6 +81,23 @@ export const styles = stylex.create({
     isolation: 'isolate',
     position: 'relative',
   },
+  head: {
+    gap: 12,
+    alignItems: 'baseline',
+    display: 'flex',
+    justifyContent: 'space-between',
+    minWidth: 0,
+  },
+  headLabel: {
+    minWidth: 0,
+  },
+  hideMarker: {
+    listStyleType: 'none',
+  },
+  horizontal: {
+    flexDirection: 'row',
+    overflowX: 'auto',
+  },
   item: {
     position: 'relative',
   },
@@ -77,6 +105,15 @@ export const styles = stylex.create({
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
+  },
+  marker: {
+    flex: 'none',
+    alignItems: 'center',
+    display: 'flex',
+    justifyContent: 'center',
+  },
+  native: {
+    paddingInlineStart: '1.5em',
   },
   outlined: {
     padding: 4,
@@ -89,9 +126,9 @@ export const styles = stylex.create({
     margin: 0,
     padding: 0,
     gap: 2,
-    listStyle: 'none',
     display: 'flex',
     flexDirection: 'column',
+    listStyleType: 'none',
   },
   row: {
     font: 'inherit',
@@ -121,4 +158,14 @@ export const styles = stylex.create({
   showAction: {
     display: 'inline-flex',
   },
+  staticRow: {
+    backgroundColor: 'transparent',
+    color: cssVar.colorTextSecondary,
+    cursor: 'auto',
+  },
+});
+
+export const markerStyles = stylex.create({
+  bullet: { listStyleType: 'disc' },
+  number: { listStyleType: 'decimal' },
 });

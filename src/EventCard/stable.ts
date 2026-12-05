@@ -2,7 +2,6 @@ import { stableClasses } from '@/utils/bem';
 
 export const eventCardClasses = stableClasses({
   block: 'event-card',
-  dataAttributes: ['variant'],
   elements: [
     'cover',
     'body',

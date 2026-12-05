@@ -58,6 +58,7 @@ export default defineDocsConfig({
       { href: '/styling-overrides', icon: 'paintbrush', label: 'Styling Overrides' },
     ],
     prefersColor: 'auto',
+    sidebarGroups: [{ dir: 'src/a2ui', icon: 'bot', order: 0.5, title: 'A2UI' }],
     socialLinks: [
       { href: 'https://github.com/lobehub/lobe-ui', icon: 'github', label: 'GitHub' },
       { href: 'https://www.npmjs.com/package/@lobehub/ui', icon: 'npm', label: 'NPM' },

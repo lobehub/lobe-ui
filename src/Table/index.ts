@@ -37,6 +37,7 @@ export type {
   TableMultipleSorterResult,
   TablePaginationConfig,
   TablePaginationPlacement,
+  TablePaginationVariant,
   TableProps,
   TableRef,
   TableRenderedCell,

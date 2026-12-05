@@ -1,0 +1,123 @@
+@layer lobe-ui {
+  /* Adapted from CopilotKit a2ui-playground (MIT), the shadcn `Calendar` (react-day-picker) in its DatePicker popover. */
+  .lobe-picker-root.lobe-picker-dropdown.lobe-picker-a2ui {
+    color: var(--lobe-color-text);
+
+    & .lobe-picker-date-panel {
+      box-sizing: content-box;
+      width: 196px;
+      padding: 8px;
+    }
+
+    & .lobe-picker-header {
+      gap: 0;
+      justify-content: space-between;
+      height: 28px;
+      padding: 0;
+    }
+
+    & .lobe-picker-header > button {
+      box-sizing: border-box;
+      border: 1px solid transparent;
+      border-radius: 10px;
+
+      color: var(--lobe-color-text);
+
+      transition:
+        background-color 150ms,
+        color 150ms;
+
+      &:hover:not(:disabled) {
+        color: var(--lobe-color-text);
+        background: var(--lobe-color-fill-tertiary);
+      }
+    }
+
+    &
+      :is(
+        .lobe-picker-header-super-prev-btn,
+        .lobe-picker-header-super-next-btn,
+        .lobe-picker-year-btn
+      ) {
+      display: none;
+    }
+
+    & .lobe-picker-header-view {
+      font-weight: 500;
+    }
+
+    & .lobe-picker-header-view > button {
+      pointer-events: none;
+      cursor: default;
+
+      padding: 0;
+      border-radius: 0;
+
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    & .lobe-picker-body {
+      margin-block-start: 16px;
+      padding: 0;
+    }
+
+    & .lobe-picker-content th {
+      height: auto;
+      font-size: 12.8px;
+      line-height: 1.4286;
+      color: var(--lobe-color-text-secondary);
+    }
+
+    & .lobe-picker-content .lobe-picker-cell {
+      padding-block: 8px 0;
+      padding-inline: 0;
+      color: var(--lobe-color-text-secondary);
+    }
+
+    & .lobe-picker-content .lobe-picker-cell-in-view {
+      color: var(--lobe-color-text);
+    }
+
+    & .lobe-picker-content .lobe-picker-cell-today:not(.lobe-picker-cell-selected)::before {
+      inset-block: 8px 0;
+      transform: none;
+
+      height: auto;
+      border-radius: 8px;
+
+      background: var(--lobe-color-fill-tertiary);
+    }
+
+    & .lobe-picker-content .lobe-picker-cell .lobe-picker-cell-inner {
+      display: flex;
+
+      width: 28px;
+      min-width: 0;
+      height: 28px;
+      border-radius: 10px;
+
+      font-size: 14px;
+      font-weight: 400;
+      font-variant-numeric: normal;
+      line-height: 14px;
+
+      transition:
+        background-color 150ms,
+        color 150ms;
+    }
+
+    & .lobe-picker-content .lobe-picker-cell-disabled .lobe-picker-cell-inner {
+      opacity: 0.5;
+    }
+
+    &
+      .lobe-picker-content
+      .lobe-picker-cell-in-view.lobe-picker-cell-selected
+      .lobe-picker-cell-inner {
+      font-weight: 400;
+      color: var(--lobe-color-bg-layout);
+      background: var(--lobe-color-primary);
+    }
+  }
+}

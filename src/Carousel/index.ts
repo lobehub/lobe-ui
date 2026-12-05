@@ -1,2 +1,2 @@
 export { default } from './Carousel';
-export type { CarouselProps, CarouselRef } from './type';
+export type { CarouselArrowRenderProps, CarouselLayout, CarouselProps, CarouselRef } from './type';

@@ -8,7 +8,6 @@ import DemoIndex from './demos/index.tsx?demo';
 import DemoText from './demos/Text.tsx?demo';
 import DemoAvatar from './demos/Avatar.tsx?demo';
 import DemoComposed from './demos/Composed.tsx?demo';
-import DemoA2ui from './demos/a2ui.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { skeletonClasses, skeletonAvatarClasses, skeletonTextClasses } from './stable';
 
@@ -30,9 +29,7 @@ import { skeletonClasses, skeletonAvatarClasses, skeletonTextClasses } from './s
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/Skeleton) skeleton: `type="text"` draws `lines` pulsing 12px lines (the last one 60% wide), `type="card"` an avatar and three lines in a 14px card, `type="chart"` seven bars in a 192px card. The fill is `colorFill` and pulses once a second; it stops under `prefers-reduced-motion`.
-
-<Demo of={DemoA2ui} layout="bare" />
+For the A2UI look, see [A2UI Skeleton](/components/a2ui/skeleton).
 
 ## APIs
 
@@ -40,7 +37,7 @@ import { skeletonClasses, skeletonAvatarClasses, skeletonTextClasses } from './s
 
 <Api name="Skeleton" from=".." />
 
-`Skeleton` renders a plain `<div>`; every standard div attribute is forwarded to it. It is the only primitive — a card, a button, an image or a chart placeholder is this block with a `width`, `height` and `radius`.
+`Skeleton` renders a plain `<div>`; every standard div attribute is forwarded to it. It is the only primitive — a card, a button, an image or a chart placeholder is this block with a `width`, `height` and `radius`. `type` draws a ready-made placeholder from it instead: `text` (`lines` lines, the last one 60% wide), `card` (an avatar and three lines in a card) or `chart` (seven bars in a 192px card).
 
 `animated` picks the motion: `'fade'` (the default, and what `true` resolves to) pulses the block's opacity, `'sweep'` runs a highlight across it at antd's 1.4s cadence, `false` holds it still. Both animate a compositor-only property — opacity and transform — so neither repaints while it runs, and both stop under `prefers-reduced-motion`.
 

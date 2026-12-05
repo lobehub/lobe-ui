@@ -20,6 +20,27 @@ export const styles = stylex.create({
     borderRadius: 0,
     boxShadow: 'none',
   },
+  callout: {
+    gap: 12,
+    paddingBlock: 14,
+    paddingInline: 16,
+    backgroundColor: 'transparent',
+    backgroundImage: `linear-gradient(to right, ${cssVar.colorFillTertiary} 0%, ${cssVar.colorFillQuaternary} 50%, transparent 100%)`,
+    boxShadow: 'inset 0 0 0 1px var(--lobe-fill-border)',
+    flexWrap: 'wrap',
+  },
+  calloutAction: {
+    alignSelf: 'center',
+  },
+  calloutContent: {
+    minWidth: 160,
+  },
+  calloutIcon: {
+    borderRadius: cssVar.borderRadius,
+    backgroundColor: cssVar.colorFillSecondary,
+    height: 32,
+    width: 32,
+  },
   centered: {
     alignItems: 'center',
   },
@@ -245,6 +266,10 @@ export const styles = stylex.create({
 export const alertStyles = {
   action: stylex.props(styles.action).className ?? '',
   banner: stylex.props(styles.banner).className ?? '',
+  callout: stylex.props(styles.callout).className ?? '',
+  calloutAction: stylex.props(styles.calloutAction).className ?? '',
+  calloutContent: stylex.props(styles.calloutContent).className ?? '',
+  calloutIcon: stylex.props(styles.calloutIcon).className ?? '',
   centered: stylex.props(styles.centered).className ?? '',
   close: stylex.props(styles.close).className ?? '',
   colorfulText: stylex.props(styles.colorfulText).className ?? '',

@@ -1,0 +1,15 @@
+---
+title: Tooltip
+description: The A2UI look of Tooltip, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Tooltip takes the look of the [A2UI standard tooltip](https://a2ui.open.bot/components/Tooltip): an inverted panel (the text colour as the fill, the page background as the text) with 4px 8px padding, a 6px radius and a soft shadow, at most 240px wide. Its text is 0.75 of the font size of the text around the trigger (`inheritFontSize`). It opens and closes without a delay unless `openDelay` / `closeDelay` / `mouseEnterDelay` / `mouseLeaveDelay` say otherwise, and it renders standalone inside a `TooltipGroup`.
+
+`inheritFontSize` works outside the scope too: the portalled popup then takes the font size of the text around its trigger, also exposed as `--lobe-tooltip-font-size`.
+
+<Demo of={DemoA2ui} layout="center" />
+
+See [Tooltip](/components/tooltip) for the component's API and its default look.

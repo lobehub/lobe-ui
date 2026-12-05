@@ -1,2 +1,2 @@
 export { default, default as MetricStrip } from './MetricStrip';
-export type { MetricItem, MetricStripProps, MetricStripSize } from './type';
+export type { MetricDirection, MetricItem, MetricStripProps, MetricStripSize } from './type';

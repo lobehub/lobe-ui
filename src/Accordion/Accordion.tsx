@@ -3,6 +3,7 @@
 import clsx from 'clsx';
 import { type FC } from 'react';
 
+import { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 
 import {
@@ -22,7 +23,7 @@ const Accordion: FC<AccordionProps> = ({
   defaultValue,
   gap,
   hideIndicator,
-  indicatorPlacement = 'start',
+  indicatorPlacement,
   items,
   keepMounted,
   multiple = true,
@@ -33,6 +34,7 @@ const Accordion: FC<AccordionProps> = ({
   value,
   variant = 'borderless',
 }) => {
+  const [, skin] = useSkin('accordion', { hideIndicator, indicatorPlacement, multiple, variant });
   return (
     <AccordionRoot
       className={clsx(classNames?.root, className)}
@@ -65,6 +67,7 @@ const Accordion: FC<AccordionProps> = ({
                     styles.action,
                     variant === 'borderless' ? styles.actionBorderless : styles.actionOutlined,
                     item.alwaysShowAction && styles.actionAlwaysVisible,
+                    skin.action,
                   ],
                   clsx('accordion-action', accordionClasses('action'), classNames?.action),
                   customStyles?.action,

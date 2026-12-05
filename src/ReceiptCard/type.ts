@@ -41,8 +41,6 @@ export interface ReceiptCardTexts {
   total?: string;
 }
 
-export type ReceiptCardVariant = 'default' | 'a2ui';
-
 export interface ReceiptCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   classNames?: ReceiptCardClassNames;
   /** ISO 4217 code for the amounts. @default 'USD' */
@@ -57,6 +55,11 @@ export interface ReceiptCardProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   /** Locale of the amounts. @default 'en-US' */
   locale?: string;
   merchant: string;
+  /**
+   * Joins the order line and the date under the merchant.
+   * @default ' · '
+   */
+  metaSeparator?: string;
   orderId?: string;
   /** Payment method, e.g. "Visa ending 4242", in the footer. */
   payment?: string;
@@ -65,16 +68,12 @@ export interface ReceiptCardProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   shipping?: number;
   /** Badge text, e.g. "Paid", "Refunded", "Pending". */
   status?: string;
+  /** Draws the status badge instead of the built-in lobe-ui `Tag`; gets the text and its tone. */
+  statusRender?: (status: string, tone: ReceiptStatusTone) => ReactNode;
   /** Badge tint; guessed from `status` when not set (paid / refunded / anything else). */
   statusTone?: ReceiptStatusTone;
   styles?: ReceiptCardStyles;
   tax?: number;
   /** Overrides the built-in `receiptCard.*` texts. */
   texts?: ReceiptCardTexts;
-  /**
-   * `default`: a plain lobe-ui card (theme border and radius, body type, `Tag` status).
-   * `a2ui`: the A2UI playground receipt (14px card, quantity chips, dashed rule, footer strip).
-   * @default 'default'
-   */
-  variant?: ReceiptCardVariant;
 }

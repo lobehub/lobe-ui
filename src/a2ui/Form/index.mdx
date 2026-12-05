@@ -1,0 +1,18 @@
+---
+title: Form
+description: The A2UI look of Form, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Entry
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+import DemoA2uiFull from './demos/Full.tsx?demo';
+
+`variant="plain"` drops the settings-form chrome: fields stack 16px apart, each with its label above the control and its note below, and groups render their fields without group chrome. `Form.SubmitFooter` becomes a row of a reset (`texts.reset`) and a submit (`texts.submit`) button at the end, or, with `enableReset={false}`, one submit button across the form.
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Form defaults to `plain` and takes the layout of the A2UI playground's standard [Form](https://a2ui.open.bot/components/Form) (CopilotKit Gen UI 2.0) in the surrounding font size, with the submit row as 36px pills. The controls inside (`Input`, `TextArea`, `Select`, `Checkbox`, …) take their A2UI look from the same scope.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+<Demo of={DemoA2uiFull} layout="bare" />
+
+See [Form](/components/form-kit) for the component's API and its default look.

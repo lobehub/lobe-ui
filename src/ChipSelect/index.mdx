@@ -4,22 +4,19 @@ description: A multi-select row of chips under a label with an "N selected" coun
 category: Data Entry
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { chipSelectClasses } from './stable';
 
 ## Usage
 
-Each option is a toggle chip; `value` (or `defaultValue`) holds the picked values in the options' order, and `onChange` receives the next list. While something is picked, the label row shows "N selected" (`showCount={false}` hides it). The default variant uses lobe-ui chips.
+Each option is a toggle chip; `value` (or `defaultValue`) holds the picked values in the options' order, and `onChange` receives the next list. While something is picked, the label row shows "N selected" (`showCount={false}` hides it). Picked chips carry a check mark.
 
 <Demo of={Basic} />
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/ChipSelect) chips: 28px pills with 12.5px type, and an accent wash, hairline and check mark when picked. Colours stay the lobe-ui theme's (the accent is the primary colour).
-
-<Demo of={A2ui} />
+For the A2UI look, see [A2UI ChipSelect](/components/a2ui/chip-select).
 
 ## APIs
 

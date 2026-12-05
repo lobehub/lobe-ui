@@ -1,0 +1,18 @@
+---
+title: Alert
+description: The A2UI look of Alert, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Feedback
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+import DemoA2uiCallout from './demos/Callout.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Alert takes the look of the [A2UI playground](https://a2ui.open.bot/components/Alert) alert: a tinted, hairline-bordered notice per `type` with the playground's icons, a 13px title and a softer message.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+A `variant="callout"` alert in the scope is the playground's [callout](https://a2ui.open.bot/components/Callout), and an `{ label, onClick }` action becomes the playground's small button.
+
+<Demo of={DemoA2uiCallout} layout="bare" />
+
+See [Alert](/components/alert) for the component's API and its default look.

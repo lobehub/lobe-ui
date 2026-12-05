@@ -25,7 +25,7 @@ export interface SliderProps extends BaseSliderProps {
     track?: string;
   };
   defaultValue?: number;
-  /** Label above the track, with the value on the right (`variant="a2ui"`). */
+  /** Label above the track, with the current value on the right. */
   label?: ReactNode;
   onChange?: (value: number) => void;
   onChangeComplete?: (value: number) => void;
@@ -36,20 +36,14 @@ export interface SliderProps extends BaseSliderProps {
     thumb?: CSSProperties;
     track?: CSSProperties;
   };
-  /** Unit after the shown value, e.g. `%` (`variant="a2ui"`). */
+  /** Unit after the current value, e.g. `%`; shows the value row even without a `label`. */
   unit?: ReactNode;
   value?: number;
-  /**
-   * `a2ui`: the A2UI standard `Slider`, a 24px pill track with a 20px thumb and no filled range,
-   * under a row with the `label` and the value (shown with a `label` or `unit`).
-   * @default 'default'
-   */
-  variant?: 'default' | 'a2ui';
 }
 
 export interface SliderWithInputProps extends Omit<
   SliderProps,
-  'classNames' | 'label' | 'styles' | 'unit' | 'variant'
+  'classNames' | 'label' | 'styles' | 'unit'
 > {
   changeOnWheel?: boolean;
   classNames?: SliderProps['classNames'] & {

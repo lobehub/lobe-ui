@@ -3,8 +3,7 @@
 import clsx from 'clsx';
 import { type FormEvent, Fragment, useCallback, useMemo, useRef } from 'react';
 
-import { a2uiFieldStyles } from '@/internal/a2ui/standardField';
-import { a2uiStyles } from '@/internal/a2ui/styles';
+import { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 import { useResponsive } from '@/styles/theme/scope';
 import { toDataAttributes } from '@/utils/bem';
@@ -14,10 +13,10 @@ import FormGroup from '../Form/components/FormGroup';
 import { formMarker } from '../Form/marker.stylex';
 import { FormClassesContext } from '../Form/stableContext';
 import { rootStyles } from '../Form/style';
-import { styles as a2uiFormStyles } from './a2uiStyle';
 import { FormKitContext, type FormKitContextValue } from './context';
 import FormField from './Field';
 import { formKitClasses } from './stable';
+import { plainStyles } from './style';
 import type { FormFieldProps, FormGroupItem, FormProps, FormValues } from './type';
 
 const focusFirstInvalid = (root: HTMLFormElement | null) => {
@@ -27,27 +26,29 @@ const focusFirstInvalid = (root: HTMLFormElement | null) => {
   target.focus();
 };
 
-const Form = <T extends FormValues>({
-  activeKey,
-  children,
-  className,
-  classNames,
-  collapsible,
-  defaultActiveKey,
-  footer,
-  form,
-  gap,
-  itemMinWidth,
-  items,
-  itemsType = 'group',
-  layout,
-  onCollapse,
-  ref,
-  style,
-  styles: customStyles,
-  variant = 'borderless',
-  ...rest
-}: FormProps<T>) => {
+const Form = <T extends FormValues>(rawProps: FormProps<T>) => {
+  const [props, skin] = useSkin('form', rawProps as FormProps<any>);
+  const {
+    activeKey,
+    children,
+    className,
+    classNames,
+    collapsible,
+    defaultActiveKey,
+    footer,
+    form,
+    gap,
+    itemMinWidth,
+    items,
+    itemsType = 'group',
+    layout,
+    onCollapse,
+    ref,
+    style,
+    styles: customStyles,
+    variant = 'borderless',
+    ...rest
+  } = props as FormProps<T>;
   const { mobile } = useResponsive();
   const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -55,9 +56,10 @@ const Form = <T extends FormValues>({
     () => ({
       form,
       layout: layout || (mobile ? 'vertical' : 'horizontal'),
+      skin,
       variant,
     }),
-    [form, layout, mobile, variant],
+    [form, layout, mobile, skin, variant],
   );
 
   const mergedRef = useCallback(
@@ -89,13 +91,12 @@ const Form = <T extends FormValues>({
     />
   );
 
-  const isA2ui = variant === 'a2ui';
-  const groupVariant = isA2ui ? 'borderless' : variant;
+  const isPlain = variant === 'plain';
+  const groupVariant = isPlain ? 'borderless' : variant;
 
   const renderGroup = (group: FormGroupItem<T>, index: number) => {
     const key = group.key ?? index;
-    // The A2UI form has no group chrome: a group is its fields in the column.
-    if (isA2ui)
+    if (isPlain)
       return Array.isArray(group.children) ? (
         group.children.filter((item) => !item.hidden).map(renderField)
       ) : (
@@ -132,7 +133,7 @@ const Form = <T extends FormValues>({
     items && items.length > 0 ? (
       itemsType === 'group' ? (
         (items as FormGroupItem<T>[]).map(renderGroup)
-      ) : isA2ui ? (
+      ) : isPlain ? (
         (items as FormFieldProps<T>[]).filter((item) => !item.hidden).map(renderField)
       ) : (
         <FormFlatGroup
@@ -153,11 +154,16 @@ const Form = <T extends FormValues>({
         noValidate
         ref={mergedRef}
         {...styleProps(
-          isA2ui
-            ? [formMarker, a2uiStyles.base, a2uiFieldStyles.base, a2uiFormStyles.root]
-            : [formMarker, rootStyles.root, variant === 'borderless' && rootStyles.borderless],
+          isPlain
+            ? [formMarker, plainStyles.root, skin.root]
+            : [
+                formMarker,
+                rootStyles.root,
+                variant === 'borderless' && rootStyles.borderless,
+                skin.root,
+              ],
           clsx(formKitClasses(), className),
-          isA2ui
+          isPlain
             ? { gap, ...style }
             : { gap: gap ?? (layout === 'vertical' ? 0 : undefined), ...style },
         )}

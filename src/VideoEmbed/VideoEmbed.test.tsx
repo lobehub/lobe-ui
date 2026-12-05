@@ -47,15 +47,8 @@ describe('VideoEmbed', () => {
     expect(screen.getByText('Unsupported video URL')).toBeTruthy();
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
-    const url = 'https://youtu.be/aircAruvnKk';
-    const { container, rerender } = render(<VideoEmbed title="A" url={url} />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    expect(root.dataset.source).toBe('youtube');
-    const frame = container.querySelector('.lobe-video-embed__frame')!.className;
-    rerender(<VideoEmbed title="A" url={url} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(container.querySelector('.lobe-video-embed__frame')!.className).not.toBe(frame);
+  test('marks where the URL plays', () => {
+    const { container } = render(<VideoEmbed title="A" url="https://youtu.be/aircAruvnKk" />);
+    expect((container.firstElementChild as HTMLElement).dataset.source).toBe('youtube');
   });
 });

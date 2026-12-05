@@ -21,8 +21,6 @@ export interface ButtonGroupStyles {
   root?: CSSProperties;
 }
 
-export type ButtonGroupVariant = 'default' | 'a2ui';
-
 export interface ButtonGroupProps {
   className?: string;
   classNames?: ButtonGroupClassNames;
@@ -40,11 +38,4 @@ export interface ButtonGroupProps {
   styles?: ButtonGroupStyles;
   /** Picked value (controlled). */
   value?: string;
-  /**
-   * `default`: lobe-ui buttons in a filled track (theme radius and type).
-   * `a2ui`: the A2UI playground button group: 28px buttons with 12.5px type in a hairline box,
-   * the picked one raised on the surface colour.
-   * @default 'default'
-   */
-  variant?: ButtonGroupVariant;
 }

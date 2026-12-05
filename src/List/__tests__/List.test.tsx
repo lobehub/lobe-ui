@@ -202,6 +202,116 @@ describe('List', () => {
     expect(screen.getByText('Writes long-form')).toBeTruthy();
   });
 
+  test('marker="number" renders an ol from start without the list role', () => {
+    const { container } = render(<List items={['A', 'B']} marker="number" start={4} />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.tagName).toBe('OL');
+    expect(root.getAttribute('start')).toBe('4');
+    expect(root.getAttribute('role')).toBeNull();
+  });
+
+  test('horizontal lists keep the list role even with bullets', () => {
+    const { container } = render(<List direction="horizontal" items={['A']} marker="bullet" />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.tagName).toBe('UL');
+    expect(root.getAttribute('role')).toBe('list');
+    expect(root.dataset.direction).toBe('horizontal');
+  });
+
+  test('interactive={false} renders rows as plain content', () => {
+    const onClick = vi.fn();
+    const { container } = render(
+      <List
+        interactive={false}
+        items={['A', { href: '/x', key: 'x', label: 'X' }]}
+        onClick={onClick}
+      />,
+    );
+    expect(container.querySelector('button')).toBeNull();
+    expect(container.querySelector('a')).toBeNull();
+    expect(container.querySelectorAll('.lobe-list__item')).toHaveLength(2);
+  });
+
+  test('interactive="auto" makes only clickable rows buttons or links', () => {
+    const { container } = render(
+      <List
+        interactive="auto"
+        items={[
+          { key: 'plain', label: 'Plain' },
+          { key: 'click', label: 'Click', onClick: () => {} },
+          { href: '/docs', key: 'link', label: 'Link' },
+          { disabled: true, key: 'off', label: 'Off', onClick: () => {} },
+        ]}
+      />,
+    );
+    expect(container.querySelectorAll('button')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Click' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Link' })).toBeTruthy();
+    expect(screen.getByText('Off').closest('[aria-disabled]')?.tagName).toBe('SPAN');
+  });
+
+  test('extraPlacement="label" puts extra on the label line, above the description', () => {
+    const { container } = render(
+      <List
+        extraPlacement="label"
+        items={[{ description: 'Desc', key: 'a', label: 'Seats', value: '24' }]}
+      />,
+    );
+    const head = container.querySelector('.lobe-list__head')!;
+    expect(head.textContent).toBe('Seats24');
+    expect(screen.getByText('Desc').previousElementSibling).toBe(head);
+  });
+
+  test('extraRender replaces the extra and knows whether the row is interactive', () => {
+    const extraRender = vi.fn(({ interactive, item }) => (interactive ? null : item.value));
+    render(
+      <List
+        extraRender={extraRender}
+        interactive="auto"
+        items={[
+          { key: 'a', label: 'A', value: 'shown' },
+          { key: 'b', label: 'B', onClick: () => {}, value: 'hidden' },
+        ]}
+      />,
+    );
+    expect(screen.getByText('shown').className).toContain('lobe-list__extra');
+    expect(screen.queryByText('hidden')).toBeNull();
+    expect(extraRender).toHaveBeenCalledWith(expect.objectContaining({ interactive: true }));
+  });
+
+  test('item marker fills the leading column and markerSize sets its width', () => {
+    render(
+      <List
+        maxMarkerSize={24}
+        items={[
+          { key: 'a', label: 'A', marker: '1', markerSize: 32 },
+          { key: 'b', label: 'B', marker: '2' },
+        ]}
+      />,
+    );
+    const first = screen.getByText('1');
+    expect(first.className).toContain('lobe-list__marker');
+    expect(first.getAttribute('aria-hidden')).toBe('true');
+    expect(first.style.minWidth).toBe('32px');
+    expect(screen.getByText('2').style.minWidth).toBe('24px');
+  });
+
+  test('item children are wrapped in the children part', () => {
+    render(
+      <List
+        classNames={{ children: 'kids' }}
+        items={[{ children: <b>Badge</b>, key: 'a', label: 'A' }]}
+      />,
+    );
+    expect(screen.getByText('Badge').parentElement?.className).toContain('lobe-list__children');
+    expect(screen.getByText('Badge').parentElement?.className).toContain('kids');
+  });
+
+  test('connector="solid" is exposed on the root', () => {
+    const { container } = render(<List connector="solid" items={['A']} />);
+    expect((container.firstElementChild as HTMLElement).dataset.connector).toBe('solid');
+  });
+
   test('sets the displayName', () => {
     expect(List.displayName).toBe('List');
   });

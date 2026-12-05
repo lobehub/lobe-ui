@@ -4,22 +4,19 @@ description: A TeX formula typeset with KaTeX, inline or as a centred block.
 category: Data Display
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { mathFormulaClasses } from './stable';
 
 ## Usage
 
-`MathFormula` typesets `value` with KaTeX, the renderer lobe-ui's `Markdown` uses. `block` centres the formula on its own line; without it the formula sits inline in the text. An invalid formula shows its source in the error colour instead of throwing, and commands that make links or raw HTML stay off. The default variant matches `Markdown` math: body size, and a wide block scrolls sideways.
+`MathFormula` typesets `value` with KaTeX, the renderer lobe-ui's `Markdown` uses. `block` centres the formula on its own line; without it the formula sits inline in the text. An invalid formula shows its source in the error colour instead of throwing, and commands that make links or raw HTML stay off. It matches `Markdown` math: body size, and a wide block scrolls sideways. `displayMargin={false}` drops KaTeX's 1em margin around a block formula.
 
 <Demo of={Basic} layout="bare" />
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the CopilotKit Gen UI standard `Math` used by the [A2UI playground](https://a2ui.open.bot/components/Math): a 16px base and KaTeX's own display spacing. Colours stay the lobe-ui theme's.
-
-<Demo of={A2ui} layout="bare" />
+For the A2UI look, see [A2UI MathFormula](/components/a2ui/math-formula).
 
 ## APIs
 

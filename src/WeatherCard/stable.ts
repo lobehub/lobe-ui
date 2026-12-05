@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const weatherCardClasses = stableClasses({
   block: 'weather-card',
-  dataAttributes: ['condition', 'variant'],
+  dataAttributes: ['condition', 'current'],
   elements: [
     'glow',
     'hero',

@@ -1,23 +1,4 @@
 @layer lobe-ui {
-  .lobe-highlighter .language-title {
-    opacity: 0.5;
-    filter: grayscale(100%);
-    transition:
-      opacity,
-      grayscale 0.2s var(--lobe-motion-ease-in-out);
-  }
-
-  .lobe-highlighter .panel-actions {
-    opacity: 0;
-    transition: opacity 0.2s var(--lobe-motion-ease-in-out);
-  }
-
-  .lobe-highlighter:hover .language-title {
-    opacity: 1;
-    filter: grayscale(0%);
-  }
-
-  .lobe-highlighter:hover .panel-actions,
   .lobe-highlighter:hover .lobe-highlighter-actions,
   .lobe-highlighter:hover .lobe-highlighter-lang {
     opacity: 1;
@@ -25,7 +6,7 @@
 
   .lobe-highlighter pre {
     height: 100%;
-    font-size: 12px;
+    font-size: var(--lobe-highlighter-font-size, 12px);
   }
 
   .lobe-highlighter code {
@@ -57,22 +38,5 @@
     box-shadow: none;
 
     transition: opacity 0.1s;
-  }
-}
-
-/* a2ui: the A2UI playground code block (adapted from CopilotKit a2ui-playground, MIT). */
-@layer lobe-ui {
-  .lobe-highlighter-a2ui pre {
-    height: auto;
-    font-size: inherit;
-  }
-
-  .lobe-highlighter-a2ui .lobe-syntax-highlighter pre {
-    padding-block: 12px;
-    padding-inline: 16px;
-  }
-
-  .lobe-highlighter-a2ui .lobe-syntax-highlighter-shiki pre code {
-    gap: 0;
   }
 }

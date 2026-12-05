@@ -19,8 +19,6 @@ export interface CitationTexts {
   source?: string;
 }
 
-export type CitationVariant = 'default' | 'a2ui';
-
 export interface CitationProps {
   className?: string;
   classNames?: CitationClassNames;
@@ -41,11 +39,4 @@ export interface CitationProps {
   title?: ReactNode;
   /** The source URL (http or https); shows its favicon and an "Open source" link. */
   url?: string;
-  /**
-   * `default`: a lobe-ui marker and popover card.
-   * `a2ui`: the A2UI playground citation (CopilotKit standard `Citation`): a superscript pill
-   * marker and a 280px card, type following the surrounding font size.
-   * @default 'default'
-   */
-  variant?: CitationVariant;
 }

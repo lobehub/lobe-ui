@@ -1,12 +1,11 @@
 'use client';
 
-import * as stylex from '@stylexjs/stylex';
 import clsx from 'clsx';
 import { ChevronRight } from 'lucide-react';
 
 import { Flexbox } from '@/Flex';
 import Icon from '@/Icon';
-import { a2uiStyles } from '@/internal/a2ui/styles';
+import { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
 
@@ -17,23 +16,25 @@ import { styles } from './style';
 import type { SectionProps } from './type';
 
 /** A titled page section with description, extra and a "more" link, flat or as a card. */
-const Section = ({
-  className,
-  variant = 'default',
-  fontSize,
-  title,
-  more,
-  moreLink,
-  icon,
-  children,
-  desc,
-  eyebrow,
-  extra,
-  gap,
-  padded,
-  renderLink,
-  ...rest
-}: SectionProps) => {
+const Section = (rawProps: SectionProps) => {
+  const [props, skin] = useSkin('section', rawProps);
+  const {
+    className,
+    variant = 'default',
+    fontSize,
+    title,
+    more,
+    moreLink,
+    icon,
+    children,
+    desc,
+    eyebrow,
+    extra,
+    gap,
+    padded,
+    renderLink,
+    ...rest
+  } = props;
   const link = useSurfaceLink(renderLink);
   const moreNode = moreLink
     ? link({
@@ -56,58 +57,6 @@ const Section = ({
         {moreNode}
       </Flexbox>
     ) : undefined;
-
-  if (variant === 'a2ui') {
-    return (
-      <section
-        {...styleProps(
-          [a2uiStyles.base, styles.a2ui],
-          clsx(dashboardSectionClasses(), className),
-          rest.style,
-        )}
-        {...toDataAttributes({ variant })}
-      >
-        {title || eyebrow || desc || actions ? (
-          <div {...styleProps(styles.a2uiHeaderRow, dashboardSectionClasses('header'))}>
-            <header {...styleProps(styles.a2uiHeader, dashboardSectionClasses('heading'))}>
-              <div {...stylex.props(styles.a2uiTitleRow)}>
-                {icon}
-                {title ? (
-                  <h3
-                    {...styleProps(
-                      styles.a2uiTitle,
-                      dashboardSectionClasses('title'),
-                      fontSize ? { fontSize } : undefined,
-                    )}
-                  >
-                    {title}
-                  </h3>
-                ) : null}
-                {eyebrow ? (
-                  <span {...styleProps(a2uiStyles.label, dashboardSectionClasses('eyebrow'))}>
-                    {eyebrow}
-                  </span>
-                ) : null}
-              </div>
-              {desc ? (
-                <p {...styleProps(styles.a2uiDesc, dashboardSectionClasses('desc'))}>{desc}</p>
-              ) : null}
-            </header>
-            {actions ?? null}
-          </div>
-        ) : null}
-        <div
-          {...styleProps(
-            styles.a2uiBody,
-            dashboardSectionClasses('body'),
-            gap === undefined ? undefined : { gap },
-          )}
-        >
-          {children}
-        </div>
-      </section>
-    );
-  }
 
   if (variant === 'card') {
     return (
@@ -143,10 +92,14 @@ const Section = ({
     );
   }
 
-  if (!title) {
+  const hasHeader = Boolean(title || eyebrow || desc || actions);
+  const rootClassName = clsx(dashboardSectionClasses(), styleProps(skin.root).className, className);
+
+  if (!hasHeader) {
     return (
       <Flexbox
-        className={clsx(dashboardSectionClasses(), className)}
+        as="section"
+        className={rootClassName}
         gap={gap}
         {...toDataAttributes({ variant })}
         {...rest}
@@ -158,37 +111,54 @@ const Section = ({
 
   return (
     <Flexbox
-      className={clsx(dashboardSectionClasses(), className)}
+      as="section"
+      className={rootClassName}
       gap={gap ?? 16}
       width="100%"
       {...toDataAttributes({ variant })}
       {...rest}
     >
-      <Flexbox
-        horizontal
-        align="center"
-        className={dashboardSectionClasses('header')}
-        gap={12}
-        justify="space-between"
-        width="100%"
-      >
-        <Flexbox className={dashboardSectionClasses('heading')} gap={4}>
+      <div {...styleProps([styles.header, skin.header], dashboardSectionClasses('header'))}>
+        <div {...styleProps([styles.heading, skin.heading], dashboardSectionClasses('heading'))}>
           {icon}
-          <h2
-            {...styleProps(
-              styles.title,
-              dashboardSectionClasses('title'),
-              fontSize ? { fontSize } : undefined,
-            )}
-          >
-            {title}
-          </h2>
-          {desc ? (
-            <div {...styleProps(styles.desc, dashboardSectionClasses('desc'))}>{desc}</div>
+          {title || eyebrow ? (
+            <div
+              {...styleProps(
+                [styles.titleRow, skin.titleRow],
+                dashboardSectionClasses('title-row'),
+              )}
+            >
+              {title ? (
+                <h2
+                  {...styleProps(
+                    [styles.title, skin.title],
+                    dashboardSectionClasses('title'),
+                    fontSize ? { fontSize } : undefined,
+                  )}
+                >
+                  {title}
+                </h2>
+              ) : null}
+              {eyebrow ? (
+                <span
+                  {...styleProps(
+                    [styles.eyebrow, skin.eyebrow],
+                    dashboardSectionClasses('eyebrow'),
+                  )}
+                >
+                  {eyebrow}
+                </span>
+              ) : null}
+            </div>
           ) : null}
-        </Flexbox>
+          {desc ? (
+            <div {...styleProps([styles.desc, skin.desc], dashboardSectionClasses('desc'))}>
+              {desc}
+            </div>
+          ) : null}
+        </div>
         {actions ?? null}
-      </Flexbox>
+      </div>
       {children}
     </Flexbox>
   );

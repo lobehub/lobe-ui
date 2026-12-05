@@ -2,52 +2,57 @@
 
 import clsx from 'clsx';
 
+import { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
 
 import MetricCell from '../MetricStrip/MetricCell';
 import { styles as metricStyles } from '../MetricStrip/style';
+import { resolveDirection } from '../MetricStrip/utils';
 import { useSurfaceCardStyles } from '../Surface/link';
 import { styles as surfaceStyles } from '../Surface/style';
-import A2uiStatCard from './A2uiStatCard';
 import { dashboardStatCardClasses } from './stable';
 import type { StatCardProps } from './type';
 
 /** One metric in its own card: the same item as a `split` MetricStrip. */
-function StatCard({ variant = 'default', ...props }: StatCardProps) {
-  if (variant === 'a2ui') return <A2uiStatCard {...props} />;
-  return <DefaultStatCard {...props} />;
-}
-
-function DefaultStatCard({
-  action,
-  chart,
-  className,
-  delta,
-  direction = 'flat',
-  hint,
-  href,
-  label,
-  loading,
-  mark,
-  onClick,
-  renderLink,
-  value,
-  valueTone,
-}: StatCardProps) {
+function StatCard(rawProps: StatCardProps) {
+  const [props, skin] = useSkin('statCard', rawProps);
+  const {
+    action,
+    chart,
+    className,
+    delta,
+    deltaIcon,
+    direction: directionProp,
+    hint,
+    href,
+    inferDirection,
+    label,
+    loading,
+    mark,
+    onClick,
+    renderLink,
+    value,
+    valueRender,
+    valueTone,
+  } = props;
   const cardStyles = useSurfaceCardStyles();
+  const direction = resolveDirection(delta, directionProp, inferDirection);
 
   return (
     <div
       {...styleProps(
-        [metricStyles.card, cardStyles, surfaceStyles.clip],
+        [metricStyles.card, cardStyles, surfaceStyles.clip, skin.root],
         clsx(dashboardStatCardClasses(), className),
       )}
       {...toDataAttributes({ direction, tone: valueTone })}
     >
       <MetricCell
         classes={dashboardStatCardClasses}
+        deltaIcon={deltaIcon}
         renderLink={renderLink}
+        skin={skin}
+        valueRender={valueRender}
         item={{
           action,
           chart,

@@ -21,7 +21,7 @@ describe('ChipSelect', () => {
         onChange={onChange}
       />,
     );
-    expect((container.firstElementChild as HTMLElement).dataset.variant).toBe('default');
+    expect((container.firstElementChild as HTMLElement).classList).toContain('lobe-chip-select');
     expect(screen.getByText('1 selected')).toBeTruthy();
     const deploys = screen.getByRole('button', { name: 'Deploys' });
     expect(deploys.getAttribute('aria-pressed')).toBe('false');
@@ -34,27 +34,19 @@ describe('ChipSelect', () => {
     expect(onChange).toHaveBeenLastCalledWith(['incidents', 'billing'], expect.anything());
   });
 
-  test('a2ui variant shows a check on picked chips; texts and showCount', () => {
+  test('shows a check on picked chips; texts and showCount', () => {
     const { container, rerender } = render(
       <ChipSelect
         defaultValue={['deploys']}
         label="Topics"
         options={options}
         texts={{ selected: '{count} on' }}
-        variant="a2ui"
       />,
     );
-    expect((container.firstElementChild as HTMLElement).dataset.variant).toBe('a2ui');
     expect(container.querySelectorAll('.lobe-chip-select__check')).toHaveLength(1);
     expect(screen.getByText('1 on')).toBeTruthy();
     rerender(
-      <ChipSelect
-        defaultValue={['deploys']}
-        label="Topics"
-        options={options}
-        showCount={false}
-        variant="a2ui"
-      />,
+      <ChipSelect defaultValue={['deploys']} label="Topics" options={options} showCount={false} />,
     );
     expect(container.querySelector('.lobe-chip-select__count')).toBeNull();
   });

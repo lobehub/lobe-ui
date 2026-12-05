@@ -11,6 +11,30 @@ export const styles = stylex.create({
   withInputSlider: {
     flex: '1',
   },
+  field: {
+    gap: 8,
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
+    width: '100%',
+  },
+  header: {
+    gap: 8,
+    alignItems: 'center',
+    display: 'flex',
+    fontSize: 13,
+    justifyContent: 'space-between',
+    lineHeight: 1.5,
+  },
+  label: {
+    color: cssVar.colorTextSecondary,
+    fontWeight: 500,
+  },
+  value: {
+    color: cssVar.colorText,
+    fontVariantNumeric: 'tabular-nums',
+    fontWeight: 600,
+  },
   control: {
     alignItems: 'center',
     display: 'flex',
@@ -66,6 +90,10 @@ export const styles = stylex.create({
 
 export const sliderStyles = {
   withInputSlider: stylex.props(styles.withInputSlider).className ?? '',
+  field: stylex.props(styles.field).className ?? '',
+  header: stylex.props(styles.header).className ?? '',
+  label: stylex.props(styles.label).className ?? '',
+  value: stylex.props(styles.value).className ?? '',
   control: stylex.props(styles.control).className ?? '',
   indicator: stylex.props(styles.indicator).className ?? '',
   root: stylex.props(styles.root).className ?? '',

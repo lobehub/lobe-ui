@@ -48,15 +48,16 @@ describe('WeatherCard', () => {
     expect(weatherKey('snow')).toBe('snow');
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
+  test('glow adds a condition-coloured glow layer', () => {
     const { container, rerender } = render(<WeatherCard {...props} />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
     expect(container.querySelector('.lobe-weather-card__glow')).toBeNull();
-    const defaultClass = root.className;
-    rerender(<WeatherCard {...props} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
+    rerender(<WeatherCard {...props} glow />);
     expect(container.querySelector('.lobe-weather-card__glow')).not.toBeNull();
-    expect(root.className).not.toBe(defaultClass);
+  });
+
+  test('marks only the first hour as current', () => {
+    const { container } = render(<WeatherCard {...props} />);
+    const hours = [...container.querySelectorAll<HTMLElement>('.lobe-weather-card__hour')];
+    expect(hours.map((h) => h.dataset.current)).toEqual(['true', undefined]);
   });
 });

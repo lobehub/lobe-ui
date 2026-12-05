@@ -21,7 +21,7 @@
   .lobe-syntax-highlighter-shiki pre code {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--lobe-syntax-highlighter-line-gap, 4px);
   }
 
   .lobe-syntax-highlighter-shiki pre code .line {
@@ -63,7 +63,8 @@
   }
 
   .lobe-syntax-highlighter-padded pre {
-    padding: 16px;
+    padding-block: var(--lobe-syntax-highlighter-padding-block, 16px);
+    padding-inline: var(--lobe-syntax-highlighter-padding-inline, 16px);
   }
 
   .lobe-syntax-highlighter-unpadded pre {

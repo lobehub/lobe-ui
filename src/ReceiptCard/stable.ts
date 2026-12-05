@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const receiptCardClasses = stableClasses({
   block: 'receipt-card',
-  dataAttributes: ['status', 'variant'],
+  dataAttributes: ['status'],
   elements: [
     'header',
     'icon',

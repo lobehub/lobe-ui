@@ -4,22 +4,19 @@ description: A single choice shown as a row of joined buttons under a label, suc
 category: Data Entry
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { buttonGroupClasses } from './stable';
 
 ## Usage
 
-A radio group drawn as joined buttons: `value` (or `defaultValue`) is the picked option, `onChange` receives a new pick, and picking the current one again does nothing. Arrow keys move the pick. The default variant uses lobe-ui buttons in a filled track.
+A radio group drawn as joined buttons: `value` (or `defaultValue`) is the picked option, `onChange` receives a new pick, and picking the current one again does nothing. Arrow keys move the pick. It draws lobe-ui buttons in a filled track.
 
 <Demo of={Basic} />
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/ButtonGroup) button group: 28px buttons with 12.5px type in a hairline box, the picked one raised on the surface colour. Colours stay the lobe-ui theme's.
-
-<Demo of={A2ui} />
+For the A2UI look, see [A2UI ButtonGroup](/components/a2ui/button-group).
 
 ## APIs
 

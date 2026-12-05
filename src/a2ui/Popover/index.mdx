@@ -1,0 +1,15 @@
+---
+title: Popover
+description: The A2UI look of Popover, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Popover takes the look of the [A2UI standard popover](https://a2ui.open.bot/components/Popover): an elevated panel with a hairline, the 14px a2ui radius, a soft floating shadow, 12px padding and an 8px gap between children, at least 160px wide. Like the official panel it wraps at half the trigger's width when centred (at the trigger's width when aligned to an edge), and its text takes the trigger's font size (`inheritFontSize`). Unless set, it opens below the trigger (`placement="bottom"`) on click (`trigger="click"`), like the official popover. It renders standalone inside a `PopoverGroup`; colours are the lobe-ui theme's.
+
+`inheritFontSize` works outside the scope too: the portalled panel then takes its trigger's font size, and the trigger's font size and width are exposed to styles as `--lobe-popover-font-size` and `--lobe-popover-trigger-width`.
+
+<Demo of={DemoA2ui} layout="center" />
+
+See [Popover](/components/popover) for the component's API and its default look.

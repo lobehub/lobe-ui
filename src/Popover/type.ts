@@ -110,6 +110,14 @@ export interface PopoverProps {
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
 
   /**
+   * The panel's text takes the trigger's font size, which a portalled panel does not inherit. The
+   * size and the trigger's width are exposed to styles as `--lobe-popover-font-size` and
+   * `--lobe-popover-trigger-width`, re-read each time the panel opens.
+   * @default false
+   */
+  inheritFontSize?: boolean;
+
+  /**
    * 鼠标移入延迟（秒）
    * @default 0.1
    */
@@ -191,16 +199,6 @@ export interface PopoverProps {
    * Base UI Trigger 组件的 props
    */
   triggerProps?: PopoverTriggerComponentProps;
-
-  /**
-   * `default`: the lobe-ui popover.
-   * `a2ui`: the A2UI standard popover, an elevated panel with a hairline, 14px radius, soft
-   * shadow, 12px padding and an 8px gap between children, at least 160px wide and wrapping like the
-   * official panel. Its text takes the trigger's font size. Unless set, `placement` is `bottom` and
-   * `trigger` is `click`, like the official popover. It renders standalone inside a `PopoverGroup`.
-   * @default 'default'
-   */
-  variant?: 'default' | 'a2ui';
 
   /**
    * z-index

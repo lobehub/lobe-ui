@@ -79,3 +79,29 @@ export const getAvatarFallbackSeed = (
   const seed = title || alt || (typeof avatar === 'string' && avatar) || undefined;
   return seed?.trim().replaceAll(/[\s"'()#\\]+/g, '_') || undefined;
 };
+
+const INITIALS_PALETTES = [
+  'red',
+  'volcano',
+  'orange',
+  'gold',
+  'lime',
+  'green',
+  'cyan',
+  'blue',
+  'geekblue',
+  'purple',
+  'magenta',
+] as const;
+
+export const getAvatarInitials = (name: string) => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts.at(-1)![0] : '')).toUpperCase() || '?';
+};
+
+export const getAvatarInitialsTint = (name: string) => {
+  let hue = 0;
+  for (let i = 0; i < name.length; i++) hue = (hue * 31 + name.charCodeAt(i)) % 360;
+  const palette = INITIALS_PALETTES[hue % INITIALS_PALETTES.length];
+  return { backgroundColor: `var(--lobe-${palette}-3)`, color: `var(--lobe-${palette}-11)` };
+};

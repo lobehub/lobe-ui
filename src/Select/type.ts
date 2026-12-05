@@ -38,12 +38,14 @@ export interface SelectClassNames {
   clear?: string;
   dropdown?: string;
   empty?: string;
+  field?: string;
   group?: string;
   groupLabel?: string;
   icon?: string;
   item?: string;
   itemIndicator?: string;
   itemText?: string;
+  label?: string;
   list?: string;
   option?: string;
   popup?: string;
@@ -81,7 +83,7 @@ export interface SelectProps<Value = string> extends Pick<
   filterOption?: boolean | ((input: string, option: SelectOption<Value>) => boolean);
   id?: string;
   /**
-   * Field label above the control, in the A2UI standard field look (`variant="a2ui"` only).
+   * Label above the trigger; it names the select, and the trigger and label sit in a `field` wrapper.
    */
   label?: ReactNode;
   labelRender?: (option: SelectOption<Value>) => ReactNode;
@@ -127,8 +129,6 @@ export interface SelectProps<Value = string> extends Pick<
   value?: Value | Value[] | null;
   /**
    * Trigger look; defaults to `filled` in dark mode and `outlined` in light mode.
-   * `a2ui`: the A2UI standard `Select`, a 40px pill with the value in the surrounding font size
-   * and a small chevron, under an optional `label`; the popup takes the standard panel look.
    */
-  variant?: SelectVariant | 'a2ui';
+  variant?: SelectVariant;
 }

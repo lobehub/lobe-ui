@@ -1,47 +1,12 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
-// Adapted from CopilotKit a2ui-playground (MIT): `renderers/inputs.tsx` Combobox (an outline
+const startingOrEnding = ':is([data-starting-style], [data-ending-style])';
+
+// Adapted from the CopilotKit generative UI playground (MIT): `renderers/inputs.tsx` Combobox (an outline
 // shadcn `Button` trigger and a cmdk `Command` in a `Popover`) and shadcn `components/ui/command.tsx`.
-// The `d*` entries restyle the same markup for `variant="default"`.
 export const styles = stylex.create({
-  a2uiItem: {
-    borderRadius: 6,
-    paddingBlock: 6,
-    paddingInline: 8,
-    fontSize: 13,
-    lineHeight: 1.4286,
-  },
-  a2uiItemActive: {
-    backgroundColor: a2ui.muted,
-  },
-  a2uiSearch: {
-    borderColor: a2ui.overlay5,
-    borderRadius: 10,
-    backgroundColor: a2ui.overlay5,
-    height: 32,
-  },
-  a2uiSearchInput: {
-    fontSize: 13,
-    paddingInlineStart: 6,
-  },
-  a2uiSearchWrap: {
-    paddingInline: 4,
-    paddingBlockStart: 4,
-  },
-  a2uiTrigger: {
-    borderColor: a2ui.input,
-    borderRadius: 10,
-    gap: 6,
-    paddingInline: 10,
-    backgroundColor: { 'default': 'transparent', ':hover:not(:disabled)': a2ui.muted },
-    boxShadow: { 'default': null, ':focus-visible': `0 0 0 3px ${a2ui.ring}` },
-    color: a2ui.fg,
-    fontSize: 13,
-    height: 34,
-  },
   check: {
     flexShrink: 0,
     marginInlineStart: 'auto',
@@ -51,60 +16,13 @@ export const styles = stylex.create({
     opacity: 1,
   },
   chevron: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     flexShrink: 0,
   },
   command: {
     padding: 4,
   },
-  dCommand: {
-    padding: 4,
-  },
-  dItem: {
-    borderRadius: cssVar.borderRadius,
-    paddingBlock: 6,
-    paddingInline: 8,
-    fontSize: cssVar.fontSize,
-    lineHeight: cssVar.lineHeight,
-  },
-  dItemActive: {
-    backgroundColor: cssVar.colorFillTertiary,
-  },
-  dSearch: {
-    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
-    borderRadius: cssVar.borderRadius,
-    height: 32,
-  },
-  dSearchInput: {
-    fontSize: cssVar.fontSize,
-    paddingInlineStart: 6,
-  },
-  dSearchWrap: {
-    paddingInline: 4,
-    paddingBlockStart: 4,
-  },
-  dTrigger: {
-    borderColor: cssVar.colorBorder,
-    borderRadius: cssVar.borderRadius,
-    gap: 8,
-    paddingInline: 11,
-    backgroundColor: {
-      'default': cssVar.colorBgContainer,
-      ':hover:not(:disabled)': cssVar.colorBgContainer,
-    },
-    boxShadow: { 'default': null, ':focus-visible': `0 0 0 2px ${cssVar.colorPrimaryBorder}` },
-    color: cssVar.colorText,
-    fontFamily: cssVar.fontFamily,
-    fontSize: cssVar.fontSize,
-    height: 32,
-  },
   empty: {
-    paddingBlock: 20,
-    color: a2ui.fgMuted,
-    fontSize: 12.5,
-    textAlign: 'center',
-  },
-  dEmpty: {
     paddingBlock: 20,
     color: cssVar.colorTextDescription,
     fontSize: cssVar.fontSizeSM,
@@ -114,18 +32,37 @@ export const styles = stylex.create({
     padding: 4,
   },
   item: {
+    borderRadius: cssVar.borderRadius,
     gap: 8,
     outline: 'none',
+    paddingBlock: 6,
+    paddingInline: 8,
     alignItems: 'center',
     color: 'inherit',
     cursor: 'default',
     display: 'flex',
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
     position: 'relative',
     userSelect: 'none',
+  },
+  itemActive: {
+    backgroundColor: cssVar.colorFillTertiary,
   },
   itemDisabled: {
     opacity: 0.5,
     pointerEvents: 'none',
+  },
+  label: {
+    overflow: 'hidden',
+    color: cssVar.colorText,
+    cursor: 'default',
+    fontSize: cssVar.fontSize,
+    fontWeight: 500,
+    textOverflow: 'ellipsis',
+    userSelect: 'none',
+    whiteSpace: 'nowrap',
+    minWidth: 0,
   },
   list: {
     scrollPaddingBlock: 4,
@@ -134,17 +71,42 @@ export const styles = stylex.create({
     overflowY: 'auto',
   },
   placeholder: {
-    color: a2ui.fgMuted,
-  },
-  dPlaceholder: {
     color: cssVar.colorTextPlaceholder,
   },
+  popup: {
+    borderRadius: cssVar.borderRadiusLG,
+    outline: 'none',
+    overflow: 'hidden',
+    backgroundColor: cssVar.colorBgElevated,
+    boxShadow: `${cssVar.boxShadowSecondary}, 0 0 0 1px ${cssVar.colorBorderSecondary}`,
+    boxSizing: 'border-box',
+    color: cssVar.colorText,
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
+    lineHeight: 1.4286,
+    opacity: { default: 1, [startingOrEnding]: 0 },
+    transform: { default: null, [startingOrEnding]: 'scale(0.95)' },
+    transformOrigin: 'var(--transform-origin)',
+    transitionDuration: '100ms',
+    transitionProperty: 'opacity, transform',
+  },
+  root: {
+    gap: 8,
+    display: 'flex',
+    flexDirection: 'column',
+    fontFamily: cssVar.fontFamily,
+    lineHeight: cssVar.lineHeight,
+    minWidth: 0,
+  },
   search: {
+    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
+    borderRadius: cssVar.borderRadius,
     borderStyle: 'solid',
     borderWidth: 1,
     alignItems: 'center',
     boxSizing: 'border-box',
     display: 'flex',
+    height: 32,
     width: '100%',
   },
   searchIcon: {
@@ -162,22 +124,40 @@ export const styles = stylex.create({
     'paddingBlock': 0,
     'backgroundColor': 'transparent',
     'color': 'inherit',
+    'fontSize': cssVar.fontSize,
     'paddingInlineEnd': 8,
+    'paddingInlineStart': 6,
     'height': '100%',
     'minWidth': 0,
-    '::placeholder': { color: a2ui.fgMuted, opacity: 1 },
+    '::placeholder': { color: cssVar.colorTextSecondary, opacity: 1 },
+  },
+  searchWrap: {
+    paddingInline: 4,
+    paddingBlockStart: 4,
   },
   trigger: {
     font: 'inherit',
     margin: 0,
+    borderColor: cssVar.colorBorder,
+    borderRadius: cssVar.borderRadius,
     borderStyle: 'solid',
     borderWidth: 1,
+    gap: 8,
     outline: 'none',
     paddingBlock: 0,
+    paddingInline: 11,
     alignItems: 'center',
+    backgroundColor: {
+      'default': cssVar.colorBgContainer,
+      ':hover:not(:disabled)': cssVar.colorBgContainer,
+    },
+    boxShadow: { 'default': null, ':focus-visible': `0 0 0 2px ${cssVar.colorPrimaryBorder}` },
     boxSizing: 'border-box',
+    color: cssVar.colorText,
     cursor: { 'default': 'pointer', ':disabled': 'not-allowed' },
     display: 'flex',
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
     fontWeight: 400,
     justifyContent: 'space-between',
     lineHeight: 1.5,
@@ -185,6 +165,7 @@ export const styles = stylex.create({
     textAlign: 'start',
     transitionDuration: '150ms',
     transitionProperty: 'background-color, border-color, box-shadow',
+    height: 32,
     minWidth: 0,
     width: '100%',
   },

@@ -1,0 +1,14 @@
+---
+title: Surface
+description: The A2UI look of Surface, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Layout
+importFrom: '@lobehub/ui/dashboard'
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Surface takes the look of the A2UI playground card: surface fill, a 1px hairline, 14px radius and a soft two-layer shadow (an inner top highlight and a faint sheen in dark mode). A `title` sits in a 13px semibold row with a hairline under it and the body is padded 14px / 16px. `StatCard`, `MetricStrip` and the other skinned components use the same card inside the scope.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [Surface](/components/dashboard/surface) for the component's API and its default look.

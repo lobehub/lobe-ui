@@ -16,6 +16,7 @@ export const dashboardMetricStripClasses = stableClasses({
     'skeleton',
     'foot',
     'delta',
+    'delta-icon',
     'hint',
     'chart',
   ],

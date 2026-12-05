@@ -1,23 +1,21 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/domain.tsx` ProfileCard.
-// The `d*` entries restyle the same markup for `variant="default"`, the plain lobe-ui card.
+// Layout adapted from CopilotKit (MIT), `renderers/domain.tsx` ProfileCard.
 export const styles = stylex.create({
   at: {
-    color: `color-mix(in srgb, ${a2ui.fgMuted} 50%, transparent)`,
+    color: `color-mix(in srgb, ${cssVar.colorTextSecondary} 50%, transparent)`,
     flexShrink: 0,
   },
   avatar: {
     borderRadius: 999,
     overflow: 'hidden',
     alignItems: 'center',
-    backgroundColor: 'var(--lobe-purple-fill-secondary)',
+    backgroundColor: cssVar.colorFillSecondary,
     blockSize: 64,
-    boxShadow: `0 0 0 4px ${a2ui.surface}`,
-    color: 'var(--lobe-purple-active)',
+    boxShadow: `0 0 0 4px ${cssVar.colorBgContainer}`,
+    color: cssVar.colorTextSecondary,
     display: 'flex',
     flexShrink: 0,
     fontSize: 18,
@@ -32,31 +30,36 @@ export const styles = stylex.create({
   },
   banner: {
     overflow: 'hidden',
-    backgroundImage:
-      'linear-gradient(120deg, color-mix(in srgb, var(--lobe-purple-6), var(--lobe-geekblue-6)), var(--lobe-blue-4) 55%, color-mix(in srgb, var(--lobe-geekblue-3), var(--lobe-color-bg-elevated)))',
+    backgroundColor: cssVar.colorFillTertiary,
     blockSize: 64,
     position: 'relative',
   },
-  bannerSheen: {
-    inset: 0,
-    backgroundImage: `radial-gradient(circle at 80% -20%, color-mix(in srgb, ${cssVar.colorTextLightSolid} 18%, transparent), transparent 55%)`,
-    position: 'absolute',
-  },
   bio: {
     marginBlock: 0,
-    color: a2ui.fg80,
-    fontSize: 13,
-    lineHeight: 1.625,
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
     marginBlockStart: 10,
   },
   body: {
     paddingInline: 16,
     paddingBlockEnd: 16,
   },
+  card: {
+    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
+    backgroundColor: cssVar.colorBgContainer,
+    color: cssVar.colorText,
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
+  },
   company: {
     gap: 4,
     alignItems: 'center',
-    color: a2ui.fg85,
+    color: `color-mix(in srgb, ${cssVar.colorText} 85%, transparent)`,
     display: 'inline-flex',
     fontWeight: 500,
     minInlineSize: 0,
@@ -68,18 +71,18 @@ export const styles = stylex.create({
     paddingInline: 6,
     textDecoration: 'none',
     alignItems: 'center',
-    backgroundColor: { 'default': null, ':hover': a2ui.overlay4 },
-    color: { 'default': a2ui.fgMuted, ':hover': a2ui.fg },
+    backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
+    color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
     display: 'flex',
-    fontSize: 12.5,
+    fontSize: cssVar.fontSize,
     minInlineSize: 0,
     transitionDuration: '150ms',
     transitionProperty: 'color, background-color',
   },
   contactIcon: {
-    borderRadius: 6,
+    borderRadius: cssVar.borderRadiusSM,
     alignItems: 'center',
-    backgroundColor: a2ui.overlay5,
+    backgroundColor: cssVar.colorFillTertiary,
     blockSize: 24,
     display: 'flex',
     flexShrink: 0,
@@ -99,20 +102,30 @@ export const styles = stylex.create({
     justifyContent: 'space-between',
     marginBlockStart: -32,
   },
+  img: {
+    blockSize: '100%',
+    display: 'block',
+    inlineSize: '100%',
+    objectFit: 'cover',
+  },
+  inlineIcon: {
+    flexShrink: 0,
+  },
   location: {
     gap: 4,
     alignItems: 'center',
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     display: 'flex',
-    fontSize: 11.5,
+    fontSize: cssVar.fontSizeSM,
     marginBlockEnd: 4,
     minInlineSize: 0,
   },
   name: {
     overflow: 'hidden',
-    fontSize: 16,
+    color: cssVar.colorTextHeading,
+    fontSize: cssVar.fontSizeLG,
     fontWeight: 600,
-    letterSpacing: '-0.025em',
+    letterSpacing: 'normal',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
@@ -125,9 +138,9 @@ export const styles = stylex.create({
   role: {
     gap: 4,
     alignItems: 'center',
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     display: 'flex',
-    fontSize: 12.5,
+    fontSize: cssVar.fontSize,
     minInlineSize: 0,
   },
   root: {
@@ -139,91 +152,42 @@ export const styles = stylex.create({
     paddingBlock: 10,
     paddingInline: 8,
     alignItems: 'center',
-    backgroundColor: a2ui.surface,
+    backgroundColor: cssVar.colorFillQuaternary,
     display: 'flex',
     flexDirection: 'column',
     minInlineSize: 0,
   },
   statLabel: {
     overflow: 'hidden',
-    color: a2ui.fgMuted,
-    fontSize: 11,
+    color: cssVar.colorTextDescription,
+    fontSize: cssVar.fontSizeSM,
     maxInlineSize: '100%',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
   stats: {
-    borderColor: a2ui.line,
-    borderRadius: 10,
-    borderStyle: 'solid',
-    borderWidth: 1,
-    gap: 1,
+    borderRadius: cssVar.borderRadius,
+    gap: 4,
     overflow: 'hidden',
-    backgroundColor: a2ui.line,
     display: 'grid',
     marginBlockStart: 14,
   },
   statValue: {
-    fontSize: 15,
+    fontSize: cssVar.fontSizeLG,
     fontVariantNumeric: 'tabular-nums',
     fontWeight: 600,
-    letterSpacing: '-0.025em',
+    letterSpacing: 'normal',
   },
   tags: {
+    gap: 6,
+    display: 'flex',
+    flexWrap: 'wrap',
     marginBlockStart: 12,
   },
-
-  // variant="default": the plain lobe-ui card.
-  dAvatar: {
-    backgroundColor: cssVar.colorFillSecondary,
-    boxShadow: `0 0 0 4px ${cssVar.colorBgContainer}`,
-    color: cssVar.colorTextSecondary,
-  },
-  dBanner: {
-    backgroundColor: cssVar.colorFillTertiary,
-    backgroundImage: 'none',
-  },
-  dBio: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSize,
-    lineHeight: cssVar.lineHeight,
-  },
-  dContact: {
-    color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
-    fontSize: cssVar.fontSize,
-  },
-  dContactIcon: {
-    borderRadius: cssVar.borderRadiusSM,
-    backgroundColor: cssVar.colorFillTertiary,
-  },
-  dMuted: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dName: {
-    color: cssVar.colorTextHeading,
-    fontSize: cssVar.fontSizeLG,
-    letterSpacing: 'normal',
-  },
-  dRole: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSize,
-  },
-  dStat: {
-    backgroundColor: cssVar.colorFillQuaternary,
-  },
-  dStatLabel: {
-    color: cssVar.colorTextDescription,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dStats: {
-    borderRadius: cssVar.borderRadius,
-    borderWidth: 0,
-    gap: 4,
-    backgroundColor: 'transparent',
-  },
-  dStatValue: {
-    fontSize: cssVar.fontSizeLG,
-    letterSpacing: 'normal',
+  truncate: {
+    overflow: 'hidden',
+    minInlineSize: 0,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
   },
 });

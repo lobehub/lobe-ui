@@ -6,8 +6,7 @@ import { memo, useMemo } from 'react';
 
 import videoMessages from '@/i18n/resources/en/video';
 import { useTranslation } from '@/i18n/useTranslation';
-import { a2uiStyles } from '@/internal/a2ui/styles';
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
+import { useSkin } from '@/styles/skin';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 import { styleProps } from '@/styles/stylex/props';
 import Video from '@/Video';
@@ -16,24 +15,15 @@ import { videoEmbedSourceOf } from './source';
 import { videoEmbedClasses } from './stable';
 import type { VideoEmbedProps } from './type';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/content.tsx` VideoEmbed.
 const styles = stylex.create({
   caption: {
-    color: a2ui.fgMuted,
-    fontSize: 12,
-  },
-  dCaption: {
     color: cssVar.colorTextDescription,
     fontSize: cssVar.fontSizeSM,
   },
-  dFrame: {
-    borderColor: cssVar.colorBorderSecondary,
-    borderRadius: cssVar.borderRadiusLG,
-  },
   frame: {
     overflow: 'hidden',
-    borderColor: a2ui.line,
-    borderRadius: 12,
+    borderColor: cssVar.colorBorderSecondary,
+    borderRadius: cssVar.borderRadiusLG,
     borderStyle: 'solid',
     borderWidth: 1,
     // The letterbox behind the player, as the lobe-ui `Video` frame.
@@ -65,13 +55,9 @@ const styles = stylex.create({
   },
 });
 
-/**
- * A YouTube or Vimeo video embedded by URL (privacy-friendly embed domains), or a video file in
- * the lobe-ui `Video` player, with a caption. A lobe-ui frame (`default`) or the A2UI playground
- * embed (`a2ui`).
- */
-const VideoEmbed = memo<VideoEmbedProps>(
-  ({
+const VideoEmbed = memo<VideoEmbedProps>((rawProps) => {
+  const [props, skin] = useSkin('videoEmbed', rawProps);
+  const {
     className,
     classNames,
     poster,
@@ -81,73 +67,69 @@ const VideoEmbed = memo<VideoEmbedProps>(
     texts,
     title,
     url,
-    variant = 'default',
     ...rest
-  }) => {
-    const isA2ui = variant === 'a2ui';
-    const { t } = useTranslation(videoMessages);
-    const source = useMemo(() => videoEmbedSourceOf(url), [url]);
-    const name = title ?? texts?.title ?? t('video.embedTitle');
+  } = props;
+  const { t } = useTranslation(videoMessages);
+  const source = useMemo(() => videoEmbedSourceOf(url), [url]);
+  const name = title ?? texts?.title ?? t('video.embedTitle');
 
-    return (
-      <figure
-        ref={ref}
-        {...rest}
+  return (
+    <figure
+      ref={ref}
+      {...rest}
+      {...styleProps(
+        [styles.root, skin.root],
+        clsx(videoEmbedClasses(), className, classNames?.root),
+        { ...style, ...customStyles?.root },
+      )}
+      data-source={source.kind}
+    >
+      <div
         {...styleProps(
-          [isA2ui && a2uiStyles.base, styles.root],
-          clsx(videoEmbedClasses(), className, classNames?.root),
-          { ...style, ...customStyles?.root },
+          [styles.frame, skin.frame],
+          clsx(videoEmbedClasses('frame'), classNames?.frame),
+          { aspectRatio: '16 / 9', ...customStyles?.frame },
         )}
-        data-source={source.kind}
-        data-variant={variant}
       >
-        <div
+        {source.kind === 'youtube' || source.kind === 'vimeo' ? (
+          <iframe
+            allowFullScreen
+            allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            src={source.src}
+            title={name}
+            {...styleProps(styles.player, videoEmbedClasses('player'))}
+          />
+        ) : source.kind === 'file' ? (
+          <Video
+            className={videoEmbedClasses('player')}
+            height="100%"
+            poster={poster}
+            src={source.src}
+            style={{ height: '100%', width: '100%' }}
+            width="100%"
+          />
+        ) : (
+          <div {...styleProps(styles.unsupported, videoEmbedClasses('unsupported'))}>
+            {texts?.unsupported ?? t('video.embedUnsupported')}
+          </div>
+        )}
+      </div>
+      {title ? (
+        <figcaption
           {...styleProps(
-            [styles.frame, !isA2ui && styles.dFrame],
-            clsx(videoEmbedClasses('frame'), classNames?.frame),
-            { aspectRatio: '16 / 9', ...customStyles?.frame },
+            [styles.caption, skin.caption],
+            clsx(videoEmbedClasses('caption'), classNames?.caption),
+            customStyles?.caption,
           )}
         >
-          {source.kind === 'youtube' || source.kind === 'vimeo' ? (
-            <iframe
-              allowFullScreen
-              allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              src={source.src}
-              title={name}
-              {...styleProps(styles.player, videoEmbedClasses('player'))}
-            />
-          ) : source.kind === 'file' ? (
-            <Video
-              className={videoEmbedClasses('player')}
-              height="100%"
-              poster={poster}
-              src={source.src}
-              style={{ height: '100%', width: '100%' }}
-              width="100%"
-            />
-          ) : (
-            <div {...styleProps(styles.unsupported, videoEmbedClasses('unsupported'))}>
-              {texts?.unsupported ?? t('video.embedUnsupported')}
-            </div>
-          )}
-        </div>
-        {title ? (
-          <figcaption
-            {...styleProps(
-              isA2ui ? styles.caption : styles.dCaption,
-              clsx(videoEmbedClasses('caption'), classNames?.caption),
-              customStyles?.caption,
-            )}
-          >
-            {title}
-          </figcaption>
-        ) : null}
-      </figure>
-    );
-  },
-);
+          {title}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+});
 
 VideoEmbed.displayName = 'VideoEmbed';
 

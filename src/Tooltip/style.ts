@@ -128,6 +128,10 @@ export const styles = stylex.create({
     width: { default: null, [layoutAnimation]: 'var(--popup-width, auto)' },
   },
 
+  popupInheritFontSize: {
+    fontSize: 'var(--lobe-tooltip-font-size, inherit)',
+  },
+
   positioner: {
     /* motionSpringBouncy is a spring shape normalized to its settle time, so each duration
        here is that spring's settle time — change them together, not independently. */

@@ -725,7 +725,7 @@ export const SUBPATH_FIXTURES: Record<string, StableFixture> = {
   },
   'dashboard/MetricStrip': {
     classes: dashboardMetricStripClasses,
-    conditional: ['card', 'skeleton'],
+    conditional: ['card', 'skeleton', 'delta-icon'],
     render: ({ className }) => <MetricStrip className={className} items={[METRIC]} />,
   },
   'dashboard/PageHeader': {
@@ -793,7 +793,7 @@ export const SUBPATH_FIXTURES: Record<string, StableFixture> = {
   },
   'dashboard/StatCard': {
     classes: dashboardStatCardClasses,
-    conditional: ['skeleton'],
+    conditional: ['skeleton', 'delta-icon'],
     render: ({ className }) => <StatCard className={className} {...METRIC} />,
   },
   'dashboard/StatCardSkeleton': {

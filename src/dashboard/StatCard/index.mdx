@@ -5,7 +5,6 @@ category: Data Display
 order: 0
 ---
 
-import DemoA2ui from './demos/a2ui.tsx?demo';
 import DemoIndex from './demos/index.tsx?demo';
 import DemoAligned from './demos/aligned.tsx?demo';
 import { StableClassTable } from '../../../docs/stable-classes/StableClassTable';
@@ -25,11 +24,13 @@ The label row has a fixed height. A `Segmented` or `ActionIcon` in `action` sits
 
 <Demo of={DemoAligned} />
 
+## Delta arrows and figures
+
+`deltaIcon` prefixes the delta with an arrow for its direction, and `inferDirection` reads a missing `direction` from the delta's sign (a leading `-` is down, any other delta up). `valueRender` renders the figure in place of the plain `value`.
+
 ## A2UI
 
-`variant="a2ui"` is the [A2UI playground](https://a2ui.open.bot/components/Stat) `Stat`: the label with a 24px icon tile (`mark`), a figure that scales with the card width, a delta with a trend arrow and `hint` as a muted caption. Without `direction` the delta's sign picks the arrow and colour (`-` is down); `valueTone` tints the figure and the icon tile.
-
-<Demo of={DemoA2ui} layout="bare" />
+For the A2UI look, see [A2UI StatCard](/components/a2ui/stat-card).
 
 ## APIs
 

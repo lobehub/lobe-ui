@@ -2,12 +2,18 @@
 
 import { createContext, use } from 'react';
 
+import type { SkinStyle } from '@/styles/skin';
+
 import type { FormLayout } from '../Form/type';
 import type { FormInstance, FormKitVariant, FormValues } from './type';
+
+export type FormSkinSlot =
+  'root' | 'field' | 'label' | 'required' | 'extra' | 'footer' | 'reset' | 'submit';
 
 export interface FormKitContextValue {
   form: FormInstance<any>;
   layout: FormLayout;
+  skin?: Partial<Record<FormSkinSlot, SkinStyle>>;
   variant: FormKitVariant;
 }
 

@@ -14,7 +14,7 @@ describe('FollowUp', () => {
         onFollowUp={onFollowUp}
       />,
     );
-    expect((container.firstElementChild as HTMLElement).dataset.variant).toBe('default');
+    expect(container.querySelectorAll('.lobe-follow-up__item')).toHaveLength(2);
     expect(screen.getByText('Try next')).toBeTruthy();
     fireEvent.click(screen.getByText('By region'));
     expect(onFollowUp).toHaveBeenCalledWith(
@@ -26,12 +26,10 @@ describe('FollowUp', () => {
     expect(onFollowUp).toHaveBeenLastCalledWith('Export as CSV', expect.anything(), 0);
   });
 
-  test('a2ui variant switches the look and renders nothing without items', () => {
-    const { container, rerender } = render(<FollowUp items={['A']} variant="a2ui" />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('a2ui');
+  test('renders nothing without items', () => {
+    const { container, rerender } = render(<FollowUp items={['A']} />);
     expect(container.querySelectorAll('button')).toHaveLength(1);
-    rerender(<FollowUp items={[]} variant="a2ui" />);
+    rerender(<FollowUp items={[]} />);
     expect(container.firstElementChild).toBeNull();
   });
 });

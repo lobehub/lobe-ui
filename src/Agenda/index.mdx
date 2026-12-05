@@ -1,25 +1,22 @@
 ---
 title: Agenda
-description: A calendar agenda that lists days with their timed events, as a plain lobe-ui card or in the A2UI playground layout.
+description: A calendar agenda that lists days with their timed events.
 category: Data Display
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { agendaClasses } from './stable';
 
 ## Usage
 
-Each day shows its weekday (or `label`, such as "Today"), day number and month, then its events as rows with a tone bar, the time, the title and an optional speaker, description and location. A day without events reads "Nothing scheduled". The default variant is a plain lobe-ui card with body-size type.
+Each day shows its weekday (or `label`, such as "Today"), day number and month, then its events as rows with a tone bar, the time, the title and an optional speaker, description and location. A day without events reads "Nothing scheduled". It is a plain lobe-ui card with body-size type.
 
 <Demo of={Basic} layout="bare" />
 
 ## A2UI
 
-`variant="a2ui"` takes the layout of the [A2UI playground](https://a2ui.open.bot/components/Agenda) agenda: a 14px card with a soft shadow, compact 12.5 to 13px type and hairline rules. Colours stay the lobe-ui theme's in both variants.
-
-<Demo of={A2ui} layout="bare" />
+For the A2UI look, see [A2UI Agenda](/components/a2ui/agenda).
 
 ## APIs
 

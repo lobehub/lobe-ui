@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const skeletonClasses = stableClasses({
   block: 'skeleton',
-  dataAttributes: ['animated', 'type', 'variant'],
+  dataAttributes: ['animated', 'type'],
   elements: ['line', 'avatar', 'body', 'bar'],
 });
 

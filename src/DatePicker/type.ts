@@ -234,7 +234,7 @@ export interface DatePickerBaseProps<DateType extends object = Date>
     Omit<LobePickerProps, 'variant'> {
   /** Semantic DOM class names: `root` / `prefix` / `input` / `suffix` and `popup.*`. */
   classNames?: PickerClassNames<DatePickerBaseProps<DateType>>;
-  /** Field label above the trigger (`variant="a2ui"`). */
+  /** Label above the input box; it names the input, and the box and label sit in a `field` wrapper. */
   label?: ReactNode;
   /**
    * antd `PickerLocale`: `lang` texts and formats (`fieldDateFormat`, `yearFormat`,
@@ -267,16 +267,8 @@ export interface DatePickerBaseProps<DateType extends object = Date>
   styles?: PickerStyles<DatePickerBaseProps<DateType>>;
   /** `multiple`: render each picked date's tag, e.g. with base-ui `Tag`. */
   tagRender?: (props: PickerTagProps<DateType>) => ReactNode;
-  /**
-   * @default 'outlined' (light) / 'filled' (dark)
-   *
-   * `a2ui`: the A2UI playground date picker on a single-date picker (not `multiple`, not the
-   * week / month / quarter / year / time pickers): an outline trigger with a calendar icon and the
-   * date as "Thu, Nov 12, 2026", under an optional `label`, opening a one-month calendar with
-   * 28px day cells. Supports `value` / `defaultValue` / `onChange`, `open`, `disabled`,
-   * `disabledDate`, `minDate` / `maxDate` and `placeholder`.
-   */
-  variant?: PickerVariant | 'a2ui';
+  /** @default 'outlined' (light) / 'filled' (dark) */
+  variant?: PickerVariant;
 }
 
 /**

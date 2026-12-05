@@ -15,5 +15,8 @@ export const tableClasses = stableClasses({
     'body-row',
     'body-cell',
     'footer',
+    'title-bar',
+    'search',
+    'pager',
   ],
 });

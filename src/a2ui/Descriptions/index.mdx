@@ -1,0 +1,13 @@
+---
+title: Descriptions
+description: The A2UI look of Descriptions, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Descriptions takes the look of the [A2UI playground](https://a2ui.open.bot/components/KeyValueList) key-value list: a card with the `title`, then label / value rows split by dashed hairlines, without colons. Values sit on the right with their `hint` under them; numbers are formatted. `column` (1 to 3) splits rows into columns once the card is wide enough, and narrow cards stack each label above its value.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [Descriptions](/components/descriptions) for the component's API and its default look.

@@ -165,7 +165,7 @@ export const CONTENT_FIXTURES: Record<string, StableFixture> = {
     blockQuery: true,
     classNameTarget: 'wrapper',
     classes: tableClasses,
-    conditional: ['title', 'footer'],
+    conditional: ['title', 'footer', 'title-bar', 'search', 'pager'],
     render: ({ className }) => (
       <Table
         className={className}
@@ -197,6 +197,8 @@ export const CONTENT_FIXTURES: Record<string, StableFixture> = {
       'list-remove',
       'list-add',
       'list-foot',
+      'submit-reset',
+      'submit-button',
     ],
     render: ({ className }) => <FormKitFixture className={className} />,
   },

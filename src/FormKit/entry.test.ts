@@ -24,10 +24,10 @@ describe('form entry boundaries', () => {
     expect(importers).toEqual(['src/FormKit/engine/tanstack.ts']);
   });
 
-  it('nothing outside FormKit imports FormKit, so the main entry stays TanStack-free', () => {
+  it('nothing outside FormKit imports FormKit at runtime, so the main entry stays TanStack-free', () => {
     const leaks = files
       .filter(({ path }) => !path.startsWith('src/FormKit/'))
-      .filter(({ text }) => /from ['"][^'"]*FormKit[^'"]*['"]/.test(text))
+      .filter(({ text }) => /^(?!import type )[^\n]*from ['"][^'"]*FormKit[^'"]*['"]/m.test(text))
       .map(({ path }) => path);
     expect(leaks).toEqual([]);
   });

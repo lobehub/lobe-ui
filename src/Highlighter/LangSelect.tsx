@@ -7,6 +7,7 @@ import { memo, useMemo } from 'react';
 import { Flexbox } from '@/Flex';
 import MaterialFileTypeIcon from '@/MaterialFileTypeIcon';
 import Select, { type SelectProps } from '@/Select';
+import { styleProps } from '@/styles/stylex/props';
 import Text from '@/Text';
 import { stopPropagation } from '@/utils/dom';
 
@@ -62,12 +63,15 @@ export const LangSelect = memo<Omit<SelectProps<string>, 'options'>>(({ style, .
       <Select
         showSearch
         virtual
-        className={clsx('language-title', highlighterClasses('title'))}
         options={options}
         size={'small'}
         style={{ width: '100%', ...style }}
-        suffixIcon={null}
         variant={'borderless'}
+        className={clsx(
+          styleProps(styles.title).className,
+          'language-title',
+          highlighterClasses('title'),
+        )}
         {...rest}
       />
     </div>
