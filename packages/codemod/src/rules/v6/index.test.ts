@@ -313,6 +313,30 @@ describe('v6Rules', () => {
     expect(items[0].anchor).toContain('#test-migration');
   });
 
+  it('R14 flags variant="a2ui" on lobe-ui components and data-variant selectors', () => {
+    const items = collectReport(
+      [
+        `import { Steps, Tag as Chip } from '@lobehub/ui';`,
+        `import { Alert } from '@lobehub/ui';`,
+        `import { BarChart } from '@lobehub/charts';`,
+        `const a = <Chip variant="a2ui" />;`,
+        `const b = <Steps variant={vertical ? 'a2ui' : 'default'} />;`,
+        `const c = <Alert variant="a2ui-callout" />;`,
+        `const d = <BarChart variant="a2ui" />;`,
+        `const e = <Steps variant="outlined" />;`,
+        "const f = `& [data-variant='a2ui'] { padding: 0; }`;",
+        `const g = '[data-variant="filled"]';`,
+      ].join('\n'),
+      'a.tsx',
+      v6Rules,
+    ).filter((item) => item.rule === 'R14');
+    expect(items.map((item) => item.line)).toEqual([4, 5, 6, 9]);
+    expect(items[0].message).toContain('A2uiScope');
+    expect(items[2].message).toContain('variant="callout"');
+    expect(items[3].message).toContain('lobe-');
+    expect(items[0].anchor).toContain('#a2ui-look');
+  });
+
   it('R10 flags removed v5 Video props, following the local name', () => {
     const items = collectReport(
       [

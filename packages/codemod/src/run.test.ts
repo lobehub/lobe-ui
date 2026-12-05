@@ -83,4 +83,18 @@ describe('runCodemod', () => {
       'Tag `classNames.root` / `styles.root`',
     );
   });
+
+  it('reports data-variant="a2ui" selectors in stylesheets without rewriting them', async () => {
+    const file = 'src/page.css';
+    const source =
+      '.card {}\n.floor [data-variant="a2ui"]:not([data-variant="a2ui"] *) {\n  border: none;\n}';
+    write(file, source);
+    const result = await runCodemod({ cwd: dir, dry: false, paths: [file] });
+    const items = result.items.filter((item) => item.rule === 'R14');
+
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ file, line: 2 });
+    expect(result.changed).toEqual([]);
+    expect(readFileSync(path.join(dir, file), 'utf8')).toBe(source);
+  });
 });

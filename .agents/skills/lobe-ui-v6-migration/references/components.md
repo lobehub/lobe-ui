@@ -315,6 +315,25 @@ antd's API on a fork of `@rc-component/picker` kept inside `@lobehub/ui` (no rc 
 
 `DatePicker.RangePicker` and `DateRangePicker` are the same component. `@rc-component/picker` imports (R6): take `PickerRef` / `GenerateConfig` from `@lobehub/ui`; a `generate/*` config for another date library needs the package installed by the app. Code written for the v6 betas' `Date` picker: wrap values with `dayjs(date)`, read `value?.toDate()`, `mode="month"` → `picker="month"`, range clears to `null`.
 
+## A2UI look (6.23 – 6.28 → 6.29)
+
+https://ui.lobehub.com/migration-v6#a2ui-look
+
+```tsx
+import { A2uiScope } from '@lobehub/ui/a2ui';
+
+<A2uiScope>{children}</A2uiScope>;
+```
+
+| 6.23 – 6.28                       | 6.29                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| `variant="a2ui"` on any component | no prop; render it inside `A2uiScope`                                   |
+| `Alert variant="a2ui-callout"`    | `variant="callout"` inside the scope                                    |
+| `Steps variant="a2ui"`            | `Steps` inside the scope; `orientation="horizontal"` keeps the default  |
+| `[data-variant="a2ui"]` selectors | stable `lobe-*` classes; skinned components no longer set the attribute |
+
+R14 reports each one, in JS/TS and in stylesheets. `@lobehub/charts` charts keep `variant="a2ui"`. `@lobehub/a2ui` 1.7 needs `@lobehub/ui` 6.29.
+
 ## Skeleton family
 
 https://ui.lobehub.com/components/skeleton

@@ -8,6 +8,7 @@ import { collectFiles, STYLESHEET_FILE } from './files';
 import { checkPackageJson } from './packageJson';
 import { collectReport, type ReportItem } from './report';
 import { v6Rules } from './rules/v6';
+import { collectA2uiStyleReport } from './rules/v6/a2uiVariant';
 import { collectAntStyleReport } from './rules/v6/antClassNames';
 import { applyTransforms } from './transform';
 import { v6Transforms } from './transforms/v6';
@@ -35,7 +36,7 @@ const findPackageJson = (from: string) => {
 };
 
 const RELEVANT =
-  /@lobehub\/ui|antd|@ant-design|rc-|@rc-component|ant-|['"]ant['"]|useThemeMode|useTheme/;
+  /@lobehub\/ui|antd|@ant-design|rc-|@rc-component|ant-|['"]ant['"]|useThemeMode|useTheme|data-variant/;
 
 const baseUiNamesOf = (code: string, file: string) =>
   new Set(namedImports(parse(code, file), (s) => s === '@lobehub/ui/base-ui').map((i) => i.name));
@@ -60,7 +61,10 @@ export const runCodemod = async ({ cwd, dry, paths }: RunOptions): Promise<RunRe
     if (!RELEVANT.test(original)) continue;
     try {
       if (STYLESHEET_FILE.test(file)) {
-        result.items.push(...collectAntStyleReport(original, file));
+        result.items.push(
+          ...collectAntStyleReport(original, file),
+          ...collectA2uiStyleReport(original, file),
+        );
         continue;
       }
       const baseUiNames = baseUiNamesOf(original, file);

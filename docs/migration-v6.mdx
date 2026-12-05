@@ -238,6 +238,19 @@ antd components without a same-named counterpart:
 
 If you used the hand-written picker from the v6 betas, values stay native `Date`; use `picker="month"` / `picker="year"` where you passed `mode` (R12 flags literal `mode="month"` / `mode="year"`). If you moved to `Dayjs` on beta.8, switch those call sites to `DayjsDatePicker` / `DayjsDateRangePicker` or back to `Date`.
 
+## A2UI look
+
+From 6.23 to 6.28 the A2UI look was a `variant="a2ui"` on each component. Since 6.29 it is a scope: wrap the tree in `A2uiScope` from `@lobehub/ui/a2ui` and every component inside it draws the A2UI look. The codemod reports `variant` props in JSX and `data-variant` selectors in code and stylesheets (R14); search object configs, such as table column definitions, by hand:
+
+| 6.23 – 6.28 | 6.29 |
+| --- | --- |
+| `variant="a2ui"` on a component | no prop; render it inside `<A2uiScope>` |
+| `<Alert variant="a2ui-callout" />` | `<Alert variant="callout" />` inside the scope |
+| `<Steps variant="a2ui" />` (the vertical timeline) | `<Steps />` inside the scope; `orientation="horizontal"` keeps the default Steps look |
+| `[data-variant="a2ui"]` selectors | the component's stable `lobe-*` class (`.lobe-steps`, `.lobe-descriptions`, …); components in the scope no longer set `data-variant="a2ui"` |
+
+Charts from `@lobehub/charts` keep their own `variant="a2ui"`. `@lobehub/a2ui` 1.7 draws its surfaces inside `A2uiScope` and needs `@lobehub/ui` 6.29 or later.
+
 ## Removed APIs
 
 | Removed | Replacement |
