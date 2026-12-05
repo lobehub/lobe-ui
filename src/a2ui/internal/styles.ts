@@ -10,6 +10,7 @@ import { a2ui } from './tokens.stylex';
 export const a2uiStyles = stylex.create({
   /** Typography baseline every a2ui root sets, so it does not inherit the host's. */
   base: {
+    boxSizing: 'border-box',
     color: a2ui.fg,
     fontFamily: a2ui.fontFamily,
     fontFeatureSettings: 'normal',

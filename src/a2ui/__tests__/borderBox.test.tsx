@@ -7,6 +7,7 @@ import Steps from '@/Steps';
 import type { SkinStyle } from '@/styles/skin';
 import Switch from '@/Switch';
 import Table from '@/Table';
+import Tag from '@/Tag';
 
 import { A2uiScope } from '../index';
 import { a2uiStyles } from '../internal/styles';
@@ -49,4 +50,13 @@ describe('A2UI surfaces in A2uiScope', () => {
     expect(surfaces.length).toBeGreaterThan(0);
     for (const surface of surfaces) expect(surface.classList).toContain(borderBoxClass);
   });
+});
+
+test('a Tag in A2uiScope keeps its padding and border inside its height', () => {
+  const { container } = render(
+    <A2uiScope>
+      <Tag color="success">Stable</Tag>
+    </A2uiScope>,
+  );
+  expect(container.querySelector('.lobe-tag')!.classList).toContain(borderBoxClass);
 });
