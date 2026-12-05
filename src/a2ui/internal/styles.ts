@@ -30,6 +30,7 @@ export const a2uiStyles = stylex.create({
     backgroundColor: a2ui.surface,
     backgroundImage: `linear-gradient(180deg, ${a2ui.cardSheen}, transparent 40%)`,
     boxShadow: a2ui.cardShadow,
+    boxSizing: 'border-box',
   },
   /** `.a2-label`: a heading's muted context line (12.5px / 500). */
   label: {
@@ -59,6 +60,7 @@ export const a2uiStyles = stylex.create({
     borderStyle: 'solid',
     borderWidth: 1,
     backgroundColor: a2ui.ink3,
+    boxSizing: 'border-box',
   },
 });
 
