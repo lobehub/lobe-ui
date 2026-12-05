@@ -15,6 +15,7 @@ import {
 import { FloatingLayerProvider } from '@/hooks/useFloatingLayer';
 import { useNativeButton } from '@/hooks/useNativeButton';
 import { getFloatingCollisionPadding } from '@/internal/floating';
+import type { SkinStyle } from '@/styles/skin';
 import { getElementRef } from '@/utils/getElementRef';
 import { mergeRefs, useMergeRefs } from '@/utils/mergeRefs';
 import { placementMap } from '@/utils/placement';
@@ -200,7 +201,7 @@ export const PopoverPositioner = ({
 PopoverPositioner.displayName = 'PopoverPositioner';
 
 export type PopoverPopupAtomProps = ComponentProps<typeof BasePopover.Popup> & {
-  xstyle?: stylex.StyleXStyles;
+  xstyle?: SkinStyle;
 };
 
 export const PopoverPopup = ({ className, xstyle, ...rest }: PopoverPopupAtomProps) => {
@@ -242,7 +243,7 @@ export const PopoverArrow = ({ className, children, ...rest }: PopoverArrowAtomP
 PopoverArrow.displayName = 'PopoverArrow';
 
 export type PopoverViewportAtomProps = ComponentProps<typeof BasePopover.Viewport> & {
-  xstyle?: stylex.StyleXStyles;
+  xstyle?: SkinStyle;
 };
 
 export const PopoverViewport = ({ className, xstyle, ...rest }: PopoverViewportAtomProps) => {

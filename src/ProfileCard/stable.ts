@@ -2,7 +2,6 @@ import { stableClasses } from '@/utils/bem';
 
 export const profileCardClasses = stableClasses({
   block: 'profile-card',
-  dataAttributes: ['variant'],
   elements: [
     'banner',
     'body',

@@ -1,50 +1,67 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/inputs.tsx` ButtonGroup (a shadcn
-// `ToggleGroup type="single" spacing={0}`). The `d*` entries restyle it for `variant="default"`.
+// Adapted from the CopilotKit playground (MIT), `renderers/inputs.tsx` ButtonGroup (a shadcn
+// `ToggleGroup type="single" spacing={0}`), restyled with lobe-ui tokens.
 export const styles = stylex.create({
-  a2uiGroup: {
-    padding: 2,
-    borderColor: a2ui.lineStrong,
-    borderRadius: 10,
-    borderStyle: 'solid',
-    borderWidth: 1,
-    backgroundColor: a2ui.overlay2,
+  field: {
+    gap: 8,
+    display: 'flex',
+    flexDirection: 'column',
+    fontFamily: cssVar.fontFamily,
+    lineHeight: cssVar.lineHeight,
+    minWidth: 0,
+    width: '100%',
   },
-  a2uiItem: {
-    borderRadius: 8,
-    paddingInline: 8,
-    backgroundColor: { 'default': 'transparent', ':hover:not(:disabled)': a2ui.muted },
-    color: { 'default': a2ui.fgMuted, ':hover:not(:disabled)': a2ui.fg },
-    fontSize: 12.5,
-    fontWeight: 500,
-    height: 28,
-  },
-  a2uiItemOn: {
-    backgroundColor: { 'default': a2ui.surface2, ':hover:not(:disabled)': a2ui.surface2 },
-    boxShadow: a2ui.shadowXs,
-    color: a2ui.fg,
-  },
-  dGroup: {
+  group: {
     padding: 2,
     borderRadius: cssVar.borderRadiusLG,
+    alignItems: 'center',
     backgroundColor: cssVar.colorFillTertiary,
+    boxSizing: 'border-box',
+    display: 'flex',
+    maxWidth: '100%',
+    overflowX: 'auto',
+    width: 'fit-content',
   },
-  dItem: {
+  head: {
+    gap: 12,
+    alignItems: 'baseline',
+    display: 'flex',
+    justifyContent: 'space-between',
+    minWidth: 0,
+  },
+  item: {
+    font: 'inherit',
+    margin: 0,
     borderRadius: cssVar.borderRadius,
+    borderStyle: 'none',
+    borderWidth: 0,
+    gap: 4,
+    outline: 'none',
     paddingInline: 12,
+    alignItems: 'center',
     backgroundColor: {
       'default': 'transparent',
       ':hover:not(:disabled)': cssVar.colorFillSecondary,
     },
+    boxShadow: { 'default': null, ':focus-visible': `0 0 0 3px ${cssVar.colorPrimaryBorder}` },
     color: { 'default': cssVar.colorTextSecondary, ':hover:not(:disabled)': cssVar.colorText },
+    cursor: { 'default': 'pointer', ':disabled': 'not-allowed' },
+    display: 'inline-flex',
+    flexShrink: 0,
     fontSize: cssVar.fontSize,
+    justifyContent: 'center',
+    lineHeight: 1.5,
+    opacity: { 'default': null, ':disabled': 0.5 },
+    transitionDuration: '150ms',
+    transitionProperty: 'all',
+    whiteSpace: 'nowrap',
     height: 28,
+    minWidth: 32,
   },
-  dItemOn: {
+  itemOn: {
     backgroundColor: {
       'default': cssVar.colorBgElevated,
       ':hover:not(:disabled)': cssVar.colorBgElevated,
@@ -52,32 +69,15 @@ export const styles = stylex.create({
     boxShadow: cssVar.boxShadowTertiary,
     color: cssVar.colorText,
   },
-  group: {
-    alignItems: 'center',
-    boxSizing: 'border-box',
-    display: 'flex',
-    maxWidth: '100%',
-    overflowX: 'auto',
-    width: 'fit-content',
-  },
-  item: {
-    font: 'inherit',
-    margin: 0,
-    borderStyle: 'none',
-    borderWidth: 0,
-    gap: 4,
-    outline: 'none',
-    alignItems: 'center',
-    boxShadow: { 'default': null, ':focus-visible': `0 0 0 3px ${a2ui.ring}` },
-    cursor: { 'default': 'pointer', ':disabled': 'not-allowed' },
-    display: 'inline-flex',
-    flexShrink: 0,
-    justifyContent: 'center',
-    lineHeight: 1.5,
-    opacity: { 'default': null, ':disabled': 0.5 },
-    transitionDuration: '150ms',
-    transitionProperty: 'all',
+  label: {
+    overflow: 'hidden',
+    color: cssVar.colorText,
+    cursor: 'default',
+    fontSize: cssVar.fontSize,
+    fontWeight: 500,
+    textOverflow: 'ellipsis',
+    userSelect: 'none',
     whiteSpace: 'nowrap',
-    minWidth: 32,
+    minWidth: 0,
   },
 });

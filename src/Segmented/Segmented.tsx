@@ -1,7 +1,5 @@
 'use client';
 
-import { Toggle as BaseUIToggle } from '@base-ui/react/toggle';
-import { ToggleGroup as BaseUIToggleGroup } from '@base-ui/react/toggle-group';
 import clsx from 'clsx';
 import {
   type CSSProperties,
@@ -15,12 +13,10 @@ import {
 } from 'react';
 
 import { useControlledState } from '@/hooks/useControlledState';
-import { A2uiField, a2uiFieldStyles } from '@/internal/a2ui/standardField';
-import { a2uiStyles } from '@/internal/a2ui/styles';
-import { styleProps } from '@/styles/stylex/props';
+import FieldFrame from '@/internal/FieldFrame';
+import { useSkin } from '@/styles/skin';
 import { toDataAttributes } from '@/utils/bem';
 
-import { styles as a2uiSegmentedStyles } from './a2uiStyle';
 import {
   SegmentedIndicator,
   SegmentedItem,
@@ -81,27 +77,29 @@ const observeSegmentedResize = (list: HTMLDivElement, callback: () => void) => {
   };
 };
 
-const SegmentedInner = <Value extends string = string>({
-  block = false,
-  className,
-  classNames,
-  defaultValue,
-  disabled = false,
-  glass = false,
-  id,
-  label,
-  name,
-  onChange,
-  options,
-  ref,
-  shadow = false,
-  size = 'middle',
-  style,
-  styles: customStyles,
-  value,
-  variant = 'filled',
-  vertical = false,
-}: SegmentedProps<Value>) => {
+const SegmentedInner = <Value extends string = string>(rawProps: SegmentedProps<Value>) => {
+  const [props, skin] = useSkin('segmented', rawProps as unknown as SegmentedProps);
+  const {
+    block = false,
+    className,
+    classNames,
+    defaultValue,
+    disabled = false,
+    glass = false,
+    id,
+    label,
+    name,
+    onChange,
+    options,
+    ref,
+    shadow = false,
+    size = 'middle',
+    style,
+    styles: customStyles,
+    value,
+    variant = 'filled',
+    vertical = false,
+  } = props as unknown as SegmentedProps<Value>;
   const [innerValue, setInnerValue] = useControlledState<Value | undefined>(defaultValue, {
     defaultValue,
     onChange: (next) => {
@@ -112,7 +110,6 @@ const SegmentedInner = <Value extends string = string>({
 
   const listRef = useRef<HTMLDivElement | null>(null);
   const lastIndicatorKeyRef = useRef<string | null>(null);
-  const hasIndicator = variant !== 'a2ui';
 
   const mergedRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -170,7 +167,7 @@ const SegmentedInner = <Value extends string = string>({
 
   useLayoutEffect(() => {
     const list = listRef.current;
-    if (!list || !hasIndicator) {
+    if (!list) {
       lastIndicatorKeyRef.current = null;
       return;
     }
@@ -179,7 +176,6 @@ const SegmentedInner = <Value extends string = string>({
       segmentedMeasureQueue.delete(list);
     };
   }, [
-    hasIndicator,
     innerValue,
     normalizedOptions,
     vertical,
@@ -194,9 +190,9 @@ const SegmentedInner = <Value extends string = string>({
 
   useEffect(() => {
     const list = listRef.current;
-    if (!list || !hasIndicator) return;
+    if (!list) return;
     return observeSegmentedResize(list, updateIndicator);
-  }, [hasIndicator, updateIndicator]);
+  }, [updateIndicator]);
 
   const groupValue = useMemo<Value[]>(() => (innerValue != null ? [innerValue] : []), [innerValue]);
 
@@ -204,71 +200,9 @@ const SegmentedInner = <Value extends string = string>({
   const rootStyle: CSSProperties = { ...style, ...customStyles?.list, ...customStyles?.root };
   const labelId = useId();
 
-  if (variant === 'a2ui') {
-    // Adapted from CopilotKit Gen UI 2.0 standard catalog (MIT): `SegmentedControl`.
-    const control = (
-      <BaseUIToggleGroup<Value>
-        aria-labelledby={label == null ? undefined : labelId}
-        data-variant={variant}
-        disabled={disabled}
-        id={id}
-        ref={mergedRef}
-        {...toDataAttributes({ block })}
-        {...styleProps(
-          [
-            a2uiStyles.base,
-            a2uiFieldStyles.base,
-            a2uiSegmentedStyles.root,
-            block && a2uiSegmentedStyles.rootBlock,
-            disabled && a2uiSegmentedStyles.rootDisabled,
-          ],
-          clsx(segmentedClasses(), classNames?.root, classNames?.list, className),
-          rootStyle,
-        )}
-        value={groupValue}
-        onValueChange={(next) => {
-          const picked = next[0];
-          if (picked != null) setInnerValue(picked);
-        }}
-      >
-        {normalizedOptions.map((opt) => (
-          <BaseUIToggle<Value>
-            aria-label={typeof opt.label === 'string' ? opt.label : undefined}
-            data-segmented-item=""
-            disabled={disabled || opt.disabled}
-            key={opt.value}
-            title={opt.title}
-            value={opt.value}
-            {...styleProps(
-              [a2uiSegmentedStyles.item, block && a2uiSegmentedStyles.itemBlock],
-              clsx(segmentedClasses('item'), classNames?.item, opt.className),
-              customStyles?.item,
-            )}
-          >
-            {opt.icon != null && (
-              <SegmentedItemIcon className={classNames?.itemIcon} style={customStyles?.itemIcon}>
-                {opt.icon}
-              </SegmentedItemIcon>
-            )}
-            {opt.label != null && (
-              <SegmentedItemLabel className={classNames?.itemLabel} style={customStyles?.itemLabel}>
-                {opt.label}
-              </SegmentedItemLabel>
-            )}
-          </BaseUIToggle>
-        ))}
-      </BaseUIToggleGroup>
-    );
-    if (label == null) return control;
-    return (
-      <A2uiField label={label} labelId={labelId}>
-        {control}
-      </A2uiField>
-    );
-  }
-
-  return (
+  const control = (
     <SegmentedRoot<Value>
+      aria-labelledby={label == null ? undefined : labelId}
       {...toDataAttributes({ size })}
       block={block}
       className={clsx(classNames?.root, classNames?.list, className)}
@@ -281,12 +215,17 @@ const SegmentedInner = <Value extends string = string>({
       style={rootStyle}
       value={groupValue}
       variant={variant}
+      xstyle={skin.root}
       onValueChange={(next) => {
         const picked = next[0];
         if (picked != null) setInnerValue(picked);
       }}
     >
-      <SegmentedIndicator className={classNames?.indicator} style={customStyles?.indicator} />
+      <SegmentedIndicator
+        className={classNames?.indicator}
+        style={customStyles?.indicator}
+        xstyle={skin.indicator}
+      />
       {normalizedOptions.map((opt) => (
         <SegmentedItem<Value>
           aria-label={typeof opt.label === 'string' ? opt.label : undefined}
@@ -300,6 +239,7 @@ const SegmentedInner = <Value extends string = string>({
           style={customStyles?.item}
           title={opt.title}
           value={opt.value}
+          xstyle={skin.item}
         >
           {opt.icon != null && (
             <SegmentedItemIcon className={classNames?.itemIcon} style={customStyles?.itemIcon}>
@@ -314,6 +254,20 @@ const SegmentedInner = <Value extends string = string>({
         </SegmentedItem>
       ))}
     </SegmentedRoot>
+  );
+
+  if (label == null) return control;
+  return (
+    <FieldFrame
+      className={segmentedClasses('field')}
+      label={label}
+      labelClassName={segmentedClasses('label')}
+      labelId={labelId}
+      labelSkin={skin.label}
+      skin={skin.field}
+    >
+      {control}
+    </FieldFrame>
   );
 };
 

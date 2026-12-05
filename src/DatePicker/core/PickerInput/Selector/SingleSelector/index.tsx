@@ -204,6 +204,7 @@ function SingleSelector<DateType extends object = any>(
   return (
     <div
       {...rootProps}
+      data-open={open ? '' : undefined}
       ref={rootRef}
       style={style}
       className={clsx(

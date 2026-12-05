@@ -4,7 +4,6 @@ description: Avatar and AvatarGroup with emoji, image, text fallback and loading
 category: Data Display
 ---
 
-import DemoA2uiGroup from './demos/A2uiGroup.tsx?demo';
 import DemoBordered from './demos/Bordered.tsx?demo';
 import DemoEmoji from './demos/Emoji.tsx?demo';
 import DemoFallback from './demos/Fallback.tsx?demo';
@@ -31,7 +30,7 @@ import { avatarClasses, avatarGroupClasses } from './stable';
 
 ## Generated Fallback
 
-When there is no image, emoji or custom node (a plain text `avatar` such as a name, only a `title`, or an image that failed to load), Avatar draws a generated [boring-avatars](https://boringavatars.com/) SVG. `fallbackVariant` picks the style: `marble` (default), `beam`, `pixel`, `sunset`, `ring`, `bauhaus`, or `text` to render the uppercase text instead (`sliceText` applies to this mode).
+When there is no image, emoji or custom node (a plain text `avatar` such as a name, only a `title`, or an image that failed to load), Avatar draws a generated [boring-avatars](https://boringavatars.com/) SVG. `fallbackVariant` picks the style: `marble` (default), `beam`, `pixel`, `sunset`, `ring`, `bauhaus`, `text` to render the uppercase text instead (`sliceText` applies to this mode), or `initials` to render the first letters of the first and last word of the name on a lobe-ui preset palette tint picked by the name (`background` overrides the tint).
 
 The shape is seeded by `title`, then `alt`, then the `avatar` string, so the same name always gets the same avatar. The default palette is a fixed charcoal / violet / cream / yellow / orange set (`#383838` `#7858f9` `#f8f7bf` `#ffdd1f` `#f88c13`), so an avatar looks the same in light and dark mode; pass `fallbackColors` with concrete color strings (not CSS variables) to use your own. Emoji avatars are always rendered as emoji, the `+N` count of `AvatarGroup` stays text, and an Avatar with no seed at all keeps the plain placeholder background.
 
@@ -63,9 +62,7 @@ With `onClick`, every item is a button: focusable, pressed with Enter or Space, 
 
 ## A2UI
 
-`AvatarGroup` with `variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/AvatarGroup) avatar stack: initials tinted with a lobe-ui preset palette picked by each item's name (`title`, then `label`, `alt`), a 2px ring, a `+N` count past `max` and an optional `label` after the stack. Image URLs in `avatar` render as photos. `size` defaults to 32.
-
-<Demo of={DemoA2uiGroup} layout="bare" />
+For the A2UI look, see [A2UI Avatar](/components/a2ui/avatar).
 
 ## APIs
 
@@ -86,7 +83,7 @@ With `onClick`, every item is a button: focusable, pressed with Enter or Space, 
 | loading | Show a full-size spinning overlay | `boolean` | - |
 | animation | Use the animated emoji variant | `boolean` | - |
 | sliceText | Slice text to its first two characters (`fallbackVariant="text"`) | `boolean` | `true` |
-| fallbackVariant | Rendering when there is no image, emoji or custom node | `'marble' \| 'beam' \| 'pixel' \| 'sunset' \| 'ring' \| 'bauhaus' \| 'text'` | `'marble'` |
+| fallbackVariant | Rendering when there is no image, emoji or custom node | `'marble' \| 'beam' \| 'pixel' \| 'sunset' \| 'ring' \| 'bauhaus' \| 'text' \| 'initials'` | `'marble'` |
 | fallbackColors | Palette of the generated fallback; concrete colors only | `string[]` | built-in palette |
 | emojiScaleWithBackground | Scale the emoji down when a background is present | `boolean` | `true` |
 | crossOrigin | Native `crossOrigin` attribute of the image | `'' \| 'anonymous' \| 'use-credentials'` | - |
@@ -107,6 +104,7 @@ Also accepts all shared visual props of `Avatar` (`variant`, `bordered`, `shadow
 | --- | --- | --- | --- |
 | items | Avatar list with a required `key` per item; an item may set `ringColor`, `label`, `pressed`, `disabled` and `badge` | `AvatarGroupItemType[]` | - |
 | max | Render at most `max` avatars and a `+N` count | `number` | - |
+| label | Muted text after the stack, e.g. "9 reviewers on this PR" | `ReactNode` | - |
 | gap | Overlap between avatars in pixels | `number` | `-size / 4` |
 | zIndexReverse | Reverse the stacking order | `boolean` | - |
 | onClick | Called with the clicked item and its key; makes every item that is not `disabled` a button | `({ item, key }) => void` | - |

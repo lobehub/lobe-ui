@@ -15,6 +15,19 @@ export const styles = stylex.create({
     color: cssVar.colorBgLayout,
     fontSize: '0.8em',
   },
+  countRoot: {
+    backgroundColor: cssVar.colorText,
+  },
+  label: {
+    overflow: 'hidden',
+    alignSelf: 'center',
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSizeSM,
+    marginInlineStart: 8,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    minWidth: 0,
+  },
   item: {
     flex: 'none',
     display: 'inline-flex',

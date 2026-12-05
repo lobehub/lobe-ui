@@ -26,6 +26,14 @@ export const styles = stylex.create({
     fontVariantNumeric: 'tabular-nums',
     lineHeight: 1.4,
   },
+  deltaIcon: {
+    flex: 'none',
+  },
+  deltaWithIcon: {
+    gap: 2,
+    alignItems: 'center',
+    display: 'inline-flex',
+  },
   deltaDown: {
     color: cssVar.colorError,
   },

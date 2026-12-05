@@ -4,10 +4,10 @@ import './style.css';
 
 import { Accordion as BaseUIAccordion } from '@base-ui/react/accordion';
 import clsx from 'clsx';
-import { ChevronDown, ChevronRight, ChevronUp, Play } from 'lucide-react';
+import { ChevronDown, ChevronRight, Play } from 'lucide-react';
 import { createContext, type FC, use, useMemo } from 'react';
 
-import { a2uiStyles } from '@/internal/a2ui/styles';
+import { type SkinRegistry, useSkin } from '@/styles/skin';
 import { focusRing } from '@/styles/stylex/focusRing';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
@@ -18,7 +18,7 @@ import {
   accordionTriggerMarker,
 } from './marker.stylex';
 import { accordionClasses } from './stable';
-import { a2uiAccordionStyles, styles } from './style';
+import { styles } from './style';
 import type {
   AccordionHeaderProps,
   AccordionIndicatorPlacement,
@@ -29,14 +29,16 @@ import type {
   AccordionVariant,
 } from './type';
 
+type AccordionSkinSlots = ReturnType<NonNullable<SkinRegistry['accordion']['styles']>>;
+
 interface AccordionContextValue {
   hideIndicator: boolean;
   indicatorPlacement: AccordionIndicatorPlacement;
+  skin: AccordionSkinSlots;
   variant: AccordionVariant;
 }
 
 const triggerVariantStyles = {
-  a2ui: a2uiAccordionStyles.trigger,
   borderless: styles.triggerBorderless,
   filled: styles.triggerFilled,
   outlined: styles.triggerOutlined,
@@ -49,7 +51,6 @@ const indicatorPlacementStyles = {
 };
 
 const contentVariantStyles = {
-  a2ui: a2uiAccordionStyles.content,
   borderless: styles.contentBorderless,
   filled: styles.contentBorderless,
   outlined: styles.contentOutlined,
@@ -58,23 +59,26 @@ const contentVariantStyles = {
 const AccordionContext = createContext<AccordionContextValue>({
   hideIndicator: false,
   indicatorPlacement: 'start',
+  skin: {},
   variant: 'borderless',
 });
 
 export const useAccordionContext = () => use(AccordionContext);
 
-export const AccordionRoot: FC<AccordionRootProps> = ({
-  children,
-  className,
-  hideIndicator = false,
-  indicatorPlacement = 'start',
-  multiple = true,
-  variant = 'borderless',
-  ...rest
-}) => {
+export const AccordionRoot: FC<AccordionRootProps> = (rawProps) => {
+  const [props, skin] = useSkin('accordion', rawProps);
+  const {
+    children,
+    className,
+    hideIndicator = false,
+    indicatorPlacement = 'start',
+    multiple = true,
+    variant = 'borderless',
+    ...rest
+  } = props;
   const contextValue = useMemo(
-    () => ({ hideIndicator, indicatorPlacement, variant }),
-    [hideIndicator, indicatorPlacement, variant],
+    () => ({ hideIndicator, indicatorPlacement, skin, variant }),
+    [hideIndicator, indicatorPlacement, skin, variant],
   );
 
   return (
@@ -84,11 +88,7 @@ export const AccordionRoot: FC<AccordionRootProps> = ({
         {...toDataAttributes({ indicatorPlacement, variant })}
         className={
           styleProps(
-            [
-              styles.root,
-              variant === 'outlined' && styles.rootOutlined,
-              variant === 'a2ui' && [a2uiStyles.base, a2uiStyles.card, a2uiAccordionStyles.root],
-            ],
+            [styles.root, variant === 'outlined' && styles.rootOutlined, skin.root],
             clsx(accordionClasses(), className),
           ).className
         }
@@ -114,11 +114,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
     <BaseUIAccordion.Item
       className={
         styleProps(
-          [
-            styles.item,
-            variant === 'outlined' && styles.itemOutlined,
-            variant === 'a2ui' && a2uiAccordionStyles.item,
-          ],
+          [styles.item, variant === 'outlined' && styles.itemOutlined, ctx.skin.item],
           clsx(accordionClasses('item'), className),
         ).className
       }
@@ -145,10 +141,11 @@ export const AccordionHeader: FC<AccordionHeaderProps> = ({
         styleProps(
           [
             accordionHeaderMarker,
-            variant === 'a2ui' ? a2uiAccordionStyles.header : styles.header,
+            styles.header,
             variant === 'borderless' && styles.headerBorderless,
             variant === 'filled' && styles.headerFilled,
             inline && styles.headerInline,
+            ctx.skin.header,
           ],
           clsx(inline && 'lobe-accordion-header-inline', accordionClasses('header'), className),
         ).className
@@ -173,31 +170,10 @@ export const AccordionTrigger: FC<AccordionTriggerProps> = ({
   const hideIndicator = hideIndicatorProp ?? ctx.hideIndicator;
   const placement = placementProp ?? ctx.indicatorPlacement;
 
-  const a2uiIndicator = !hideIndicator && variant === 'a2ui' && (
-    <>
-      <span
-        {...styleProps(
-          [a2uiAccordionStyles.indicator, a2uiAccordionStyles.indicatorClosed],
-          accordionClasses('indicator'),
-        )}
-      >
-        <ChevronDown size={16} />
-      </span>
-      <span
-        {...styleProps(
-          [a2uiAccordionStyles.indicator, a2uiAccordionStyles.indicatorOpen],
-          accordionClasses('indicator'),
-        )}
-      >
-        <ChevronUp size={16} />
-      </span>
-    </>
-  );
-
-  const indicator = !hideIndicator && variant !== 'a2ui' && (
+  const indicator = !hideIndicator && (
     <span
       {...styleProps(
-        [styles.indicator, indicatorPlacementStyles[placement]],
+        [styles.indicator, indicatorPlacementStyles[placement], ctx.skin.indicator],
         accordionClasses('indicator'),
       )}
     >
@@ -211,7 +187,13 @@ export const AccordionTrigger: FC<AccordionTriggerProps> = ({
     <BaseUIAccordion.Trigger
       className={
         styleProps(
-          [accordionTriggerMarker, focusRing.info, styles.trigger, triggerVariantStyles[variant]],
+          [
+            accordionTriggerMarker,
+            focusRing.info,
+            styles.trigger,
+            triggerVariantStyles[variant],
+            ctx.skin.trigger,
+          ],
           clsx(accordionClasses('trigger'), className),
         ).className
       }
@@ -220,7 +202,6 @@ export const AccordionTrigger: FC<AccordionTriggerProps> = ({
       {placement === 'start' && indicator}
       {children}
       {placement !== 'start' && indicator}
-      {a2uiIndicator}
     </BaseUIAccordion.Trigger>
   );
 };
@@ -241,14 +222,16 @@ export const AccordionPanel: FC<AccordionPanelProps> = ({
   const variant = variantProp ?? ctx.variant;
   const hideIndicator = hideIndicatorProp ?? ctx.hideIndicator;
   const placement = placementProp ?? ctx.indicatorPlacement;
-  const indent = !hideIndicator && placement === 'start' && variant !== 'a2ui';
+  const indent = !hideIndicator && placement === 'start';
   const inline = placement === 'inline';
 
   return (
     <BaseUIAccordion.Panel
       className={
-        styleProps([accordionPanelMarker, styles.panel], clsx(accordionClasses('panel'), className))
-          .className
+        styleProps(
+          [accordionPanelMarker, styles.panel, ctx.skin.panel],
+          clsx(accordionClasses('panel'), className),
+        ).className
       }
       {...rest}
     >
@@ -260,6 +243,7 @@ export const AccordionPanel: FC<AccordionPanelProps> = ({
             inline && variant === 'borderless' && styles.contentInline,
             indent && variant !== 'outlined' && styles.contentIndent,
             indent && variant === 'outlined' && styles.contentIndentOutlined,
+            ctx.skin.content,
           ],
           clsx(accordionClasses('content'), contentClassName),
           contentStyle,

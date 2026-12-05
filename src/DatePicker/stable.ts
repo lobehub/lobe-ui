@@ -16,7 +16,7 @@ const pickerElements = [
 export const datePickerClasses = stableClasses({
   block: 'date-picker',
   dataAttributes: ['variant'],
-  elements: pickerElements,
+  elements: ['field', 'label', ...pickerElements],
 });
 
 export const dateRangePickerClasses = stableClasses({

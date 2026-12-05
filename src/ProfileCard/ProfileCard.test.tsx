@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import ProfileCard from './ProfileCard';
 
@@ -35,13 +35,22 @@ describe('ProfileCard', () => {
     expect(screen.getByText('mayachen.dev')).toBeTruthy();
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
-    const { container, rerender } = render(<ProfileCard {...props} />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const defaultClass = root.className;
-    rerender(<ProfileCard {...props} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(root.className).not.toBe(defaultClass);
+  test('tagRender draws each tag', () => {
+    const { container } = render(
+      <ProfileCard {...props} tagRender={(tag) => <em className="custom-tag">{tag}</em>} />,
+    );
+    expect([...container.querySelectorAll('.custom-tag')].map((el) => el.textContent)).toEqual([
+      'Rust',
+      'TypeScript',
+    ]);
+    expect(container.querySelector('.lobe-tag')).toBeNull();
+  });
+
+  test('shows the initials until the avatar image fails', () => {
+    const { container } = render(<ProfileCard avatar="https://example.com/a.png" name="Ada" />);
+    const img = container.querySelector('img')!;
+    expect(screen.getByText('A')).toBeTruthy();
+    fireEvent.error(img);
+    expect(container.querySelector('img')).toBeNull();
   });
 });

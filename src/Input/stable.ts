@@ -3,7 +3,7 @@ import { stableClasses } from '@/utils/bem';
 export const inputClasses = stableClasses({
   block: 'input',
   dataAttributes: ['variant', 'size', 'shadow'],
-  elements: ['prefix', 'input', 'clear', 'suffix'],
+  elements: ['field', 'label', 'prefix', 'input', 'clear', 'suffix'],
 });
 
 export const inputNumberClasses = stableClasses({
@@ -26,5 +26,5 @@ export const inputOTPClasses = stableClasses({
 export const textAreaClasses = stableClasses({
   block: 'text-area',
   dataAttributes: ['variant', 'shadow'],
-  elements: ['input', 'clear', 'count'],
+  elements: ['field', 'label', 'input', 'clear', 'count'],
 });

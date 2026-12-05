@@ -19,8 +19,6 @@ export interface VideoEmbedTexts {
   unsupported?: string;
 }
 
-export type VideoEmbedVariant = 'default' | 'a2ui';
-
 /** Where a URL plays: an embedded YouTube or Vimeo player, a video file, or nowhere. */
 export type VideoEmbedSource =
   | { id: string; kind: 'youtube' | 'vimeo'; src: string }
@@ -43,10 +41,4 @@ export interface VideoEmbedProps extends Omit<HTMLAttributes<HTMLElement>, 'titl
    * (`.mp4`, `.webm`, `.mov`, `.ogg`), played by the lobe-ui `Video`.
    */
   url: string;
-  /**
-   * `default`: a lobe-ui frame (theme radius) with a body-size caption.
-   * `a2ui`: the A2UI playground embed (12px hairline frame, 12px muted caption).
-   * @default 'default'
-   */
-  variant?: VideoEmbedVariant;
 }

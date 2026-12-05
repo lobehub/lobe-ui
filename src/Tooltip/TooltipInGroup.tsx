@@ -40,7 +40,7 @@ export const TooltipInGroup: FC<TooltipProps> = ({
   portalProps,
   positionerProps,
   standalone: _standalone,
-  variant: _variant,
+  inheritFontSize: _inheritFontSize,
   styles,
   title,
   triggerProps: triggerPropsProp,

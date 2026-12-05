@@ -30,6 +30,10 @@ export const styles = stylex.create({
   blockSm: {
     height: 4,
   },
+  caption: {
+    color: cssVar.colorTextDescription,
+    fontSize: cssVar.fontSizeSM,
+  },
   circleBar: {
     transition: 'stroke-dashoffset 0.3s',
   },
@@ -46,11 +50,20 @@ export const styles = stylex.create({
   circleInfoMd: {
     fontSize: 12,
   },
+  circleLabel: {
+    color: cssVar.colorText,
+  },
+  circleMeta: {
+    gap: 2,
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
+  },
   circleRoot: {
+    gap: 12,
     alignItems: 'center',
     display: 'inline-flex',
     justifyContent: 'center',
-    position: 'relative',
   },
   circleSvg: {
     rotate: '-90deg',
@@ -119,6 +132,13 @@ export const styles = stylex.create({
     fontFamily: cssVar.fontFamilyCode,
     fontVariantNumeric: 'tabular-nums',
   },
+  ring: {
+    alignItems: 'center',
+    display: 'inline-flex',
+    flexShrink: 0,
+    justifyContent: 'center',
+    position: 'relative',
+  },
   rowInfo: {
     color: cssVar.colorTextSecondary,
     fontFamily: cssVar.fontFamilyCode,
@@ -162,3 +182,44 @@ export const styles = stylex.create({
     backgroundColor: cssVar.colorFillSecondary,
   },
 });
+
+export const circleDiameterMap: Record<'small' | 'middle' | 'large', number> = {
+  large: 72,
+  middle: 40,
+  small: 20,
+};
+export const circleStrokeMap: Record<'small' | 'middle' | 'large', number> = {
+  large: 4,
+  middle: 3,
+  small: 2,
+};
+
+export const trackHeightStyles = {
+  block: { large: styles.blockLg, middle: styles.blockMd, small: styles.blockSm },
+  line: { large: styles.lineLg, middle: styles.lineMd, small: styles.lineSm },
+};
+
+export const fillStyles = {
+  active: styles.fillActive,
+  exception: styles.fillException,
+  normal: styles.fillNormal,
+  success: styles.fillSuccess,
+};
+
+export const statusColor = {
+  active: cssVar.colorInfo,
+  exception: cssVar.colorError,
+  normal: cssVar.colorPrimary,
+  success: cssVar.colorSuccess,
+};
+
+export const fillMinStyles = {
+  large: styles.fillMinLg,
+  middle: styles.fillMinMd,
+  small: styles.fillMinSm,
+};
+export const circleInfoStyles = {
+  large: styles.circleInfoLg,
+  middle: styles.circleInfoMd,
+  small: undefined,
+};

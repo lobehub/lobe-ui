@@ -5,27 +5,18 @@ import clsx from 'clsx';
 import { memo } from 'react';
 
 import Image, { PreviewGroup } from '@/Image';
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
+import { useSkin } from '@/styles/skin';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 import { styleProps } from '@/styles/stylex/props';
 
 import { imageGridClasses } from './stable';
 import type { ImageGridProps } from './type';
 
-// Adapted from CopilotKit `@copilotkit/react-core` (MIT), Gen UI standard `ImageGrid`.
 const styles = stylex.create({
   caption: {
-    color: a2ui.fgMuted,
-    fontSize: 12,
-    lineHeight: 1.333,
-  },
-  dCaption: {
     color: cssVar.colorTextDescription,
     fontSize: cssVar.fontSizeSM,
     lineHeight: cssVar.lineHeightSM,
-  },
-  dTile: {
-    borderRadius: cssVar.borderRadiusLG,
   },
   figure: {
     gap: 4,
@@ -47,7 +38,7 @@ const styles = stylex.create({
   },
   tile: {
     overflow: 'hidden',
-    borderRadius: 8,
+    borderRadius: cssVar.borderRadiusLG,
     minInlineSize: 0,
   },
 });
@@ -58,13 +49,9 @@ const FILL = { height: '100%', width: '100%' } as const;
 const safeHref = (href?: string) =>
   href && /^(https?:|mailto:)/i.test(href.trim()) ? href.trim() : undefined;
 
-/**
- * A grid of images with optional captions. A click opens the lobe-ui image viewer with the other
- * images a swipe away, or the image's `href`. `layout="bento"` makes the first image twice as
- * large. lobe-ui tiles (`default`) or the CopilotKit Gen UI standard grid (`a2ui`).
- */
-const ImageGrid = memo<ImageGridProps>(
-  ({
+const ImageGrid = memo<ImageGridProps>((rawProps) => {
+  const [props, skin] = useSkin('imageGrid', rawProps);
+  const {
     aspectRatio = '1 / 1',
     className,
     classNames,
@@ -76,98 +63,100 @@ const ImageGrid = memo<ImageGridProps>(
     ref,
     style,
     styles: customStyles,
-    variant = 'default',
+    variant = 'filled',
     ...rest
-  }) => {
-    const isA2ui = variant === 'a2ui';
-    const images = (imagesProp ?? []).filter((image) => image && image.url);
-    if (images.length === 0) return null;
-    const columns = Math.max(1, Math.floor(columnsProp));
-    const isBento = layout === 'bento' && images.length > 1;
+  } = props;
+  const images = (imagesProp ?? []).filter((image) => image && image.url);
+  if (images.length === 0) return null;
+  const columns = Math.max(1, Math.floor(columnsProp));
+  const isBento = layout === 'bento' && images.length > 1;
 
-    return (
-      <PreviewGroup enable={preview !== false} preview={preview}>
-        <div
-          ref={ref}
-          {...rest}
-          {...styleProps(styles.root, clsx(imageGridClasses(), className, classNames?.root), {
+  return (
+    <PreviewGroup enable={preview !== false} preview={preview}>
+      <div
+        ref={ref}
+        {...rest}
+        {...styleProps(
+          [styles.root, skin.root],
+          clsx(imageGridClasses(), className, classNames?.root),
+          {
             gap: typeof gap === 'number' ? gap * 4 : gap,
             gridAutoFlow: isBento ? 'dense' : undefined,
             gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
             ...style,
             ...customStyles?.root,
-          })}
-          data-layout={isBento ? 'bento' : 'grid'}
-          data-variant={variant}
-        >
-          {images.map((image, index) => {
-            const isLead = isBento && index === 0;
-            const href = safeHref(image.href);
-            const img = (
-              <Image
-                alt={image.description ?? image.caption ?? ''}
-                classNames={{ image: clsx(imageGridClasses('image'), classNames?.image) }}
-                height="100%"
-                maxHeight="none"
-                objectFit="cover"
-                preview={href || preview === false ? false : undefined}
-                src={image.url}
-                style={{ ...FILL, borderRadius: 'inherit' }}
-                styles={{ image: customStyles?.image, wrapper: FILL }}
-                variant={isA2ui ? 'borderless' : 'filled'}
-                width="100%"
-              />
-            );
-            return (
-              <figure
-                key={`${image.url}-${index}`}
-                {...styleProps(styles.figure, clsx(imageGridClasses('item'), classNames?.item), {
+          },
+        )}
+        data-layout={isBento ? 'bento' : 'grid'}
+        data-variant={variant}
+      >
+        {images.map((image, index) => {
+          const isLead = isBento && index === 0;
+          const href = safeHref(image.href);
+          const img = (
+            <Image
+              alt={image.description ?? image.caption ?? ''}
+              classNames={{ image: clsx(imageGridClasses('image'), classNames?.image) }}
+              height="100%"
+              maxHeight="none"
+              objectFit="cover"
+              preview={href || preview === false ? false : undefined}
+              src={image.url}
+              style={{ ...FILL, borderRadius: 'inherit' }}
+              styles={{ image: customStyles?.image, wrapper: FILL }}
+              variant={variant}
+              width="100%"
+            />
+          );
+          return (
+            <figure
+              key={`${image.url}-${index}`}
+              {...styleProps(
+                [styles.figure, skin.item],
+                clsx(imageGridClasses('item'), classNames?.item),
+                {
                   gridColumn: isLead ? `span ${Math.min(2, columns)}` : undefined,
                   gridRow: isLead ? 'span 2' : undefined,
                   ...customStyles?.item,
+                },
+              )}
+            >
+              <div
+                {...styleProps([styles.tile, isLead && styles.lead, skin.tile], undefined, {
+                  aspectRatio: isLead ? undefined : aspectRatio,
                 })}
               >
-                <div
+                {href ? (
+                  <a
+                    href={href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    {...styleProps(styles.link)}
+                  >
+                    {img}
+                  </a>
+                ) : (
+                  img
+                )}
+              </div>
+              {image.caption ? (
+                <figcaption
                   {...styleProps(
-                    [styles.tile, !isA2ui && styles.dTile, isLead && styles.lead],
-                    undefined,
-                    {
-                      aspectRatio: isLead ? undefined : aspectRatio,
-                    },
+                    [styles.caption, skin.caption],
+                    clsx(imageGridClasses('caption'), classNames?.caption),
+                    customStyles?.caption,
                   )}
                 >
-                  {href ? (
-                    <a
-                      href={href}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                      {...styleProps(styles.link)}
-                    >
-                      {img}
-                    </a>
-                  ) : (
-                    img
-                  )}
-                </div>
-                {image.caption ? (
-                  <figcaption
-                    {...styleProps(
-                      isA2ui ? styles.caption : styles.dCaption,
-                      clsx(imageGridClasses('caption'), classNames?.caption),
-                      customStyles?.caption,
-                    )}
-                  >
-                    {image.caption}
-                  </figcaption>
-                ) : null}
-              </figure>
-            );
-          })}
-        </div>
-      </PreviewGroup>
-    );
-  },
-);
+                  {image.caption}
+                </figcaption>
+              ) : null}
+            </figure>
+          );
+        })}
+      </div>
+    </PreviewGroup>
+  );
+});
 
 ImageGrid.displayName = 'ImageGrid';
 

@@ -75,4 +75,24 @@ describe('Rate', () => {
     expect(container.querySelector('[data-value]')).toBeNull();
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  test('label, showValue and reviewCount surround the stars', () => {
+    const { container } = render(
+      <Rate readOnly showValue label="Rating" reviewCount={1284} value={4.6} />,
+    );
+    expect(container.querySelector('.lobe-rate__label')?.textContent).toBe('Rating');
+    expect(container.querySelector('.lobe-rate__value')?.textContent).toBe('4.6');
+    expect(screen.getByText('1,284 reviews')).toBeTruthy();
+    expect(screen.getByRole('img', { name: '4.6 out of 5' }).className).toContain(
+      'lobe-rate__stars',
+    );
+  });
+
+  test('a character function draws the empty and the filled glyph separately', () => {
+    const { container } = render(
+      <Rate readOnly character={({ index, part }) => `${part}${index}`} count={2} value={1} />,
+    );
+    expect(container.querySelector('.lobe-rate__empty')?.textContent).toBe('empty0');
+    expect(container.querySelector('.lobe-rate__fill')?.textContent).toBe('fill0');
+  });
 });

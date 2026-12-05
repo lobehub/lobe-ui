@@ -1,0 +1,13 @@
+---
+title: Highlighter
+description: The A2UI look of Highlighter, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Highlighter takes the look of the [A2UI playground](https://a2ui.open.bot/components/CodeBlock) code block: the `fullFeatured` header without the collapse toggle (`collapsible={false}`), three dots as the `icon`, the `fileName` (or the language) and a text Copy button from `actionsRender`, highlighted with the same lobe-ui syntax theme as the other variants, so it follows light and dark; pass `theme` to use another highlighter theme inside the same frame.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [Highlighter](/components/highlighter) for the component's API and its default look.

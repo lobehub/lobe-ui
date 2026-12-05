@@ -1,6 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
 import { switchMarker } from './marker.stylex';
@@ -14,66 +13,25 @@ const reducedMotion = '@media (prefers-reduced-motion: reduce)';
 const enabledHover = ':hover:not([data-disabled])';
 
 export const styles = stylex.create({
-  // a2ui: adapted from CopilotKit a2ui-playground (MIT), `renderers/inputs.tsx` Switch (a well
-  // row: label and description, then a shadcn `Switch`).
-  a2uiDescription: {
+  description: {
     margin: 0,
-    color: a2ui.fgMuted,
-    fontSize: 11.5,
-    lineHeight: 1.625,
+    color: cssVar.colorTextDescription,
+    fontSize: 12,
+    lineHeight: 1.5,
   },
-  a2uiLabel: {
-    gap: 8,
-    alignItems: 'center',
-    color: a2ui.fg90,
-    cursor: 'default',
-    display: 'flex',
-    fontSize: 13,
-    fontWeight: 500,
-    userSelect: 'none',
-  },
-  a2uiRoot: {
-    padding: 0,
-    borderColor: 'transparent',
-    borderStyle: 'solid',
-    borderWidth: 1,
-    transition: 'all 150ms',
-    backgroundColor: {
-      'default': a2ui.input,
-      [enabledHover]: a2ui.input,
-      ':is([data-checked])': cssVar.colorPrimary,
-      ':is([data-checked]):hover:not([data-disabled])': cssVar.colorPrimary,
-    },
-    boxShadow: 'none',
-    opacity: { 'default': null, ':is([data-disabled])': 0.5 },
-    height: 18.4,
-    minWidth: 32,
-    width: 32,
-  },
-  a2uiText: {
-    gap: 2,
-    display: 'flex',
-    flexDirection: 'column',
-    minWidth: 0,
-  },
-  a2uiThumb: {
-    transition: 'none',
-    backgroundColor: {
-      'default': cssVar.colorTextLightSolid,
-      ':is([data-checked])': a2ui.primaryFg,
-    },
-    boxShadow: 'none',
-    height: 16,
-  },
-  a2uiWell: {
+  field: {
     gap: 16,
-    paddingBlock: 12,
-    paddingInline: 14,
     alignItems: 'center',
     display: 'flex',
     justifyContent: 'space-between',
     minWidth: 0,
     width: '100%',
+  },
+  fieldText: {
+    gap: 2,
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
   },
   icon: {
     insetBlock: 0,
@@ -103,6 +61,16 @@ export const styles = stylex.create({
     color: cssVar.colorPrimary,
     position: 'relative',
     transform: 'none',
+  },
+  label: {
+    gap: 8,
+    alignItems: 'center',
+    color: cssVar.colorText,
+    cursor: 'default',
+    display: 'flex',
+    fontSize: 14,
+    fontWeight: 500,
+    userSelect: 'none',
   },
   loading: {
     animationDuration: { default: '1s', [reducedMotion]: '0s' },
@@ -204,10 +172,14 @@ export const styles = stylex.create({
 });
 
 export const switchStyles = {
+  description: stylex.props(styles.description).className ?? '',
+  field: stylex.props(styles.field).className ?? '',
+  fieldText: stylex.props(styles.fieldText).className ?? '',
   icon: stylex.props(styles.icon).className ?? '',
   iconLeft: stylex.props(styles.iconLeft).className ?? '',
   iconRight: stylex.props(styles.iconRight).className ?? '',
   iconThumb: stylex.props(styles.iconThumb).className ?? '',
+  label: stylex.props(styles.label).className ?? '',
   loading: stylex.props(styles.loading).className ?? '',
   root: stylex.props(styles.root).className ?? '',
   rootDefault: stylex.props(styles.rootDefault).className ?? '',
@@ -221,7 +193,4 @@ export const switchStyles = {
   thumbSmall: stylex.props(styles.thumbSmall).className ?? '',
   iconLeftSmall: stylex.props(styles.iconLeft).className ?? '',
   iconRightSmall: stylex.props(styles.iconRight).className ?? '',
-} satisfies Record<
-  Exclude<keyof typeof styles, `a2ui${string}`> | 'iconLeftSmall' | 'iconRightSmall',
-  string
->;
+} satisfies Record<keyof typeof styles | 'iconLeftSmall' | 'iconRightSmall', string>;

@@ -1,0 +1,13 @@
+---
+title: Carousel
+description: The A2UI look of Carousel, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, Carousel takes the look of the [A2UI standard carousel](https://a2ui.open.bot/components/Carousel): the `scroll` layout (slides at their own width in a row that scrolls sideways and snaps to each slide's start, `snap`, 8px apart, `slideGap`) with 32px round glyph arrows from `arrowRender`, and each child laid out as a 16px-gap column, so a fragment of a title and a caption becomes one slide. Colours are the lobe-ui theme's.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [Carousel](/components/carousel) for the component's API and its default look.

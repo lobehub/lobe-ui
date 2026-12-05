@@ -4,10 +4,6 @@ description: A vertical list of selectable rows with icons or avatars, descripti
 category: Navigation
 ---
 
-import DemoA2ui from './demos/a2ui.tsx?demo';
-import DemoA2uiMarker from './demos/a2uiMarker.tsx?demo';
-import DemoA2uiPick from './demos/a2uiPick.tsx?demo';
-import DemoA2uiRich from './demos/a2uiRich.tsx?demo';
 import DemoGlide from './demos/glide.tsx?demo';
 import DemoIndex from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
@@ -23,36 +19,26 @@ With `glide`, the rows share one hover layer that slides from row to row and fol
 
 <Demo of={DemoGlide} layout="bare" />
 
+## Content lists
+
+`marker` draws native bullets (`bullet`) or numbers (`number`, from `start`); a row's own `marker` text replaces them, and `markerSize` (or the list's `maxMarkerSize`) sets the width of the leading column. `interactive` decides which rows are buttons: `true` (the default) makes every row one, like a menu; `'auto'` only rows with `href` or an `onClick` (on the list or the item), or all rows of a `selectable` list; `false` none. `extraPlacement="label"` puts a row's `extra` (or `value`) on the label's line, so the description runs under both, and `extraRender` decides what a row shows there. `connector="solid"` joins the rows with a line, for steps or a history, and `direction="horizontal"` lays them out in a row that scrolls sideways. Items can be plain strings.
+
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/List) list (the CopilotKit standard `List` and `ListItem`): a content list rather than a menu. `marker` draws native bullets (`bullet`, the default) or numbers (`number`, from `start`), or none (`rich`, `none`) so each row shows its own `icon` or `marker` text. A row is a label with an optional `value` on the right, a `description` under it and any `children` below; `disabled` greys it out. Like the official list it follows the font size of the text around it. Items can be plain strings.
-
-<Demo of={DemoA2ui} layout="bare" />
-
-Descriptions and values make key and value rows; `connector="solid"` joins the rows with a line, for steps or a history.
-
-<Demo of={DemoA2uiRich} layout="bare" />
-
-With `onClick` (on the list or an item) or `href`, rows become pickable buttons or links, and the `value` becomes the payload of the pick instead of being shown. `direction="horizontal"` lays the rows out in a row that scrolls sideways.
-
-<Demo of={DemoA2uiPick} layout="bare" />
-
-A row's own `marker` replaces the bullet or number; `markerSize` (or the list's `maxMarkerSize`) sets the marker column width.
-
-<Demo of={DemoA2uiMarker} layout="bare" />
+For the A2UI look, see [A2UI List](/components/a2ui/list).
 
 ## APIs
 
 <Api name="List" from=".." />
 
-Rows render as `button`, or as lobe-ui `A` when `href` is set (router-aware through `ConfigProvider` `aAs`). With `selectable`, clicking a row makes it active; pass `activeKey` to control it (`null` for none). The active row gets `aria-current`. `actions` appear on hover or focus and never select the row. `{ type: 'divider' }` renders a separator.
+Rows render as `button`, or as lobe-ui `A` when `href` is set, unless `interactive` makes them plain content (router-aware through `ConfigProvider` `aAs`). With `selectable`, clicking a row makes it active; pass `activeKey` to control it (`null` for none). The active row gets `aria-current`. `actions` appear on hover or focus and never select the row. `{ type: 'divider' }` renders a separator.
 
 ### Migrating from antd Menu / List
 
 - antd `Menu` inline navigation: `selectedKeys={[key]}` → `activeKey={key}`; drop `mode`. Item `icon` / `label` / `extra` / `danger` / `type: 'divider'` keep their shape.
 - root `@lobehub/ui` `List`: `title` → `label`.
 - antd `List`: map `dataSource` to `items`; `bordered` → `variant="outlined"`.
-- Submenus, groups, horizontal mode and virtual scrolling are not supported.
+- Submenus, groups and virtual scrolling are not supported.
 
 ## Styles
 

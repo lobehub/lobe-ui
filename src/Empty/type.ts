@@ -1,23 +1,31 @@
-import type { ComponentProps, CSSProperties, ReactNode, Ref } from 'react';
+import type { ComponentProps, CSSProperties, MouseEventHandler, ReactNode, Ref } from 'react';
 
 import type { IconProps } from '@/Icon';
-import type { A2uiActionConfig } from '@/internal/a2ui/A2uiButton';
 import type { TextProps } from '@/Text';
 import type { DistributiveOmit } from '@/types';
 
-/** An action drawn as the variant's own button: the playground primary button in `a2ui`. */
-export type EmptyActionConfig = A2uiActionConfig;
+/** An action Empty draws as a button (see `actionRender`). */
+export interface EmptyActionConfig {
+  disabled?: boolean;
+  /** Button text. */
+  label: ReactNode;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+}
 
 export interface EmptyProps extends Omit<ComponentProps<'div'>, 'title'> {
-  /** Action under the text. Pass `{ label, onClick }` to get a primary button matching the variant. */
+  /** Action under the text. Pass `{ label, onClick }` to get a primary button (see `actionRender`). */
   action?: ReactNode | EmptyActionConfig;
   actionProps?: Omit<ComponentProps<'div'>, 'children'>;
+  /** Draws an `{ label, onClick }` action. By default it is a primary `Button`. */
+  actionRender?: (action: EmptyActionConfig) => ReactNode;
   align?: CSSProperties['alignItems'];
   description?: ReactNode;
   descriptionProps?: DistributiveOmit<TextProps, 'children'>;
   emoji?: string;
   icon?: IconProps['icon'];
   iconColor?: IconProps['color'];
+  /** Icon size in px. By default 36 for `type="page"`, 20 for `variant="dashed"` and 32 otherwise. */
+  iconSize?: number;
   image?: ReactNode;
   imageProps?: Omit<ComponentProps<'div'>, 'children'>;
   imageSize?: number;
@@ -26,9 +34,8 @@ export interface EmptyProps extends Omit<ComponentProps<'div'>, 'title'> {
   titleProps?: DistributiveOmit<TextProps, 'children'>;
   type?: 'default' | 'page';
   /**
-   * `dashed` draws a dashed frame; `a2ui` is the A2UI playground empty state: a dashed 14px frame,
-   * the icon in a round well (an inbox by default), a 14px / 600 title and a primary action.
+   * `dashed` draws a dashed frame.
    * @default 'default'
    */
-  variant?: 'default' | 'dashed' | 'a2ui';
+  variant?: 'default' | 'dashed';
 }

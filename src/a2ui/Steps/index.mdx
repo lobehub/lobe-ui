@@ -1,0 +1,15 @@
+---
+title: Steps
+description: The A2UI look of Steps, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Navigation
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+An item's `time` sits at the end of its title row. `indicatorRender` draws the content of each indicator from its index, item and status; an item's `icon` still wins.
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, `Steps` takes the look of the [A2UI playground](https://a2ui.open.bot/components/Timeline) timeline: a vertical card where finished steps get a check, the current step a ringed accent dot and waiting steps a hollow dot. Without `status` or `current`, every step counts as finished there.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [Steps](/components/steps) for the component's API and its default look.

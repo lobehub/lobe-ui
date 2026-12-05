@@ -4,7 +4,6 @@ description: Label and value pairs laid out in one or more columns, with an opti
 category: Data Display
 ---
 
-import DemoA2ui from './demos/a2ui.tsx?demo';
 import DemoIndex from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { descriptionsClasses } from './stable';
@@ -15,15 +14,13 @@ import { descriptionsClasses } from './stable';
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/KeyValueList) key-value list: a card with the `title`, then label / value rows split by dashed hairlines. Values sit on the right with an optional `hint` under them; numbers are formatted. `column` (1 to 3) splits rows into columns once the card is wide enough, and narrow cards stack each label above its value.
-
-<Demo of={DemoA2ui} layout="bare" />
+For the A2UI look, see [A2UI Descriptions](/components/a2ui/descriptions).
 
 ## APIs
 
 <Api name="Descriptions" from=".." />
 
-Renders a `<dl>` laid out with CSS grid: `column` repetitions of a label track and a content track. `span` stretches an item across that many label / content pairs, clamped to `column`.
+Renders a `<dl>` laid out with CSS grid: `column` repetitions of a label track and a content track. Each label / value pair sits in a `display: contents` item wrapper, so the grid stays flat. `span` stretches an item across that many label / content pairs, clamped to `column`. An item's `hint` renders as a muted line under its value, and `valueRender` draws the values your own way (for example to format numbers).
 
 ### Migrating from antd Descriptions
 

@@ -9,10 +9,22 @@ const disabled = ":is([aria-disabled='true'])";
 const rateSize = 'var(--lobe-rate-size, 20px)';
 
 export const styles = stylex.create({
+  count: {
+    color: cssVar.colorTextDescription,
+    fontSize: 12,
+    fontVariantNumeric: 'tabular-nums',
+    lineHeight: 1.5,
+  },
   empty: {
     color: cssVar.colorText,
     // Group opacity instead of the translucent colorFill so the star's stroke and fill don't double up where they overlap.
     opacity: 0.12,
+  },
+  field: {
+    gap: 6,
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
   },
   fill: {
     insetBlock: 0,
@@ -40,6 +52,12 @@ export const styles = stylex.create({
     justifyContent: 'center',
     minWidth: rateSize,
   },
+  label: {
+    color: cssVar.colorTextSecondary,
+    fontSize: 12,
+    fontWeight: 500,
+    lineHeight: 1.5,
+  },
   root: {
     '--lobe-rate-color': cssVar.colorWarning,
     '--lobe-rate-size': '20px',
@@ -57,6 +75,12 @@ export const styles = stylex.create({
     'opacity': { default: null, [disabled]: 0.5 },
     'outlineOffset': { default: null, [sliderFocus]: 2 },
   },
+  row: {
+    gap: 8,
+    alignItems: 'center',
+    display: 'flex',
+    minWidth: 0,
+  },
   star: {
     flex: 'none',
     transition: 'transform 0.15s ease',
@@ -70,5 +94,12 @@ export const styles = stylex.create({
   },
   starInteractive: {
     transform: { 'default': null, ':hover': 'scale(1.1)' },
+  },
+  value: {
+    color: cssVar.colorText,
+    fontSize: 13,
+    fontVariantNumeric: 'tabular-nums',
+    fontWeight: 600,
+    lineHeight: 1.5,
   },
 });

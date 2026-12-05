@@ -1,3 +1,3 @@
 export default {
-  'rate.a2uiReviews': '{count} reviews',
+  'rate.reviews': '{count} reviews',
 } as const;

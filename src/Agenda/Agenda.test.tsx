@@ -40,15 +40,23 @@ describe('Agenda', () => {
     expect(screen.getByText('Free day')).toBeTruthy();
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
-    const days = [{ date: '2026-10-15', events: [{ title: 'Review' }] }];
-    const { container, rerender } = render(<Agenda days={days} title="Week" />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const defaultClass = root.className;
-
-    rerender(<Agenda days={days} title="Week" variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(root.className).not.toBe(defaultClass);
+  test('lobe-ui colour names map to tones and unknown ones fall back to accent', () => {
+    const { container } = render(
+      <Agenda
+        days={[
+          {
+            date: '2026-10-15',
+            events: [
+              { title: 'Review', tone: 'success' as any },
+              { title: 'Retro', tone: 'teal' as any },
+            ],
+          },
+        ]}
+      />,
+    );
+    const tones = [...container.querySelectorAll<HTMLElement>('.lobe-agenda__event')].map(
+      (el) => el.dataset.tone,
+    );
+    expect(tones).toEqual(['positive', 'accent']);
   });
 });

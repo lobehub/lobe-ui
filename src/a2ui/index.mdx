@@ -1,0 +1,83 @@
+---
+title: Getting Started
+description: Give Lobe UI components the A2UI playground look by wrapping them in A2uiScope from @lobehub/ui/a2ui, at no cost to apps that never import it.
+category: General
+order: 0
+---
+
+import Compare from './demos/index.tsx?demo';
+
+[A2UI](https://a2ui.org) agents describe a surface as a tree of standard components, and a renderer draws it with a component library. `@lobehub/ui/a2ui` is Lobe UI's look for that renderer: the layout of the [A2UI playground](https://a2ui.open.bot/components) drawn with Lobe UI's theme colours.
+
+## Usage
+
+Wrap the surface in `A2uiScope`. Every Lobe UI component inside it takes the A2UI look; nothing else changes.
+
+```tsx | pure
+import { Steps, Tag } from '@lobehub/ui';
+import { A2uiScope } from '@lobehub/ui/a2ui';
+
+export default () => (
+  <A2uiScope>
+    <Tag color="success">Confirmed</Tag>
+    <Steps items={[{ time: 'Oct 14', title: 'Booked' }, { title: 'Check in' }]} />
+  </A2uiScope>
+);
+```
+
+The same components without `A2uiScope`, then inside it:
+
+<Demo of={Compare} layout="bare" title="Default and A2UI" />
+
+## How it works
+
+`A2uiScope` provides a skin through context. A skin lists, per component, default props (such as `orientation="vertical"` for `Steps`) and StyleX styles for the component's slots. A component reads its entry with the props you pass: your own props always win over the skin's defaults, and the skin's styles are applied after the component's own.
+
+Components carry no A2UI code. Everything lives in `@lobehub/ui/a2ui`, so an app that never imports it bundles none of it.
+
+## Components
+
+Each page in this section shows one component inside `A2uiScope`:
+
+- **General**: [Citation](/components/a2ui/citation), [FollowUp](/components/a2ui/follow-up)
+- **Layout**: [Section](/components/a2ui/section), [Surface](/components/a2ui/surface)
+- **Navigation**: [List](/components/a2ui/list), [Steps](/components/a2ui/steps)
+- **Data Entry**: [ButtonGroup](/components/a2ui/button-group), [Checkbox](/components/a2ui/checkbox), [ChipSelect](/components/a2ui/chip-select), [Combobox](/components/a2ui/combobox), [DatePicker](/components/a2ui/date-picker), [Form](/components/a2ui/form), [Input](/components/a2ui/input), [Radio](/components/a2ui/radio), [Rate](/components/a2ui/rate), [Segmented](/components/a2ui/segmented), [Select](/components/a2ui/select), [Slider](/components/a2ui/slider), [Switch](/components/a2ui/switch)
+- **Data Display**: [Accordion](/components/a2ui/accordion), [Agenda](/components/a2ui/agenda), [Avatar](/components/a2ui/avatar), [Carousel](/components/a2ui/carousel), [ComparisonTable](/components/a2ui/comparison-table), [Descriptions](/components/a2ui/descriptions), [Empty](/components/a2ui/empty), [EntityCard](/components/a2ui/entity-card), [EventCard](/components/a2ui/event-card), [Highlighter](/components/a2ui/highlighter), [ImageGallery](/components/a2ui/image-gallery), [ImageGrid](/components/a2ui/image-grid), [MathFormula](/components/a2ui/math-formula), [MetricStrip](/components/a2ui/metric-strip), [Popover](/components/a2ui/popover), [ProfileCard](/components/a2ui/profile-card), [ReceiptCard](/components/a2ui/receipt-card), [RecipeCard](/components/a2ui/recipe-card), [Skeleton](/components/a2ui/skeleton), [StatCard](/components/a2ui/stat-card), [Table](/components/a2ui/table), [Tag](/components/a2ui/tag), [Tooltip](/components/a2ui/tooltip), [VideoEmbed](/components/a2ui/video-embed), [WeatherCard](/components/a2ui/weather-card)
+- **Feedback**: [Alert](/components/a2ui/alert), [Progress](/components/a2ui/progress)
+
+## Styles
+
+`@lobehub/ui/style.css` already includes the A2UI styles. To load only the components you use, import this file next to theirs:
+
+```tsx | pure
+import '@lobehub/ui/css/a2ui.css';
+```
+
+Colours come from the [design tokens](/design-tokens). The card geometry has its own variables, set for light and dark:
+
+| Variable                  | Role                                                        |
+| ------------------------- | ----------------------------------------------------------- |
+| `--lobe-a2ui-radius`      | Card radius (14px)                                          |
+| `--lobe-a2ui-floor`       | The floor a card stands on: a 2.5% text tint                |
+| `--lobe-a2ui-surface`     | Card surface, one step above the floor                      |
+| `--lobe-a2ui-surface-2`   | A control or popover on a card, one step above the card     |
+| `--lobe-a2ui-input-bg`    | Input background (a 3% wash in dark)                        |
+| `--lobe-a2ui-card-shadow` | Soft two-layer shadow in light; inset top highlight in dark |
+| `--lobe-a2ui-card-sheen`  | 2.2% top sheen on dark cards; transparent in light          |
+| `--lobe-a2ui-shadow-sm`   | Small floating shadow (carousel arrows)                     |
+| `--lobe-a2ui-shadow-md`   | Floating panel shadow (popover, tooltip)                    |
+| `--lobe-a2ui-shadow-xs`   | Control shadow (slider thumb, selected segment)             |
+
+## Migrating from `variant="a2ui"`
+
+The `a2ui` variants are removed. Wrap the surface in `A2uiScope` and drop the prop:
+
+```diff
+- <Tag variant="a2ui" color="success">Confirmed</Tag>
++ <A2uiScope>
++   <Tag color="success">Confirmed</Tag>
++ </A2uiScope>
+```
+
+Components whose only variants were `default` and `a2ui` (`EntityCard`, `WeatherCard`, `ComparisonTable`, `Surface` and others) no longer have a `variant` prop. Features that used to exist only in the A2UI look now work everywhere, for example `label` on `Input`, `Select`, `Switch` and `Slider`, and `time` on `Steps` items; each component page lists them.

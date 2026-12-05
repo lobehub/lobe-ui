@@ -6,6 +6,11 @@ const reducedMotion = '@media (prefers-reduced-motion: reduce)';
 const current = ':is([aria-current="true"])';
 
 export const styles = stylex.create({
+  arrowHidden: {
+    cursor: 'default',
+    opacity: 0,
+    pointerEvents: 'none',
+  },
   arrowNext: {
     insetInlineEnd: 8,
   },
@@ -47,11 +52,21 @@ export const styles = stylex.create({
   root: {
     position: 'relative',
   },
+  rootScroll: {
+    minWidth: 0,
+    width: '100%',
+  },
   slide: {
     flexBasis: '100%',
     flexGrow: 0,
     flexShrink: 0,
     minWidth: 0,
+  },
+  slideScroll: {
+    boxSizing: 'border-box',
+    flexBasis: 'auto',
+    scrollSnapAlign: 'start',
+    maxWidth: '100%',
   },
   track: {
     transition: {
@@ -63,10 +78,25 @@ export const styles = stylex.create({
   trackAdaptive: {
     alignItems: 'flex-start',
   },
+  trackScroll: {
+    boxSizing: 'border-box',
+    flexDirection: 'row',
+    outlineColor: { 'default': null, ':focus-visible': cssVar.colorText },
+    outlineOffset: { 'default': null, ':focus-visible': 2 },
+    outlineStyle: { 'default': null, ':focus-visible': 'solid' },
+    outlineWidth: { 'default': null, ':focus-visible': 2 },
+    scrollbarWidth: 'none',
+    maxWidth: '100%',
+    minWidth: 0,
+    overflowX: 'auto',
+  },
   viewport: {
     overflow: 'hidden',
     transition: { default: 'height 0.3s ease', [reducedMotion]: 'none' },
     position: 'relative',
     touchAction: 'pan-y',
+  },
+  viewportScroll: {
+    position: 'relative',
   },
 });

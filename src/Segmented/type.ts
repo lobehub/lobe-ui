@@ -55,7 +55,7 @@ export interface SegmentedProps<Value extends string = string> {
   disabled?: boolean;
   glass?: boolean;
   id?: string;
-  /** Field label above the control, in the A2UI standard field look (`variant="a2ui"` only). */
+  /** Field label above the control; it names the group for assistive technology. */
   label?: ReactNode;
   name?: string;
   onChange?: (value: Value) => void;
@@ -68,12 +68,9 @@ export interface SegmentedProps<Value extends string = string> {
   styles?: SegmentedStyles;
   value?: Value;
   /**
-   * `filled` or `outlined` track with a sliding indicator. `a2ui`: the A2UI standard
-   * `SegmentedControl`, a pill well of 32px segments in the surrounding font size where the chosen
-   * one is a raised surface, under an optional `label`; `size`, `glass`, `shadow` and `vertical`
-   * do not apply.
+   * `filled` or `outlined` track with a sliding indicator
    * @default 'filled'
    */
-  variant?: SegmentedVariant | 'a2ui';
+  variant?: SegmentedVariant;
   vertical?: boolean;
 }

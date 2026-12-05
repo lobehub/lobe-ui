@@ -36,6 +36,13 @@ export const styles = stylex.create({
     fontSize: 13,
     lineHeight: 1.5,
   },
+  head: {
+    gap: 12,
+    alignItems: 'baseline',
+    display: 'flex',
+    justifyContent: 'space-between',
+    minWidth: 0,
+  },
   dot: {
     borderColor: 'currentcolor',
     borderStyle: 'none',
@@ -124,6 +131,12 @@ export const styles = stylex.create({
   },
   titleProcess: {
     fontWeight: 500,
+  },
+  time: {
+    color: cssVar.colorTextDescription,
+    flexShrink: 0,
+    fontSize: 12,
+    fontVariantNumeric: 'tabular-nums',
   },
   titleVertical: {
     whiteSpace: 'normal',

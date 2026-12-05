@@ -10,6 +10,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from 'rea
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { useControlledState } from '@/hooks/useControlledState';
+import type { SkinStyle } from '@/styles/skin';
 import { focusRing } from '@/styles/stylex/focusRing';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
@@ -28,11 +29,9 @@ import type {
 } from './type';
 
 const THUMB_METRICS: Record<
-  SwitchSize | 'a2ui',
+  SwitchSize,
   { checkedX: number; pressedCheckedX: number; pressedWidth: number; width: number }
 > = {
-  // The A2UI playground switch (shadcn): a 16px thumb that slides 14px and does not stretch.
-  a2ui: { checkedX: 14, pressedCheckedX: 14, pressedWidth: 16, width: 16 },
   default: { checkedX: 14, pressedCheckedX: 10, pressedWidth: 22, width: 18 },
   small: { checkedX: 12, pressedCheckedX: 8, pressedWidth: 16, width: 12 },
 };
@@ -55,7 +54,7 @@ export const useSwitchContext = () => {
 type SwitchRootInternalProps = Omit<SwitchRootProps, 'onCheckedChange' | 'onClick'> & {
   onCheckedChange?: SwitchChangeEventHandler;
   onClick?: SwitchChangeEventHandler;
-  xstyle?: stylex.StyleXStyles;
+  xstyle?: SkinStyle;
 };
 
 export const SwitchRoot = ({
@@ -194,23 +193,27 @@ export const SwitchRoot = ({
 SwitchRoot.displayName = 'SwitchRoot';
 
 type SwitchThumbInternalProps = SwitchThumbProps & {
-  /** Internal: the `a2ui` thumb metrics and look. */
-  variant?: 'default' | 'a2ui';
+  xstyle?: SkinStyle;
 };
 
 export const SwitchThumb = ({
   className,
   size = 'default',
+  stretchOnPress = true,
   style,
   children,
-  variant,
+  xstyle,
   ...rest
 }: SwitchThumbInternalProps) => {
   const { isChecked, isPressed } = useSwitchContext();
   const ref = useRef<HTMLSpanElement>(null);
 
-  const isA2ui = variant === 'a2ui';
-  const metrics = THUMB_METRICS[isA2ui ? 'a2ui' : size];
+  const metrics = useMemo(() => {
+    const base = THUMB_METRICS[size];
+    return stretchOnPress
+      ? base
+      : { ...base, pressedCheckedX: base.checkedX, pressedWidth: base.width };
+  }, [size, stretchOnPress]);
   // Track travel: the fixed metric, or the measured width when the root grows (inner text).
   const [travel, setTravel] = useState(metrics.checkedX);
   useLayoutEffect(() => {
@@ -240,7 +243,11 @@ export const SwitchThumb = ({
 
   // animated keys stay referentially stable so React never rewrites mid-flight inline values
   const [initialStyle] = useState<CSSProperties>(
-    () => ({ '--switch-x': `${targetX}px`, 'width': targetWidth }) as CSSProperties,
+    () =>
+      ({
+        '--switch-x': `${targetX}px`,
+        ...(stretchOnPress && { width: targetWidth }),
+      }) as CSSProperties,
   );
 
   useEffect(() => {
@@ -249,14 +256,16 @@ export const SwitchThumb = ({
     const unsubscribeX = values.x.on('change', (x) => {
       el.style.setProperty('--switch-x', `${x}px`);
     });
-    const unsubscribeWidth = values.width.on('change', (width) => {
-      el.style.setProperty('width', `${width}px`);
-    });
+    const unsubscribeWidth = stretchOnPress
+      ? values.width.on('change', (width) => {
+          el.style.setProperty('width', `${width}px`);
+        })
+      : undefined;
     return () => {
       unsubscribeX();
-      unsubscribeWidth();
+      unsubscribeWidth?.();
     };
-  }, [values]);
+  }, [values, stretchOnPress]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -277,7 +286,7 @@ export const SwitchThumb = ({
           {...rest}
           ref={ref}
           {...styleProps(
-            [styles.thumb, thumbSizeStyles[size], isA2ui && styles.a2uiThumb],
+            [styles.thumb, thumbSizeStyles[size], xstyle],
             clsx(switchClasses('thumb'), className),
             {
               ...initialStyle,

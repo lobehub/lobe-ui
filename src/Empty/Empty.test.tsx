@@ -1,6 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Package } from 'lucide-react';
+import { motion } from 'motion/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import ConfigProvider from '@/ConfigProvider';
 
 import Empty from './Empty';
 
@@ -139,6 +142,41 @@ describe('Empty', () => {
 
     expect(screen.getByText('Details')).toBeTruthy();
     expect(container.firstChild).toHaveProperty('className', expect.stringContaining('custom'));
+  });
+
+  it('renders an action config as a primary Button', () => {
+    render(
+      <ConfigProvider motion={motion}>
+        <Empty action={{ label: 'Add item' }} title="No items" />
+      </ConfigProvider>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Add item' }).classList).toContain('lobe-button');
+  });
+
+  it('draws an action config with actionRender', () => {
+    const onClick = vi.fn();
+    render(
+      <Empty
+        action={{ label: 'Add item', onClick }}
+        title="No items"
+        actionRender={({ label, onClick }) => (
+          <a data-testid="custom-action" onClick={onClick as never}>
+            {label}
+          </a>
+        )}
+      />,
+    );
+
+    fireEvent.click(screen.getByTestId('custom-action'));
+    expect(screen.getByTestId('custom-action').textContent).toBe('Add item');
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('sizes the icon with iconSize', () => {
+    const { container } = render(<Empty icon={Package} iconSize={18} title="No data" />);
+
+    expect(container.querySelector('svg')!.getAttribute('width')).toBe('18');
   });
 
   it('sets the displayName', () => {

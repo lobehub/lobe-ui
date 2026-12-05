@@ -22,8 +22,6 @@ export interface FollowUpStyles {
   title?: CSSProperties;
 }
 
-export type FollowUpVariant = 'default' | 'a2ui';
-
 export interface FollowUpProps {
   className?: string;
   classNames?: FollowUpClassNames;
@@ -36,11 +34,4 @@ export interface FollowUpProps {
   styles?: FollowUpStyles;
   /** A caption above the pills, e.g. "Try next". */
   title?: ReactNode;
-  /**
-   * `default`: lobe-ui pills (theme border, body type, fill on hover).
-   * `a2ui`: the A2UI playground follow-ups (CopilotKit standard `FollowUp`): bordered pills in the
-   * surface colour with type that follows the surrounding font size.
-   * @default 'default'
-   */
-  variant?: FollowUpVariant;
 }

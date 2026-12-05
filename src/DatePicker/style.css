@@ -46,7 +46,7 @@
       border: none;
 
       font: inherit;
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: var(--lobe-picker-input-numeric, tabular-nums);
       color: inherit;
       text-overflow: ellipsis;
 
@@ -55,7 +55,7 @@
       outline: none;
 
       &::placeholder {
-        color: var(--lobe-color-text-placeholder);
+        color: var(--lobe-picker-placeholder-color, var(--lobe-color-text-placeholder));
       }
 
       &:disabled {
@@ -379,12 +379,12 @@
       overflow: hidden;
       display: inline-block;
 
-      border-radius: 16px;
+      border-radius: var(--lobe-picker-panel-radius, 16px);
 
       vertical-align: top;
 
-      background: var(--lobe-color-bg-elevated);
-      box-shadow: var(--lobe-box-shadow), var(--lobe-ring);
+      background: var(--lobe-picker-panel-bg, var(--lobe-color-bg-elevated));
+      box-shadow: var(--lobe-picker-panel-shadow, var(--lobe-box-shadow), var(--lobe-ring));
     }
 
     &.lobe-picker-dropdown .lobe-picker-panel-layout {
@@ -1145,10 +1145,9 @@
         inset 0 0 0 15px var(--lobe-color-bg-container);
     }
 
-    &.lobe-picker-dropdown .lobe-picker-time-clock-dial-dragging :is(
-        .lobe-picker-time-clock-hand,
-        .lobe-picker-time-clock-knob
-      ) {
+    &.lobe-picker-dropdown
+      .lobe-picker-time-clock-dial-dragging
+      :is(.lobe-picker-time-clock-hand, .lobe-picker-time-clock-knob) {
       transition: none;
     }
 

@@ -1,25 +1,22 @@
 ---
 title: ImageGallery
-description: A grid of captioned images that open in the lobe-ui image viewer, as lobe-ui tiles or in the A2UI playground layout.
+description: A grid of captioned images that open in the lobe-ui image viewer, with captions under the tiles or laid over the images.
 category: Data Display
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { imageGalleryClasses } from './stable';
 
 ## Usage
 
-`columns` sets 2 to 4 columns (default 3). With more than three images, the first takes a 2×2 feature tile when that leaves the last row full (six images in three columns, for example). A click opens the lobe-ui image viewer with the rest of the gallery a swipe away; `preview={false}` turns it off. The default variant shows lobe-ui image tiles with the caption below.
+`columns` sets 2 to 4 columns (default 3). With more than three images, the first takes a 2×2 feature tile when that leaves the last row full (six images in three columns, for example). A click opens the lobe-ui image viewer with the rest of the gallery a swipe away; `preview={false}` turns it off. Captions sit under each tile; `captionPlacement="overlay"` lays them on a dark fade over the bottom of the image.
 
 <Demo of={Basic} layout="bare" />
 
 ## A2UI
 
-`variant="a2ui"` takes the layout of the [A2UI playground](https://a2ui.open.bot/components/ImageGallery) gallery: 12px hairline tiles, the caption on a dark fade over the bottom of the image and a slow zoom on hover. Colours stay the lobe-ui theme's.
-
-<Demo of={A2ui} layout="bare" />
+For the A2UI look, see [A2UI ImageGallery](/components/a2ui/image-gallery).
 
 ## APIs
 

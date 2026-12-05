@@ -27,7 +27,6 @@ import DemoStyleClass from './demos/style-class.tsx?demo';
 import DemoNested from './demos/nested.tsx?demo';
 import DemoMode from './demos/mode.tsx?demo';
 import DemoControlled from './demos/controlled.tsx?demo';
-import DemoA2ui from './demos/a2ui.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { datePickerClasses, dateRangePickerClasses } from './stable';
 
@@ -210,9 +209,7 @@ The range picker sizes to its content by default. Give the root a width (`styles
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/DatePicker) date picker on a single-date picker: an outline trigger with a calendar icon and the date as "Thu, Nov 12, 2026" (in the `ConfigProvider` locale), under an optional `label`, opening a one-month calendar with 28px day cells, today on a muted fill and the picked day in the primary colour. It supports `value` / `defaultValue` / `onChange`, `open` / `onOpenChange`, `disabled`, `disabledDate`, `minDate` / `maxDate` and `placeholder`; `multiple` and the week / month / year / time pickers keep the default look. Colours stay the lobe-ui theme's.
-
-<Demo of={DemoA2ui} />
+For the A2UI look, see [A2UI DatePicker](/components/a2ui/date-picker).
 
 ## Semantic DOM
 
@@ -339,6 +336,7 @@ The ref type is `PickerRef` (`RangePickerRef` on the range picker); the componen
 | defaultPickerValue | Panel date the popup opens on (reset on every open) | `Dayjs` | - |
 | defaultValue | Initial value | `Dayjs` (`Dayjs[]` with `multiple`) | - |
 | disabledTime | Disable time options | `(date: Dayjs) => { disabledHours?, disabledMinutes?, disabledSeconds?, disabledMilliseconds? }` | - |
+| fixedWeeks | Always six week rows on the date panel; `false` shows only the weeks the month spans | `boolean` | `true` |
 | format | Display / parse format | `FormatType` | `YYYY-MM-DD` |
 | maxTagCount | `multiple`: most tags shown; `responsive` fits the width | `number \| 'responsive'` | - |
 | multiple | Pick several dates | `boolean` | `false` |

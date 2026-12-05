@@ -9,12 +9,13 @@ import CopyButton from '@/CopyButton';
 import { Flexbox } from '@/Flex';
 import { getCodeLanguageDisplayName, getCodeLanguageFilename } from '@/Highlighter/const';
 import MaterialFileTypeIcon from '@/MaterialFileTypeIcon';
+import type { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
-import Text from '@/Text';
 import { toDataAttributes } from '@/utils/bem';
 import { stopPropagation } from '@/utils/dom';
 
 import LangSelect from './LangSelect';
+import { highlighterMarker } from './marker.stylex';
 import { highlighterClasses } from './stable';
 import {
   bodyStyles,
@@ -23,8 +24,11 @@ import {
   headerStyles,
   rootClassName,
   rootStyles,
+  styles,
 } from './style';
 import { type HighlighterProps } from './type';
+
+type HighlighterSkinSlots = ReturnType<typeof useSkin<'highlighter'>>[1];
 
 interface HeaderLanguageProps {
   allowChangeLanguage: boolean;
@@ -35,6 +39,7 @@ interface HeaderLanguageProps {
   language: string;
   setLanguage?: (language: string) => void;
   showLanguage?: boolean;
+  skin: HighlighterSkinSlots;
 }
 
 const HeaderLanguage = memo<HeaderLanguageProps>(
@@ -47,6 +52,7 @@ const HeaderLanguage = memo<HeaderLanguageProps>(
     language,
     setLanguage,
     showLanguage,
+    skin,
   }) => {
     if (!showLanguage) return null;
 
@@ -57,11 +63,14 @@ const HeaderLanguage = memo<HeaderLanguageProps>(
       <Flexbox
         horizontal
         align={'center'}
-        className={clsx('language-title', highlighterClasses('title'))}
         flex={1}
         gap={4}
         justify={'flex-start'}
         paddingInline={8}
+        {...styleProps(
+          [styles.title, skin.title],
+          clsx('language-title', highlighterClasses('title')),
+        )}
       >
         {icon || (
           <MaterialFileTypeIcon
@@ -72,9 +81,7 @@ const HeaderLanguage = memo<HeaderLanguageProps>(
             variant={'raw'}
           />
         )}
-        <Text ellipsis fontSize={13}>
-          {displayName}
-        </Text>
+        <div {...styleProps([styles.titleText, skin.titleText])}>{displayName}</div>
       </Flexbox>
     );
   },
@@ -86,7 +93,8 @@ const HeaderLanguage = memo<HeaderLanguageProps>(
     prev.icon === next.icon &&
     prev.language === next.language &&
     prev.setLanguage === next.setLanguage &&
-    prev.showLanguage === next.showLanguage,
+    prev.showLanguage === next.showLanguage &&
+    prev.skin === next.skin,
 );
 
 interface HighlighterFullFeaturedProps extends Omit<
@@ -95,6 +103,7 @@ interface HighlighterFullFeaturedProps extends Omit<
 > {
   content: string;
   setLanguage?: (language: string) => void;
+  skin: HighlighterSkinSlots;
 }
 
 export const HighlighterFullFeatured = memo<HighlighterFullFeaturedProps & { children: ReactNode }>(
@@ -108,6 +117,7 @@ export const HighlighterFullFeatured = memo<HighlighterFullFeaturedProps & { chi
     styles: customStyles,
     style,
     allowChangeLanguage = false,
+    collapsible = true,
     fileName,
     icon,
     actionsRender,
@@ -117,9 +127,11 @@ export const HighlighterFullFeatured = memo<HighlighterFullFeaturedProps & { chi
     wrap,
     defaultExpand = true,
     children,
+    skin,
     ...rest
   }) => {
-    const [expand, setExpand] = useState(defaultExpand);
+    const [expanded, setExpanded] = useState(defaultExpand);
+    const expand = !collapsible || expanded;
     const contentRef = useRef(content);
 
     useEffect(() => {
@@ -155,7 +167,7 @@ export const HighlighterFullFeatured = memo<HighlighterFullFeaturedProps & { chi
     }, [fileName, language]);
 
     const handleToggleExpand = useCallback(() => {
-      setExpand((prev) => !prev);
+      setExpanded((prev) => !prev);
     }, []);
 
     return (
@@ -164,16 +176,20 @@ export const HighlighterFullFeatured = memo<HighlighterFullFeaturedProps & { chi
         width={'100%'}
         {...toDataAttributes({ expanded: expand, shadow, variant, wrap })}
         {...rest}
-        {...styleProps(rootStyles({ shadow, variant }), rootClassName(wrap, className), style)}
+        {...styleProps(
+          [highlighterMarker, rootStyles({ shadow, variant }), skin.root],
+          rootClassName(wrap, className),
+          style,
+        )}
       >
         <Flexbox
           horizontal
           align={'center'}
           justify={'space-between'}
-          onClick={handleToggleExpand}
+          onClick={collapsible ? handleToggleExpand : undefined}
           {...headerFlexProps(variant)}
           {...styleProps(
-            headerStyles(variant),
+            [headerStyles(variant, collapsible), skin.header],
             clsx(highlighterClasses('header'), classNames?.header),
             customStyles?.header,
           )}
@@ -187,29 +203,35 @@ export const HighlighterFullFeatured = memo<HighlighterFullFeaturedProps & { chi
             language={language}
             setLanguage={setLanguage}
             showLanguage={showLanguage}
+            skin={skin}
           />
           <Flexbox horizontal align={'center'} flex={'none'} gap={4} onClick={stopPropagation}>
             <Flexbox
               horizontal
               align={'center'}
-              className={clsx('panel-actions', highlighterClasses('panel-actions'))}
               flex={'none'}
               gap={4}
+              {...styleProps(
+                [styles.panelActions, skin.actions],
+                clsx('panel-actions', highlighterClasses('panel-actions')),
+              )}
             >
               {actions}
             </Flexbox>
-            <ActionIcon
-              className={highlighterClasses('expand-toggle')}
-              icon={expand ? ChevronDown : ChevronRight}
-              size={'small'}
-              onClick={handleToggleExpand}
-            />
+            {collapsible && (
+              <ActionIcon
+                className={highlighterClasses('expand-toggle')}
+                icon={expand ? ChevronDown : ChevronRight}
+                size={'small'}
+                onClick={handleToggleExpand}
+              />
+            )}
           </Flexbox>
         </Flexbox>
         <Flexbox
           height={expand ? undefined : 0}
           {...styleProps(
-            bodyStyles(expand, variant),
+            [bodyStyles(expand, variant), skin.body],
             clsx(highlighterClasses('body'), expand && expandCls, classNames?.body),
             customStyles?.body,
           )}

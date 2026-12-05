@@ -1,16 +1,20 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
+import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import Icon from '@/Icon';
 import Skeleton from '@/Skeleton';
+import type { MetricSkinSlot, SkinStyle } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
 
 import { useSurfaceLink } from '../Surface/link';
 import type { SurfaceRenderLink } from '../Surface/type';
 import { styles } from './style';
-import type { MetricItem, MetricStripSize } from './type';
+import type { MetricDirection, MetricItem, MetricStripSize } from './type';
+import { resolveDirection } from './utils';
 
 const deltaStyles = {
   down: styles.deltaDown,
@@ -18,11 +22,14 @@ const deltaStyles = {
   up: styles.deltaUp,
 } as const;
 
+const DELTA_ICONS = { down: ArrowDownRight, flat: Minus, up: ArrowUpRight } as const;
+
 type MetricElement =
   | 'action'
   | 'cell'
   | 'chart'
   | 'delta'
+  | 'delta-icon'
   | 'foot'
   | 'head'
   | 'hint'
@@ -33,83 +40,127 @@ type MetricElement =
 
 export type MetricClasses = (element: MetricElement) => string;
 
-const MetricBody = ({
-  classes,
-  item,
-  loading,
-  small,
-}: {
+export type MetricSkin = Partial<Record<MetricSkinSlot, SkinStyle>>;
+
+export interface MetricDisplayOptions {
+  deltaIcon?: boolean;
+  inferDirection?: boolean;
+  valueRender?: (value: ReactNode) => ReactNode;
+}
+
+interface MetricBodyProps extends MetricDisplayOptions {
   classes: MetricClasses;
+  direction: MetricDirection;
   item: MetricItem;
   loading?: boolean;
+  skin: MetricSkin;
   small: boolean;
-}) => (
-  <>
-    <div {...styleProps([styles.head, small && styles.headSmall], classes('head'))}>
-      <div {...stylex.props(styles.headCopy)}>
-        <div {...styleProps([styles.label, small && styles.labelSmall], classes('label'))}>
-          {item.label}
-        </div>
-      </div>
-      {item.action ? (
-        <div {...styleProps(styles.headAction, classes('action'))}>{item.action}</div>
-      ) : null}
-      {item.mark ? (
-        <span aria-hidden {...styleProps(styles.mark, classes('mark'))}>
-          <Icon icon={item.mark} size={14} />
-        </span>
-      ) : null}
-    </div>
-    {loading ? (
-      <Skeleton
-        className={classes('skeleton')}
-        height={small ? 20 : 28}
-        radius={6}
-        width={small ? 64 : 88}
-      />
-    ) : (
-      <div
-        {...styleProps(
-          [
-            styles.value,
-            small && styles.valueSmall,
-            item.valueTone === 'danger' && styles.valueDanger,
-            item.valueTone === 'warning' && styles.valueWarning,
-          ],
-          classes('value'),
-        )}
-        {...toDataAttributes({ tone: item.valueTone })}
-      >
-        {item.value}
-      </div>
-    )}
-    {!loading && (item.delta || item.hint) ? (
-      <div {...styleProps([styles.foot, small && styles.footSmall], classes('foot'))}>
-        {item.delta ? (
-          <span
-            {...styleProps(
-              [styles.delta, deltaStyles[item.direction ?? 'flat'], small && styles.lineSmall],
-              classes('delta'),
-            )}
-            {...toDataAttributes({ direction: item.direction ?? 'flat' })}
-          >
-            {item.delta}
-          </span>
-        ) : null}
-        {item.hint ? (
-          <span {...styleProps([styles.hint, small && styles.lineSmall], classes('hint'))}>
-            {item.hint}
-          </span>
-        ) : null}
-      </div>
-    ) : null}
-    {!loading && item.chart ? (
-      <div {...styleProps(styles.chart, classes('chart'))}>{item.chart}</div>
-    ) : null}
-  </>
-);
+}
 
-export interface MetricCellProps {
+const MetricBody = ({
+  classes,
+  deltaIcon,
+  direction,
+  item,
+  loading,
+  skin,
+  small,
+  valueRender,
+}: MetricBodyProps) => {
+  const DeltaIcon = DELTA_ICONS[direction];
+  return (
+    <>
+      <div {...styleProps([styles.head, small && styles.headSmall, skin.head], classes('head'))}>
+        <div {...stylex.props(styles.headCopy)}>
+          <div
+            {...styleProps(
+              [styles.label, small && styles.labelSmall, skin.label],
+              classes('label'),
+            )}
+          >
+            {item.label}
+          </div>
+        </div>
+        {item.action ? (
+          <div {...styleProps([styles.headAction, skin.action], classes('action'))}>
+            {item.action}
+          </div>
+        ) : null}
+        {item.mark ? (
+          <span aria-hidden {...styleProps([styles.mark, skin.mark], classes('mark'))}>
+            <Icon icon={item.mark} size={14} />
+          </span>
+        ) : null}
+      </div>
+      {loading ? (
+        <Skeleton
+          className={classes('skeleton')}
+          height={small ? 20 : 28}
+          radius={6}
+          width={small ? 64 : 88}
+        />
+      ) : (
+        <div
+          {...styleProps(
+            [
+              styles.value,
+              small && styles.valueSmall,
+              item.valueTone === 'danger' && styles.valueDanger,
+              item.valueTone === 'warning' && styles.valueWarning,
+              skin.value,
+            ],
+            classes('value'),
+          )}
+          {...toDataAttributes({ tone: item.valueTone })}
+        >
+          {valueRender ? valueRender(item.value) : item.value}
+        </div>
+      )}
+      {!loading && (item.delta || item.hint) ? (
+        <div {...styleProps([styles.foot, small && styles.footSmall, skin.foot], classes('foot'))}>
+          {item.delta ? (
+            <span
+              {...styleProps(
+                [
+                  styles.delta,
+                  deltaStyles[direction],
+                  deltaIcon && styles.deltaWithIcon,
+                  small && styles.lineSmall,
+                  skin.delta,
+                ],
+                classes('delta'),
+              )}
+              {...toDataAttributes({ direction })}
+            >
+              {deltaIcon ? (
+                <DeltaIcon
+                  aria-hidden
+                  size={14}
+                  {...styleProps([styles.deltaIcon, skin.deltaIcon], classes('delta-icon'))}
+                />
+              ) : null}
+              {item.delta}
+            </span>
+          ) : null}
+          {item.hint ? (
+            <span
+              {...styleProps([styles.hint, small && styles.lineSmall, skin.hint], classes('hint'))}
+            >
+              {item.hint}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      {!loading && item.chart ? (
+        <div {...styleProps([styles.chart, skin.chart], classes('chart'))}>{item.chart}</div>
+      ) : null}
+    </>
+  );
+};
+
+const NO_SKIN: MetricSkin = {};
+
+export interface MetricCellProps extends MetricDisplayOptions {
   classes: MetricClasses;
   item: MetricItem;
   loading?: boolean;
@@ -117,23 +168,37 @@ export interface MetricCellProps {
   /** Draw the joined-strip divider on the trailing and bottom edges. */
   seam?: boolean;
   size?: MetricStripSize;
+  skin?: MetricSkin;
 }
 
 /** One metric: label row, figure, delta and hint. Shared by MetricStrip and StatCard. */
 const MetricCell = ({
   classes,
+  deltaIcon,
+  inferDirection,
   item,
   loading,
   renderLink,
   seam = false,
   size = 'default',
+  skin = NO_SKIN,
+  valueRender,
 }: MetricCellProps) => {
   const link = useSurfaceLink(renderLink);
   const small = size === 'small';
   const body = (
-    <MetricBody classes={classes} item={item} loading={item.loading ?? loading} small={small} />
+    <MetricBody
+      classes={classes}
+      deltaIcon={deltaIcon}
+      direction={resolveDirection(item.delta, item.direction, inferDirection)}
+      item={item}
+      loading={item.loading ?? loading}
+      skin={skin}
+      small={small}
+      valueRender={valueRender}
+    />
   );
-  const cell = [styles.cell, small && styles.cellSmall, seam && styles.cellSeam];
+  const cell = [styles.cell, small && styles.cellSmall, seam && styles.cellSeam, skin.cell];
 
   if (item.href) {
     return (

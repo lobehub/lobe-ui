@@ -6,7 +6,7 @@ import { Loader2 } from 'lucide-react';
 import { memo, useId } from 'react';
 
 import Icon from '@/Icon';
-import { a2uiStyles } from '@/internal/a2ui/styles';
+import { useSkin } from '@/styles/skin';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
@@ -16,8 +16,9 @@ import { switchClasses } from './stable';
 import { styles } from './style';
 import type { SwitchProps } from './type';
 
-const Switch = memo<SwitchProps>(
-  ({
+const Switch = memo<SwitchProps>((rawProps) => {
+  const [props, skin] = useSkin('switch', rawProps);
+  const {
     autoFocus,
     checked,
     checkedChildren,
@@ -36,153 +37,133 @@ const Switch = memo<SwitchProps>(
     ref,
     rootClassName,
     size = 'default',
+    stretchOnPress,
     style,
     styles: customStyles,
     tabIndex,
     title,
     unCheckedChildren,
     value,
-    variant = 'default',
     ...rest
-  }) => {
-    const autoId = useId();
-    const isDisabled = disabled || loading;
-    const resolvedChecked = value ?? checked;
-    const resolvedDefaultChecked = defaultValue ?? defaultChecked;
+  } = props;
+  const autoId = useId();
+  const isDisabled = disabled || loading;
+  const resolvedChecked = value ?? checked;
+  const resolvedDefaultChecked = defaultValue ?? defaultChecked;
+  const hasField = label != null || description != null;
+  const switchId = id ?? (hasField ? autoId : undefined);
 
-    // With inner text the switch grows to fit it (antd): an invisible sizer reserves the width
-    // of the longer label and the thumb travels the measured track.
-    const hasText = !!(checkedChildren || unCheckedChildren);
+  // With inner text the switch grows to fit it (antd): an invisible sizer reserves the width
+  // of the longer label and the thumb travels the measured track.
+  const hasText = !!(checkedChildren || unCheckedChildren);
 
-    if (variant === 'a2ui') {
-      // Adapted from CopilotKit a2ui-playground (MIT): renderers/inputs.tsx `Switch`, a well row
-      // with the label and description on the left and a shadcn switch on the right.
-      const switchId = id ?? autoId;
-      const control = (
-        <SwitchRoot
-          {...toDataAttributes({ loading, variant })}
-          {...rest}
-          autoFocus={autoFocus}
-          checked={resolvedChecked}
-          className={clsx(className, rootClassName, classNames?.root)}
-          defaultChecked={resolvedDefaultChecked}
-          disabled={isDisabled}
-          id={switchId}
-          name={name}
-          ref={ref}
-          style={{ ...style, ...customStyles?.root }}
-          tabIndex={tabIndex}
-          title={title}
-          xstyle={styles.a2uiRoot}
-          onCheckedChange={onChange}
-          onClick={onClick}
+  const control = (
+    <SwitchRoot
+      {...toDataAttributes({ loading })}
+      {...rest}
+      autoFocus={autoFocus}
+      checked={resolvedChecked}
+      className={clsx(hasText && 'lobe-switch-text', className, rootClassName, classNames?.root)}
+      defaultChecked={resolvedDefaultChecked}
+      disabled={isDisabled}
+      id={switchId}
+      name={name}
+      ref={ref}
+      size={size}
+      style={{ ...style, ...customStyles?.root }}
+      tabIndex={tabIndex}
+      title={title}
+      xstyle={[hasText && (size === 'small' ? styles.rootTextSmall : styles.rootText), skin.root]}
+      onCheckedChange={onChange}
+      onClick={onClick}
+    >
+      {checkedChildren && (
+        <SwitchIcon
+          className={classNames?.content}
+          position="left"
+          size={size}
+          style={customStyles?.content}
         >
-          <SwitchThumb className={classNames?.thumb} style={customStyles?.thumb} variant="a2ui" />
-        </SwitchRoot>
-      );
-      if (label == null && description == null) return control;
-      return (
-        <div
-          {...toDataAttributes({ variant })}
-          {...styleProps(
-            [a2uiStyles.base, a2uiStyles.well, styles.a2uiWell],
-            clsx(switchClasses('field'), classNames?.field),
-            customStyles?.field,
-          )}
+          {checkedChildren}
+        </SwitchIcon>
+      )}
+      {unCheckedChildren && (
+        <SwitchIcon
+          className={classNames?.content}
+          position="right"
+          size={size}
+          style={customStyles?.content}
         >
-          <div {...styleProps(styles.a2uiText)}>
-            {label != null && (
-              <label
-                htmlFor={switchId}
-                {...styleProps(
-                  styles.a2uiLabel,
-                  clsx(switchClasses('label'), classNames?.label),
-                  customStyles?.label,
-                )}
-              >
-                {label}
-              </label>
-            )}
-            {description != null && (
-              <p
-                {...styleProps(
-                  styles.a2uiDescription,
-                  clsx(switchClasses('description'), classNames?.description),
-                  customStyles?.description,
-                )}
-              >
-                {description}
-              </p>
-            )}
-          </div>
-          {control}
-        </div>
-      );
-    }
-
-    return (
-      <SwitchRoot
-        {...toDataAttributes({ loading })}
-        {...rest}
-        autoFocus={autoFocus}
-        checked={resolvedChecked}
-        className={clsx(hasText && 'lobe-switch-text', className, rootClassName, classNames?.root)}
-        defaultChecked={resolvedDefaultChecked}
-        disabled={isDisabled}
-        id={id}
-        name={name}
-        ref={ref}
+          {unCheckedChildren}
+        </SwitchIcon>
+      )}
+      {hasText && (
+        <span
+          aria-hidden
+          {...stylex.props(styles.textSizer, size === 'small' && styles.textSizerSmall)}
+        >
+          <span>{checkedChildren}</span>
+          <span>{unCheckedChildren}</span>
+        </span>
+      )}
+      <SwitchThumb
+        className={classNames?.thumb}
         size={size}
-        style={{ ...style, ...customStyles?.root }}
-        tabIndex={tabIndex}
-        title={title}
-        xstyle={hasText && (size === 'small' ? styles.rootTextSmall : styles.rootText)}
-        onCheckedChange={onChange}
-        onClick={onClick}
+        stretchOnPress={stretchOnPress}
+        style={customStyles?.thumb}
+        xstyle={skin.thumb}
       >
-        {checkedChildren && (
-          <SwitchIcon
-            className={classNames?.content}
-            position="left"
-            size={size}
-            style={customStyles?.content}
-          >
-            {checkedChildren}
-          </SwitchIcon>
+        {loading && (
+          <Icon
+            {...stylex.props(styles.loading)}
+            icon={Loader2}
+            size={size === 'small' ? 8 : 12}
+            style={{ color: cssVar.colorPrimary }}
+          />
         )}
-        {unCheckedChildren && (
-          <SwitchIcon
-            className={classNames?.content}
-            position="right"
-            size={size}
-            style={customStyles?.content}
+      </SwitchThumb>
+    </SwitchRoot>
+  );
+
+  if (!hasField) return control;
+
+  return (
+    <div
+      {...styleProps(
+        [styles.field, skin.field],
+        clsx(switchClasses('field'), classNames?.field),
+        customStyles?.field,
+      )}
+    >
+      <div {...styleProps(styles.fieldText)}>
+        {label != null && (
+          <label
+            htmlFor={switchId}
+            {...styleProps(
+              [styles.label, skin.label],
+              clsx(switchClasses('label'), classNames?.label),
+              customStyles?.label,
+            )}
           >
-            {unCheckedChildren}
-          </SwitchIcon>
+            {label}
+          </label>
         )}
-        {hasText && (
-          <span
-            aria-hidden
-            {...stylex.props(styles.textSizer, size === 'small' && styles.textSizerSmall)}
+        {description != null && (
+          <p
+            {...styleProps(
+              [styles.description, skin.description],
+              clsx(switchClasses('description'), classNames?.description),
+              customStyles?.description,
+            )}
           >
-            <span>{checkedChildren}</span>
-            <span>{unCheckedChildren}</span>
-          </span>
+            {description}
+          </p>
         )}
-        <SwitchThumb className={classNames?.thumb} size={size} style={customStyles?.thumb}>
-          {loading && (
-            <Icon
-              {...stylex.props(styles.loading)}
-              icon={Loader2}
-              size={size === 'small' ? 8 : 12}
-              style={{ color: cssVar.colorPrimary }}
-            />
-          )}
-        </SwitchThumb>
-      </SwitchRoot>
-    );
-  },
-);
+      </div>
+      {control}
+    </div>
+  );
+});
 
 Switch.displayName = 'Switch';
 

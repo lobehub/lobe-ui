@@ -43,8 +43,6 @@ export interface AgendaTexts {
   empty?: string;
 }
 
-export type AgendaVariant = 'default' | 'a2ui';
-
 export interface AgendaProps {
   className?: string;
   classNames?: AgendaClassNames;
@@ -58,10 +56,4 @@ export interface AgendaProps {
   texts?: AgendaTexts;
   /** Card heading. */
   title?: ReactNode;
-  /**
-   * `default`: a plain lobe-ui card (theme border and radius, body type, filled event rows).
-   * `a2ui`: the A2UI playground agenda (14px card, compact type, events in hairline wells).
-   * @default 'default'
-   */
-  variant?: AgendaVariant;
 }

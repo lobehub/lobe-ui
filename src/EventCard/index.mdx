@@ -1,25 +1,22 @@
 ---
 title: EventCard
-description: An event card with a cover image, a calendar date block, the title, time, venue and host, a description, tags, the attendee count and an RSVP action, as a plain lobe-ui card or in the A2UI playground layout.
+description: An event card with a cover image, a calendar date block, the title, time, venue and host, a description, tags, the attendee count and an RSVP action.
 category: Data Display
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { eventCardClasses } from './stable';
 
 ## Usage
 
-Lead an event or a conference with it. `date` (a `YYYY-MM-DD` string is read as a local date) becomes a calendar block with the month, day and weekday; with a cover `image` the block rises over the image's lower edge. Time, venue and host sit beside it with clock, pin and people icons. `attendees` adds the count to the footer, and `onAction` adds the RSVP button (`actionLabel` renames it). The default variant is a plain lobe-ui card with body-size type, `Tag` chips and a primary `Button`.
+Lead an event or a conference with it. `date` (a `YYYY-MM-DD` string is read as a local date) becomes a calendar block with the month, day and weekday; with a cover `image` the block rises over the image's lower edge. Time, venue and host sit beside it with clock, pin and people icons. `attendees` adds the count to the footer, and `onAction` adds the RSVP button (`actionLabel` renames it). It is a plain lobe-ui card with body-size type, `Tag` chips and a primary `Button`; `tagRender` and `actionRender` draw the chips and the action yourself.
 
 <Demo of={Basic} layout="bare" />
 
 ## A2UI
 
-`variant="a2ui"` takes the layout of the [A2UI playground](https://a2ui.open.bot/components/EventCard) event card: a 14px card, a raised date block with a solid month band, hairline chips and a small primary button. Colours stay the lobe-ui theme's in both variants: the month band and the button use the primary colour, and the attendee dots the preset palettes.
-
-<Demo of={A2ui} layout="bare" />
+For the A2UI look, see [A2UI EventCard](/components/a2ui/event-card).
 
 ## APIs
 

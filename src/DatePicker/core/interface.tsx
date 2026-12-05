@@ -228,8 +228,9 @@ export interface SharedPanelProps<DateType extends object = any> {
 
   // Limitation
   disabledDate?: DisabledDate<DateType>;
-  generateConfig: GenerateConfig<DateType>;
+  fixedWeeks?: boolean;
 
+  generateConfig: GenerateConfig<DateType>;
   // Hover
   /** @private Only used for RangePicker passing. */
   hoverRangeValue: [start: DateType, end: DateType] | null;
@@ -237,15 +238,16 @@ export interface SharedPanelProps<DateType extends object = any> {
   hoverValue: DateType[] | null | undefined;
   // Date Library
   locale: Locale;
+
   maxDate?: DateType;
 
   minDate?: DateType;
 
   nextIcon?: React.ReactNode;
-
   onHover?: (value: DateType | null) => void;
   // Mode
   onModeChange: (mode: PanelMode, date?: DateType) => void;
+
   onPickerValueChange: (date: DateType) => void;
 
   /**
@@ -254,11 +256,11 @@ export interface SharedPanelProps<DateType extends object = any> {
    * Or toggle `values` in multiple mode.
    */
   onSelect: (date: DateType) => void;
-
   // Value
   pickerValue: DateType;
   // Style
   prefixCls: string;
+
   // Icons
   prevIcon?: React.ReactNode;
 
@@ -267,7 +269,6 @@ export interface SharedPanelProps<DateType extends object = any> {
    * Only used for `date` mode.
    */
   showTime?: SharedTimeProps<DateType> | null;
-
   // Week
   /**
    * Only used for `date` mode.
@@ -372,6 +373,12 @@ export interface SharedPickerProps<DateType extends object = any>
   disabledDate?: DisabledDate<DateType>;
 
   /**
+   * Always render six week rows so the date panel keeps one height across months; `false`
+   * renders only the weeks the month spans. Only work when picker is `date`
+   * @default true
+   */
+  fixedWeeks?: boolean;
+  /**
    * Config the input field parse and format.
    * When set `format.type`, it will force user input type with your input,
    * it's only support basic format mask: YYYY, MM, DD, HH, mm, ss, SSS.
@@ -387,15 +394,16 @@ export interface SharedPickerProps<DateType extends object = any>
   generateConfig: GenerateConfig<DateType>;
   getPopupContainer?: (node: HTMLElement) => HTMLElement;
   inlinePopup?: boolean;
+
   inputReadOnly?: boolean;
 
   /** @deprecated Please use `components.input` instead. */
   inputRender?: (props: React.InputHTMLAttributes<HTMLInputElement>) => React.ReactNode;
-
   // Config
   locale: Locale;
   /** Limit the selectable range. This will limit picker navigation also */
   maxDate?: DateType;
+
   /** Limit the selectable range. This will limit picker navigation also */
   minDate?: DateType;
 
@@ -408,12 +416,11 @@ export interface SharedPickerProps<DateType extends object = any>
    * `false` to trigger change on every time panel closed by the mode = picker.
    */
   needConfirm?: boolean;
-
   onBlur?: PickerFocusEventHandler;
   onClear?: VoidFunction;
+
   // Active
   onFocus?: PickerFocusEventHandler;
-
   /** `preventDefault` is deprecated which will remove from future version. */
   onKeyDown?: LegacyOnKeyDown;
   onOpenChange?: (open: boolean) => void;
@@ -422,6 +429,7 @@ export interface SharedPickerProps<DateType extends object = any>
   /** Default will always order of selection after submit */
   order?: boolean;
   panelRender?: (originPanel: React.ReactNode) => React.ReactNode;
+
   // Picker
   picker?: PickerMode;
 
@@ -448,7 +456,6 @@ export interface SharedPickerProps<DateType extends object = any>
   previewValue?: false | PreviewValueType;
 
   renderExtraFooter?: (mode: PanelMode) => React.ReactNode;
-
   rootClassName?: string;
   /**
    * When use `date` picker,

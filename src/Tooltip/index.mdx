@@ -10,7 +10,6 @@ import DemoGroup from './demos/group.tsx?demo';
 import DemoGroupShared from './demos/group-shared.tsx?demo';
 import DemoGroupRemoveTrigger from './demos/group-remove-trigger.tsx?demo';
 import DemoGroupChildrenPreserve from './demos/group-children-preserve.tsx?demo';
-import DemoA2ui from './demos/a2ui.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { tooltipClasses } from './stable';
 
@@ -42,9 +41,7 @@ When the active trigger becomes invalid the group hard-resets its popup. Sibling
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI standard tooltip](https://a2ui.open.bot/components/Tooltip): an inverted panel (the text colour as the fill, the page background as the text) with 4px 8px padding, a 6px radius and a soft shadow, at most 240px wide. Its text is 0.75 of the font size of the text around the trigger. It opens and closes without a delay unless `openDelay` / `closeDelay` say otherwise, and it renders standalone inside a `TooltipGroup`.
-
-<Demo of={DemoA2ui} layout="center" />
+For the A2UI look, see [A2UI Tooltip](/components/a2ui/tooltip).
 
 ## APIs
 

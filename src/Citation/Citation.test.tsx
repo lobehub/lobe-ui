@@ -15,7 +15,6 @@ describe('Citation', () => {
       />,
     );
     const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
     const marker = screen.getByRole('button', { name: 'Source 2' });
     expect(marker.textContent).toBe('2');
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -31,11 +30,11 @@ describe('Citation', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  test('a2ui variant: label marker, click toggles, unsafe urls get no link', () => {
+  test('label marker, click toggles, unsafe urls get no link', () => {
     const { container } = render(
-      <Citation label="iea.org" title="Renewables" url="javascript:alert(1)" variant="a2ui" />,
+      <Citation label="iea.org" title="Renewables" url="javascript:alert(1)" />,
     );
-    expect((container.firstElementChild as HTMLElement).dataset.variant).toBe('a2ui');
+    expect((container.firstElementChild as HTMLElement).dataset.open).toBeUndefined();
     const marker = screen.getByRole('button', { name: 'Source iea.org' });
     fireEvent.click(marker);
     expect(screen.getByRole('dialog')).toBeTruthy();

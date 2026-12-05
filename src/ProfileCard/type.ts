@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, Ref } from 'react';
+import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react';
 
 export interface ProfileStat {
   label: string;
@@ -26,8 +26,6 @@ export interface ProfileCardTexts {
   at?: string;
 }
 
-export type ProfileCardVariant = 'default' | 'a2ui';
-
 export interface ProfileCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Avatar image URL; the initials of `name` show while it loads or when it fails. */
   avatar?: string;
@@ -45,15 +43,11 @@ export interface ProfileCardProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   /** Up to four figures in a row, e.g. `{ label: 'Projects', value: '24' }`. */
   stats?: ProfileStat[];
   styles?: ProfileCardStyles;
+  /** Draws each tag instead of the built-in lobe-ui `Tag`. */
+  tagRender?: (tag: string) => ReactNode;
   tags?: string[];
   /** Overrides the built-in `profileCard.*` texts. */
   texts?: ProfileCardTexts;
-  /**
-   * `default`: a plain lobe-ui card (theme border and radius, body type, `Tag` chips).
-   * `a2ui`: the A2UI playground profile card (14px card, gradient banner, hairline chips and stats).
-   * @default 'default'
-   */
-  variant?: ProfileCardVariant;
   /** Shown without the protocol; opens in a new tab. */
   website?: string;
 }

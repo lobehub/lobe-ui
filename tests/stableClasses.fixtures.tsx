@@ -157,7 +157,18 @@ export const FIXTURES: Record<string, StableFixture> = {
   },
   DatePicker: {
     classes: datePickerClasses,
-    conditional: ['prefix', 'container', 'header', 'body', 'content', 'item', 'footer', 'popup'],
+    conditional: [
+      'field',
+      'label',
+      'prefix',
+      'container',
+      'header',
+      'body',
+      'content',
+      'item',
+      'footer',
+      'popup',
+    ],
     render: ({ className }) => <DatePicker className={className} />,
   },
   DateRangePicker: {
@@ -167,7 +178,18 @@ export const FIXTURES: Record<string, StableFixture> = {
   },
   DayjsDatePicker: {
     classes: datePickerClasses,
-    conditional: ['prefix', 'container', 'header', 'body', 'content', 'item', 'footer', 'popup'],
+    conditional: [
+      'field',
+      'label',
+      'prefix',
+      'container',
+      'header',
+      'body',
+      'content',
+      'item',
+      'footer',
+      'popup',
+    ],
     render: ({ className }) => <DayjsDatePicker className={className} />,
   },
   DayjsDateRangePicker: {
@@ -192,20 +214,27 @@ export const FIXTURES: Record<string, StableFixture> = {
   },
   RadioGroup: {
     classes: radioGroupClasses,
-    // a2ui-only parts (`variant="a2ui"`).
-    conditional: ['label', 'options', 'description'],
-    render: ({ className }) => <RadioGroup className={className} options={['a', 'b']} />,
+    render: ({ className }) => (
+      <RadioGroup
+        className={className}
+        label="Plan"
+        options={['a', { description: 'Second line', label: 'B', value: 'b' }]}
+      />
+    ),
   },
   Rate: {
     classes: rateClasses,
-    conditional: ['label', 'value', 'count'],
-    render: ({ className }) => <Rate className={className} defaultValue={2.5} />,
+    render: ({ className }) => (
+      <Rate showValue className={className} defaultValue={2.5} label="Rating" reviewCount={3} />
+    ),
   },
   Segmented: {
+    blockQuery: true,
     classes: segmentedClasses,
     render: ({ className }) => (
       <Segmented
         className={className}
+        label="Range"
         options={[
           { icon: <span />, label: 'A', value: 'a' },
           { label: 'B', value: 'b' },
@@ -216,6 +245,8 @@ export const FIXTURES: Record<string, StableFixture> = {
   Select: {
     classes: selectClasses,
     conditional: [
+      'field',
+      'label',
       'prefix',
       'search',
       'clear',
@@ -233,9 +264,9 @@ export const FIXTURES: Record<string, StableFixture> = {
   },
   Slider: {
     classes: sliderClasses,
-    // a2ui-only parts (`variant="a2ui"`).
-    conditional: ['header', 'label', 'value'],
-    render: ({ className }) => <Slider className={className} defaultValue={20} />,
+    render: ({ className }) => (
+      <Slider className={className} defaultValue={20} label="Volume" unit="%" />
+    ),
   },
   SliderWithInput: {
     classes: sliderWithInputClasses,
@@ -295,6 +326,7 @@ export const FIXTURES: Record<string, StableFixture> = {
   },
   Input: {
     classes: inputClasses,
+    conditional: ['field', 'label'],
     render: ({ className }) => (
       <Input allowClear className={className} defaultValue="a" prefix="P" suffix="S" />
     ),
@@ -317,6 +349,7 @@ export const FIXTURES: Record<string, StableFixture> = {
   },
   TextArea: {
     classes: textAreaClasses,
+    conditional: ['field', 'label'],
     render: ({ className }) => (
       <TextArea allowClear showCount className={className} defaultValue="a" />
     ),
@@ -402,11 +435,16 @@ export const FIXTURES: Record<string, StableFixture> = {
     ),
   },
   Switch: {
+    blockQuery: true,
     classes: switchClasses,
-    // The well row around a labelled switch is `variant="a2ui"` only.
-    conditional: ['field', 'label', 'description'],
     render: ({ className }) => (
-      <Switch checkedChildren="On" className={className} unCheckedChildren="Off" />
+      <Switch
+        checkedChildren="On"
+        className={className}
+        description="Second line"
+        label="Label"
+        unCheckedChildren="Off"
+      />
     ),
   },
 };
@@ -429,6 +467,7 @@ export const EXEMPT: Record<string, string> = {
   'AccordionRoot': 'atom of Accordion',
   'AccordionTrigger': 'atom of Accordion',
   'ConfigProvider': 'no DOM',
+  'a2ui/A2uiScope': 'no DOM',
   'I18nProvider': 'no DOM',
   'PreviewGroup': 'no DOM',
   'ContextMenuHost': 'no DOM',

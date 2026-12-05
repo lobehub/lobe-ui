@@ -50,8 +50,6 @@ export interface WeatherCardTexts {
   wind?: string;
 }
 
-export type WeatherCardVariant = 'default' | 'a2ui';
-
 export interface WeatherCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   classNames?: WeatherCardClassNames;
   /** Condition text, e.g. "Partly cloudy". Also picks the icon when `icon` is not set. */
@@ -60,6 +58,11 @@ export interface WeatherCardProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   daily?: WeatherDay[];
   /** Feels-like temperature. */
   feels?: number;
+  /**
+   * Shows a soft blurred glow in the colour of the condition behind the top-right corner.
+   * @default false
+   */
+  glow?: boolean;
   high?: number;
   /** Hourly forecast strip. */
   hourly?: WeatherHour[];
@@ -77,12 +80,6 @@ export interface WeatherCardProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   texts?: WeatherCardTexts;
   /** Temperature unit; also sets the wind unit (km/h or mph). @default 'C' */
   unit?: 'C' | 'F';
-  /**
-   * `default`: a plain lobe-ui card (theme border and radius, body type, filled wells).
-   * `a2ui`: the A2UI playground weather card (14px card, condition glow, hairline wells).
-   * @default 'default'
-   */
-  variant?: WeatherCardVariant;
   /** Wind speed, in km/h for `C` and mph for `F`. */
   wind?: number;
 }

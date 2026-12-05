@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const dashboardSurfaceClasses = stableClasses({
   block: 'dashboard-surface',
-  dataAttributes: ['bleed', 'linked', 'variant'],
+  dataAttributes: ['bleed', 'linked'],
   elements: [
     'header',
     'heading',

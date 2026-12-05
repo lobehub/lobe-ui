@@ -1,25 +1,22 @@
 ---
 title: WeatherCard
-description: Current weather with a condition icon, temperature, high and low, details, an hourly strip and a daily forecast, as a plain lobe-ui card or in the A2UI playground layout.
+description: Current weather with a condition icon, temperature, high and low, details, an hourly strip and a daily forecast.
 category: Data Display
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { weatherCardClasses } from './stable';
 
 ## Usage
 
-`WeatherCard` renders the values it is given and fetches nothing. The hero shows the location, the temperature, the condition and the high and low, with the condition icon on the right. Feels-like, humidity and wind sit in three small panels below; `hourly` adds a scrolling strip with the first hour highlighted and the chance of rain under each hour, and `daily` adds forecast rows whose bars place each day's low-to-high range on the week's scale. The default variant is a plain lobe-ui card with body-size type.
+`WeatherCard` renders the values it is given and fetches nothing. The hero shows the location, the temperature, the condition and the high and low, with the condition icon on the right. Feels-like, humidity and wind sit in three small panels below; `hourly` adds a scrolling strip with the first hour highlighted and the chance of rain under each hour, and `daily` adds forecast rows whose bars place each day's low-to-high range on the week's scale. `glow` adds a soft blurred glow in the condition's colour behind the top-right corner. The first hour carries `data-current`.
 
 <Demo of={Basic} layout="bare" />
 
 ## A2UI
 
-`variant="a2ui"` takes the layout of the [A2UI playground](https://a2ui.open.bot/components/WeatherCard) weather card: a 14px card with a soft glow in the condition's colour, compact type and hairline panels. Colours stay the lobe-ui theme's in both variants.
-
-<Demo of={A2ui} layout="bare" />
+For the A2UI look, see [A2UI WeatherCard](/components/a2ui/weather-card).
 
 ## APIs
 

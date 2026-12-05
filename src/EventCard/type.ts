@@ -25,11 +25,21 @@ export interface EventCardTexts {
   hostedBy?: string;
 }
 
-export type EventCardVariant = 'default' | 'a2ui';
+export interface EventCardAction {
+  /** `actionLabel`, or the `eventCard.rsvp` text. */
+  label: ReactNode;
+  /** `onAction`. */
+  onClick: MouseEventHandler<HTMLElement>;
+}
 
 export interface EventCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Text of the action button. @default 'RSVP' */
   actionLabel?: ReactNode;
+  /**
+   * Draws the action in place of the primary `Button`; add `eventCardClasses('action')` to keep
+   * the stable class name.
+   */
+  actionRender?: (action: EventCardAction) => ReactNode;
   /** Number of people going, in the footer. */
   attendees?: number;
   classNames?: EventCardClassNames;
@@ -48,17 +58,16 @@ export interface EventCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   onAction?: MouseEventHandler<HTMLElement>;
   ref?: Ref<HTMLDivElement>;
   styles?: EventCardStyles;
+  /**
+   * Draws one tag in place of the `Tag` chip; add `eventCardClasses('tag')` to keep the stable
+   * class name.
+   */
+  tagRender?: (tag: string, index: number) => ReactNode;
   tags?: string[];
   /** Overrides the built-in `eventCard.*` texts. */
   texts?: EventCardTexts;
   /** e.g. "6:30 PM to 9:00 PM". */
   time?: ReactNode;
   title: ReactNode;
-  /**
-   * `default`: a plain lobe-ui card (theme border and radius, body type, `Tag` chips, `Button`).
-   * `a2ui`: the A2UI playground event card (14px card, raised date block, hairline chips).
-   * @default 'default'
-   */
-  variant?: EventCardVariant;
   venue?: ReactNode;
 }

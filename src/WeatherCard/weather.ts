@@ -12,7 +12,7 @@ import {
 
 import type { WeatherIconKey } from './type';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/domain.tsx` (`weatherIcons`, `weatherKey`).
+// Adapted from CopilotKit (MIT), `renderers/domain.tsx` (`weatherIcons`, `weatherKey`).
 
 export const weatherIcons: Record<WeatherIconKey, LucideIcon> = {
   'cloud': Cloud,

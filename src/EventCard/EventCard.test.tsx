@@ -1,4 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { motion } from 'motion/react';
+
+import ConfigProvider from '@/ConfigProvider';
 
 import EventCard from './EventCard';
 
@@ -28,7 +31,11 @@ describe('EventCard', () => {
 
   test('shows the RSVP action when onAction is set', () => {
     const onAction = vi.fn();
-    render(<EventCard {...props} variant="a2ui" onAction={onAction} />);
+    render(
+      <ConfigProvider motion={motion}>
+        <EventCard {...props} onAction={onAction} />
+      </ConfigProvider>,
+    );
     fireEvent.click(screen.getByText('RSVP'));
     expect(onAction).toHaveBeenCalledTimes(1);
   });
@@ -39,13 +46,27 @@ describe('EventCard', () => {
     expect(screen.getByText('Next Friday')).toBeTruthy();
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
-    const { container, rerender } = render(<EventCard {...props} />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const defaultClass = root.className;
-    rerender(<EventCard {...props} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(root.className).not.toBe(defaultClass);
+  test('tagRender and actionRender draw the tags and the action', () => {
+    const onAction = vi.fn();
+    const { container } = render(
+      <EventCard
+        {...props}
+        tagRender={(tag, index) => <i data-testid="tag">{`${index}:${tag}`}</i>}
+        actionRender={({ label, onClick }) => (
+          <a data-testid="action" onClick={onClick}>
+            {label}
+          </a>
+        )}
+        onAction={onAction}
+      />,
+    );
+    expect(screen.getAllByTestId('tag').map((el) => el.textContent)).toEqual([
+      '0:In person',
+      '1:Free',
+    ]);
+    expect(container.querySelector('.lobe-tag')).toBeNull();
+    fireEvent.click(screen.getByTestId('action'));
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('action').textContent).toBe('RSVP');
   });
 });

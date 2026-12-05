@@ -104,6 +104,25 @@ describe('Avatar', () => {
     expect(screen.getByText('LO')).toBeTruthy();
   });
 
+  test('initials renders the first and last initial on a palette picked by the name', () => {
+    const { container, rerender } = renderWithProvider(
+      <Avatar fallbackVariant="initials" title="Maya Okafor" />,
+    );
+    const root = container.firstChild as HTMLElement;
+
+    expect(root.textContent).toBe('MO');
+    expect(container.querySelector('svg')).toBeNull();
+    expect(root.style.backgroundColor).toMatch(/^var\(--lobe-\w+-3\)$/);
+    expect(root.style.color).toMatch(/^var\(--lobe-\w+-11\)$/);
+
+    rerender(
+      <ConfigProvider motion={motion}>
+        <Avatar background="#123456" fallbackVariant="initials" title="Maya Okafor" />
+      </ConfigProvider>,
+    );
+    expect(root.style.backgroundColor).toBe('rgb(18, 52, 86)');
+  });
+
   test('treats a plain text avatar as a name and renders marble by default', () => {
     const { container } = renderWithProvider(<Avatar avatar="Lobe" />);
     const svg = container.querySelector<SVGElement>('svg.lobe-avatar__fallback');
@@ -387,6 +406,16 @@ describe('AvatarGroup', () => {
     const count = screen.getByText('+2').closest('.lobe-avatar-group__count') as HTMLElement;
 
     expect(count.getAttribute('title')).toBe('Sora, Maya');
+  });
+
+  test('label is shown after the stack', () => {
+    const { container } = renderWithProvider(
+      <AvatarGroup items={items} label="5 reviewers" max={2} />,
+    );
+    const label = screen.getByText('5 reviewers');
+
+    expect(label.className).toContain('lobe-avatar-group__label');
+    expect((container.firstChild as HTMLElement).lastElementChild).toBe(label);
   });
 
   test('reverses stacking order with zIndexReverse', () => {

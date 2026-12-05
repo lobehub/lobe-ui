@@ -1,71 +1,11 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/data.tsx` Agenda.
-// The `d*` entries restyle the same markup for `variant="default"`, the plain lobe-ui card.
+const fillBorder = `var(--lobe-fill-border, ${cssVar.colorFill})`;
+
+// Adapted from CopilotKit (MIT), `renderers/data.tsx` Agenda.
 export const styles = stylex.create({
-  dCard: {
-    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
-    borderRadius: cssVar.borderRadiusLG,
-    borderStyle: 'solid',
-    borderWidth: 1,
-    backgroundColor: cssVar.colorBgContainer,
-    color: cssVar.colorText,
-    fontFamily: cssVar.fontFamily,
-    fontSize: cssVar.fontSize,
-    lineHeight: cssVar.lineHeight,
-  },
-  dDay: {
-    paddingBlock: 16,
-    borderBlockStartColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
-  },
-  dDayNumber: {
-    fontSize: cssVar.fontSizeHeading3,
-    fontWeight: 500,
-    letterSpacing: 'normal',
-  },
-  dEmpty: {
-    color: cssVar.colorTextTertiary,
-    fontSize: cssVar.fontSize,
-  },
-  dEvent: {
-    borderRadius: cssVar.borderRadius,
-    paddingBlock: 8,
-    backgroundColor: cssVar.colorFillQuaternary,
-  },
-  dEventTitle: {
-    color: cssVar.colorText,
-    fontSize: cssVar.fontSize,
-  },
-  dHeader: {
-    borderBlockEndColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
-  },
-  dMeta: {
-    color: cssVar.colorTextDescription,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dMonth: {
-    color: cssVar.colorTextTertiary,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dTime: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSizeSM,
-    fontWeight: 400,
-  },
-  dTitle: {
-    color: cssVar.colorTextHeading,
-    fontSize: cssVar.fontSize,
-    fontWeight: 500,
-    letterSpacing: 'normal',
-  },
-  dWeekday: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSizeSM,
-    fontWeight: 400,
-  },
   body: {
     flex: '1',
     display: 'flex',
@@ -82,9 +22,9 @@ export const styles = stylex.create({
   },
   day: {
     gap: 16,
-    paddingBlock: 14,
+    paddingBlock: 16,
     paddingInline: 16,
-    borderBlockStartColor: a2ui.line,
+    borderBlockStartColor: fillBorder,
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: {
       'default': 1,
@@ -93,36 +33,38 @@ export const styles = stylex.create({
     display: 'flex',
     minInlineSize: 0,
   },
+  dayNumber: {
+    fontSize: cssVar.fontSizeHeading3,
+    fontVariantNumeric: 'tabular-nums',
+    fontWeight: 500,
+    letterSpacing: 'normal',
+    lineHeight: 1.25,
+  },
   days: {
     display: 'flex',
     flexDirection: 'column',
-  },
-  dayNumber: {
-    fontSize: 22,
-    fontVariantNumeric: 'tabular-nums',
-    fontWeight: 600,
-    letterSpacing: '-0.025em',
-    lineHeight: 1.25,
   },
   description: {
     overflow: 'hidden',
     WebkitBoxOrient: 'vertical',
     WebkitLineClamp: 2,
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextDescription,
     display: '-webkit-box',
-    fontSize: 11.5,
+    fontSize: cssVar.fontSizeSM,
     lineHeight: 1.375,
   },
   empty: {
     paddingBlock: 8,
-    color: a2ui.fgMuted,
-    fontSize: 12.5,
+    color: cssVar.colorTextTertiary,
+    fontSize: cssVar.fontSize,
   },
   event: {
+    borderRadius: cssVar.borderRadius,
     gap: 12,
     paddingBlock: 8,
     paddingInline: 12,
     alignItems: 'stretch',
+    backgroundColor: cssVar.colorFillQuaternary,
     display: 'flex',
     minInlineSize: 0,
   },
@@ -131,13 +73,6 @@ export const styles = stylex.create({
     flexShrink: 0,
     inlineSize: 2,
   },
-  eventTitle: {
-    overflow: 'hidden',
-    fontSize: 13,
-    fontWeight: 500,
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  },
   events: {
     flex: '1',
     gap: 6,
@@ -145,46 +80,74 @@ export const styles = stylex.create({
     flexDirection: 'column',
     minInlineSize: 0,
   },
+  eventTitle: {
+    overflow: 'hidden',
+    color: cssVar.colorText,
+    fontSize: cssVar.fontSize,
+    fontWeight: 500,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
   header: {
     paddingBlock: 12,
     paddingInline: 16,
-    borderBlockEndColor: a2ui.line,
+    borderBlockEndColor: fillBorder,
     borderBlockEndStyle: 'solid',
     borderBlockEndWidth: 1,
   },
   location: {
     gap: 4,
     alignItems: 'center',
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextDescription,
     display: 'flex',
-    fontSize: 11,
+    fontSize: cssVar.fontSizeSM,
     minInlineSize: 0,
   },
-  meta: {
+  month: {
+    color: cssVar.colorTextTertiary,
+    fontSize: cssVar.fontSizeSM,
+  },
+  root: {
+    borderColor: fillBorder,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
+    backgroundColor: cssVar.colorBgContainer,
+    color: cssVar.colorText,
+    display: 'flex',
+    flexDirection: 'column',
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
+    inlineSize: '100%',
+    lineHeight: cssVar.lineHeight,
+    minInlineSize: 0,
+  },
+  speaker: {
     overflow: 'hidden',
-    color: a2ui.fgMuted,
-    fontSize: 11.5,
+    color: cssVar.colorTextDescription,
+    fontSize: cssVar.fontSizeSM,
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
-  month: {
-    color: a2ui.fgMuted,
-    fontSize: 11,
-  },
-  root: {
-    display: 'flex',
-    flexDirection: 'column',
-    inlineSize: '100%',
-    minInlineSize: 0,
-  },
   time: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     flexShrink: 0,
-    fontSize: 11.5,
+    fontSize: cssVar.fontSizeSM,
     fontVariantNumeric: 'tabular-nums',
-    fontWeight: 500,
+    fontWeight: 400,
     inlineSize: 64,
     paddingBlockStart: 1,
+  },
+  title: {
+    margin: 0,
+    overflow: 'hidden',
+    color: cssVar.colorTextHeading,
+    fontSize: cssVar.fontSize,
+    fontWeight: 500,
+    letterSpacing: 'normal',
+    lineHeight: 1.5,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
   },
   truncate: {
     overflow: 'hidden',
@@ -193,7 +156,19 @@ export const styles = stylex.create({
     whiteSpace: 'nowrap',
   },
   weekday: {
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSizeSM,
+    fontWeight: 400,
     lineHeight: 1.25,
     textAlign: 'center',
   },
+});
+
+export const toneFillStyles = stylex.create({
+  accent: { backgroundColor: cssVar.colorPrimary },
+  default: { backgroundColor: cssVar.colorTextSecondary },
+  info: { backgroundColor: cssVar.colorInfo },
+  negative: { backgroundColor: cssVar.colorError },
+  positive: { backgroundColor: cssVar.colorSuccess },
+  warning: { backgroundColor: cssVar.colorWarning },
 });

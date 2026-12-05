@@ -4,19 +4,19 @@ import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import clsx from 'clsx';
 import { memo, useId, useMemo } from 'react';
 
-import { a2uiFieldStyles } from '@/internal/a2ui/standardField';
-import { a2uiStyles } from '@/internal/a2ui/styles';
+import { useSkin } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
 
-import { styles as a2uiRadioStyles } from './a2uiStyle';
+import { RadioItemContext } from './context';
 import Radio from './Radio';
 import { radioGroupClasses } from './stable';
-import { styles } from './style';
+import { optionVariantStyles, styles } from './style';
 import type { RadioGroupOption, RadioGroupProps } from './type';
 
-const RadioGroup = memo<RadioGroupProps>(
-  ({
+const RadioGroup = memo<RadioGroupProps>((rawProps) => {
+  const [props, skin] = useSkin('radioGroup', rawProps);
+  const {
     className,
     options,
     onChange,
@@ -27,96 +27,41 @@ const RadioGroup = memo<RadioGroupProps>(
     size,
     textProps,
     style,
-    variant = 'default',
     ...rest
-  }) => {
-    const labelId = useId();
-    const items = useMemo<RadioGroupOption[]>(
-      () =>
-        options.map((option) =>
-          typeof option === 'string' ? { label: option, value: option } : option,
-        ),
-      [options],
-    );
+  } = props;
+  const labelId = useId();
+  const items = useMemo<RadioGroupOption[]>(
+    () =>
+      options.map((option) =>
+        typeof option === 'string' ? { label: option, value: option } : option,
+      ),
+    [options],
+  );
+  const itemContext = useMemo(
+    () => ({ itemStyle: [optionVariantStyles[optionVariant], skin.item], optionVariant }),
+    [optionVariant, skin.item],
+  );
+  const hasLabel = label != null;
 
-    if (variant === 'a2ui') {
-      // Adapted from CopilotKit Gen UI 2.0 standard catalog (MIT): `RadioGroup`.
-      return (
-        <div
-          {...toDataAttributes({ horizontal, variant })}
-          {...styleProps(
-            [a2uiStyles.base, a2uiFieldStyles.base, a2uiRadioStyles.group],
-            clsx(radioGroupClasses(), className),
-            style,
-          )}
-        >
-          {label != null && (
-            <div
-              id={labelId}
-              {...styleProps(
-                [a2uiFieldStyles.label, a2uiRadioStyles.legend],
-                radioGroupClasses('label'),
-              )}
-            >
-              {label}
-            </div>
-          )}
-          <BaseRadioGroup
-            aria-labelledby={label == null ? undefined : labelId}
-            {...styleProps(
-              [
-                a2uiRadioStyles.options,
-                optionVariant === 'list' && a2uiRadioStyles.optionsList,
-                !horizontal && a2uiRadioStyles.optionsCol,
-              ],
-              radioGroupClasses('options'),
-              gap === undefined ? undefined : { gap },
-            )}
-            onValueChange={onChange}
-            {...rest}
-          >
-            {items.map((item) => (
-              <label
-                data-option-variant={optionVariant}
-                key={item.value}
-                {...styleProps(
-                  [
-                    a2uiRadioStyles.option,
-                    optionVariant === 'pills' && a2uiRadioStyles.optionPills,
-                    optionVariant === 'cards' && a2uiRadioStyles.optionCards,
-                  ],
-                  radioGroupClasses('item'),
-                )}
-              >
-                <Radio disabled={item.disabled} value={item.value} variant="a2ui" />
-                <span {...styleProps(a2uiRadioStyles.text)}>
-                  <span>{item.label}</span>
-                  {item.description != null && (
-                    <span
-                      {...styleProps(a2uiRadioStyles.description, radioGroupClasses('description'))}
-                    >
-                      {item.description}
-                    </span>
-                  )}
-                </span>
-              </label>
-            ))}
-          </BaseRadioGroup>
-        </div>
-      );
-    }
-
-    return (
-      <BaseRadioGroup
-        {...toDataAttributes({ horizontal })}
-        {...styleProps(
-          [styles.group, !horizontal && styles.groupVertical],
-          clsx(radioGroupClasses(), className),
-          { ...(gap !== undefined && { gap }), ...style },
-        )}
-        onValueChange={onChange}
-        {...rest}
-      >
+  const group = (
+    <BaseRadioGroup
+      aria-labelledby={hasLabel ? labelId : undefined}
+      {...(hasLabel ? undefined : toDataAttributes({ horizontal }))}
+      {...styleProps(
+        [
+          styles.group,
+          optionVariant !== 'list' && styles.groupCompact,
+          !horizontal && styles.groupVertical,
+          !hasLabel && skin.root,
+          skin.group,
+        ],
+        hasLabel ? radioGroupClasses('options') : clsx(radioGroupClasses(), className),
+        { ...(gap !== undefined && { gap }), ...(hasLabel ? undefined : style) },
+      )}
+      onValueChange={onChange}
+      {...rest}
+    >
+      <RadioItemContext value={itemContext}>
         {items.map((item) => (
           <Radio
             className={radioGroupClasses('item')}
@@ -126,13 +71,44 @@ const RadioGroup = memo<RadioGroupProps>(
             textProps={textProps}
             value={item.value}
           >
-            {item.label}
+            {item.description == null ? (
+              item.label
+            ) : (
+              <span {...styleProps(styles.text)}>
+                <span>{item.label}</span>
+                <span
+                  {...styleProps(
+                    [styles.description, skin.description],
+                    radioGroupClasses('description'),
+                  )}
+                >
+                  {item.description}
+                </span>
+              </span>
+            )}
           </Radio>
         ))}
-      </BaseRadioGroup>
-    );
-  },
-);
+      </RadioItemContext>
+    </BaseRadioGroup>
+  );
+
+  if (!hasLabel) return group;
+
+  return (
+    <div
+      {...toDataAttributes({ horizontal })}
+      {...styleProps([styles.field, skin.root], clsx(radioGroupClasses(), className), style)}
+    >
+      <div
+        id={labelId}
+        {...styleProps([styles.groupLabel, skin.label], radioGroupClasses('label'))}
+      >
+        {label}
+      </div>
+      {group}
+    </div>
+  );
+});
 
 RadioGroup.displayName = 'RadioGroup';
 

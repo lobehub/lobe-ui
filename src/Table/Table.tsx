@@ -20,8 +20,8 @@ import Block from '@/Block';
 import Empty from '@/Empty';
 import tableMessages from '@/i18n/resources/en/table';
 import { useTranslation } from '@/i18n/useTranslation';
-import { a2uiStyles } from '@/internal/a2ui/styles';
 import Spin from '@/Spin';
+import { useSkin } from '@/styles/skin';
 
 import Column from './Column';
 import ColumnGroup from './ColumnGroup';
@@ -29,13 +29,14 @@ import { PREFIX_CLS } from './constants';
 import { getStickyOffsets } from './engine/fixed';
 import type { TableInternalProps } from './internal';
 import { EXPAND_COLUMN } from './pipeline/columnUtils';
+import { searchRows } from './pipeline/searchRows';
 import {
   SELECTION_ALL,
   SELECTION_COLUMN,
   SELECTION_INVERT,
   SELECTION_NONE,
 } from './pipeline/selectionUtils';
-import { A2uiHeader, A2uiPager } from './render/A2uiChrome';
+import { CompactPager } from './render/CompactPager';
 import { HeaderContext, SelectionContext, TableViewContext } from './render/context';
 import FixedFrost from './render/FixedFrost';
 import TableLoadingSkeleton from './render/LoadingSkeleton';
@@ -43,49 +44,38 @@ import { renderPaginationBars } from './render/PaginationBar';
 import { TableSummary } from './render/Summary';
 import { resolveSticky, toTableRef } from './render/tableHelpers';
 import TableView from './render/TableView';
+import { TableTitleBar } from './render/TitleBar';
 import { useViewContexts } from './render/useViewContexts';
 import { useStableSemantic } from './semantic';
 import { TableStoreProvider } from './store/hooks';
-import { a2uiChrome, styles } from './style';
+import { chromeStyles, styles } from './style';
 import type { TableProps, TableRef } from './type';
 import { useTableController } from './useTableController';
 
 const EMPTY_ROWS: any[] = [];
 
-/** Every text / number value of a record, nested objects included (the a2ui search box). */
-const recordMatches = (value: unknown, query: string, depth = 0): boolean => {
-  if (value === null || value === undefined) return false;
-  if (typeof value === 'string' || typeof value === 'number')
-    return String(value).toLowerCase().includes(query);
-  if (depth < 3 && typeof value === 'object' && !isValidElement(value))
-    return Object.values(value).some((item) => recordMatches(item, query, depth + 1));
-  return false;
-};
-
 const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
-  const isA2ui = rawProps.variant === 'a2ui';
+  const [skinned, skin] = useSkin('table', rawProps);
   const [query, setQuery] = useState('');
-  const sourceRows = rawProps.dataSource ?? (EMPTY_ROWS as T[]);
-  const search = isA2ui && rawProps.searchable ? query.trim().toLowerCase() : '';
-  const props = useMemo<TableInternalProps<T>>(() => {
-    if (!isA2ui) return rawProps;
-    return {
-      ...rawProps,
-      dataSource: search
-        ? sourceRows.filter((record) => recordMatches(record, search))
-        : rawProps.dataSource,
-      // The playground's cells never wrap: wide tables scroll inside the card.
-      scroll: rawProps.scroll ?? { x: 'max-content' },
-    };
-  }, [isA2ui, rawProps, search, sourceRows]);
+  const sourceRows = (skinned.dataSource ?? EMPTY_ROWS) as T[];
+  const search = skinned.searchable ? query.trim().toLowerCase() : '';
+  const matchedRows = useMemo(
+    () => (search ? searchRows(sourceRows, search) : undefined),
+    [search, sourceRows],
+  );
+  const props = (
+    matchedRows ? { ...skinned, dataSource: matchedRows } : skinned
+  ) as TableInternalProps<T>;
   const {
     className,
     classNames,
+    emptyIcon = Inbox,
     footer,
     internalRef,
     loading = false,
     onScroll,
     pagination,
+    paginationVariant = 'default',
     ref,
     rootClassName,
     rowHoverable = true,
@@ -99,6 +89,7 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
     styles: customStyles,
     tableLayout,
     title,
+    titleBar = false,
     variant = 'borderless',
     virtual,
   } = props;
@@ -148,6 +139,7 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
   } = typeof loading === 'object' ? loading : { spinning: loading };
 
   const customEmpty = props.locale?.emptyText;
+  const emptyText = t(search ? 'table.noMatch' : 'table.emptyText');
   const emptyNode = isLoading ? (
     <TableLoadingSkeleton
       columns={controller.columns}
@@ -157,10 +149,10 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
       selectionColumn={Boolean(rowSelection)}
       size={size}
     />
-  ) : customEmpty === undefined && isA2ui ? (
-    <div {...stylex.props(a2uiChrome.empty)}>{t(search ? 'table.noMatch' : 'table.emptyText')}</div>
+  ) : customEmpty === undefined && emptyIcon === null ? (
+    <div {...stylex.props(chromeStyles.empty, skin.empty)}>{emptyText}</div>
   ) : customEmpty === undefined ? (
-    <Empty description={t('table.emptyText')} icon={Inbox} imageSize={40} />
+    <Empty description={emptyText} icon={emptyIcon} imageSize={40} />
   ) : typeof customEmpty === 'function' ? (
     customEmpty()
   ) : (
@@ -199,38 +191,43 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
     [controller.columnWidths, leafColumns],
   );
 
-  const pager = isA2ui
-    ? {
-        bottom:
-          state.config && sourceRows.length > state.page.pageSize ? (
-            <A2uiPager
-              nextLabel={t('table.nextPage')}
-              ofLabel={t('table.of')}
-              pageIndex={state.page.pageIndex}
-              pageSize={state.page.pageSize}
-              prevLabel={t('table.prevPage')}
-              total={state.total}
-              onChange={(pageIndex) =>
-                state.onPaginationChange({ pageIndex, pageSize: state.page.pageSize })
-              }
-            />
-          ) : null,
-        top: null,
-      }
-    : state.config
-      ? renderPaginationBars({
-          classNames: semanticClassNames.pagination,
-          config: state.config,
-          onChange: state.onPaginationChange,
-          page: state.page,
-          size: props.size,
-          styles: semanticStyles.pagination,
-          total: state.total,
-        })
-      : { bottom: null, top: null };
+  const pager =
+    paginationVariant === 'compact'
+      ? {
+          bottom:
+            state.config && sourceRows.length > state.page.pageSize ? (
+              <CompactPager
+                nextLabel={t('table.nextPage')}
+                ofLabel={t('table.of')}
+                pageIndex={state.page.pageIndex}
+                pageSize={state.page.pageSize}
+                prevLabel={t('table.prevPage')}
+                skin={skin}
+                total={state.total}
+                onChange={(pageIndex) =>
+                  state.onPaginationChange({ pageIndex, pageSize: state.page.pageSize })
+                }
+              />
+            ) : null,
+          top: null,
+        }
+      : state.config
+        ? renderPaginationBars({
+            classNames: semanticClassNames.pagination,
+            config: state.config,
+            onChange: state.onPaginationChange,
+            page: state.page,
+            size: props.size,
+            styles: semanticStyles.pagination,
+            total: state.total,
+          })
+        : { bottom: null, top: null };
 
   // The loading mask is a sibling of the table, so it needs the column count here to stack
   // above fixed cells (z-index up to 2 × columns).
+  const titleBarVisible = searchable || (titleBar && Boolean(title));
+  const tableSkin = stylex.props(skin.table);
+
   const rootStyle = {
     '--columns-count': leafColumns.length,
     ...semanticStyles.root,
@@ -246,25 +243,22 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
               ref={setRootRef}
               style={rootStyle}
               className={clsx(
-                stylex.props(
-                  styles.root,
-                  isA2ui && [a2uiStyles.base, a2uiStyles.card, a2uiChrome.card],
-                ).className,
+                stylex.props(styles.root, skin.root).className,
                 `${PREFIX_CLS}-wrapper`,
-                isA2ui && `${PREFIX_CLS}-wrapper-a2ui`,
                 rootClassName,
                 className,
                 semanticClassNames.root,
               )}
             >
               {pager.top}
-              {isA2ui && (title || searchable) && (
-                <A2uiHeader
+              {titleBarVisible && (
+                <TableTitleBar
                   count={sourceRows.length}
                   query={query}
                   rowsLabel={t('table.rows')}
                   searchLabel={t('table.searchRows')}
                   searchable={searchable}
+                  skin={skin}
                   title={title?.(rows)}
                   onSearch={(next) => {
                     setQuery(next);
@@ -277,12 +271,14 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                 className={
                   stylex.props(
                     styles.spinContainer,
-                    isA2ui && (title || searchable) && a2uiChrome.tableRuled,
+                    titleBarVisible && chromeStyles.frameRuled,
+                    skin.frame,
                   ).className
                 }
               >
                 <TableView<T>
                   bodyRef={controller.bodyRef}
+                  className={tableSkin.className}
                   colWidths={controller.columnWidths}
                   emptyNode={emptyNode}
                   fixFooter={fixFooter}
@@ -298,9 +294,10 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                   showHeader={showHeader}
                   size={size}
                   sticky={stickyConfig}
+                  style={tableSkin.style}
                   summaryNode={summaryNode}
                   tableLayout={mergedTableLayout}
-                  title={title && !isA2ui ? title(rows) : undefined}
+                  title={title && !titleBarVisible ? title(rows) : undefined}
                   variant={variant}
                   virtual={controller.virtualInput}
                   virtualScrollRef={controller.virtualScrollRef}

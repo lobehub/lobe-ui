@@ -15,6 +15,7 @@ import {
 import { menuStyles } from '@/DropdownMenu/sharedStyle';
 import Icon, { type IconProps } from '@/Icon';
 import { useMenuVirtualList, VirtualScrollArea } from '@/internal/virtual';
+import type { SkinStyle } from '@/styles/skin';
 import { styleProps } from '@/styles/stylex/props';
 
 import { isValueEmpty } from './helpers';
@@ -255,6 +256,7 @@ export function SelectSearchInput({
 
 interface SelectTriggerSuffixProps {
   classNames: SelectClassNames | undefined;
+  iconSkin?: SkinStyle;
   onClear: (event: MouseEvent) => void;
   showClear: boolean;
   suffixIconNode: ReactNode;
@@ -262,6 +264,7 @@ interface SelectTriggerSuffixProps {
 
 export function SelectTriggerSuffix({
   classNames,
+  iconSkin,
   onClear,
   showClear,
   suffixIconNode,
@@ -279,7 +282,7 @@ export function SelectTriggerSuffix({
       )}
       {suffixIconNode !== null && suffixIconNode !== undefined && (
         <BaseSelect.Icon
-          {...styleProps(styles.icon, clsx(selectClasses('icon'), classNames?.icon))}
+          {...styleProps([styles.icon, iconSkin], clsx(selectClasses('icon'), classNames?.icon))}
         >
           {suffixIconNode}
         </BaseSelect.Icon>

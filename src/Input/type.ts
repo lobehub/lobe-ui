@@ -7,7 +7,9 @@ export type InputVariant = 'filled' | 'outlined' | 'borderless';
 export type InputSize = 'small' | 'middle' | 'large';
 
 export interface InputClassNames {
+  field?: string;
   input?: string;
+  label?: string;
   prefix?: string;
   suffix?: string;
 }
@@ -31,7 +33,7 @@ export interface InputProps extends BaseInputProps {
    */
   classNames?: InputClassNames;
   /**
-   * Field label above the control, in the A2UI standard field look (`variant="a2ui"` only).
+   * Label above the control; it names the input, and the control and label sit in a `field` wrapper.
    */
   label?: ReactNode;
   onClear?: () => void;
@@ -64,10 +66,8 @@ export interface InputProps extends BaseInputProps {
   suffix?: ReactNode;
   /**
    * Visual variant, defaults to `filled` in dark mode and `outlined` in light mode.
-   * `a2ui`: the A2UI standard `TextField`, a 40px pill with 18px side padding in the surrounding
-   * font size, under an optional `label`.
    */
-  variant?: InputVariant | 'a2ui';
+  variant?: InputVariant;
 }
 
 export interface InputPasswordProps extends Omit<InputProps, 'type'> {
@@ -155,9 +155,9 @@ export interface TextAreaProps
    * Auto grow with content, optionally bounded by minRows/maxRows
    */
   autoSize?: TextAreaAutoSize;
-  classNames?: Pick<InputClassNames, 'input'>;
+  classNames?: Pick<InputClassNames, 'field' | 'input' | 'label'>;
   /**
-   * Field label above the control, in the A2UI standard field look (`variant="a2ui"` only).
+   * Label above the control; it names the textarea, and the control and label sit in a `field` wrapper.
    */
   label?: ReactNode;
   onClear?: () => void;
@@ -172,8 +172,6 @@ export interface TextAreaProps
   styles?: Pick<InputStyles, 'input'>;
   /**
    * Visual variant, defaults to `filled` in dark mode and `outlined` in light mode.
-   * `a2ui`: the A2UI standard `TextArea`, an 8px-radius box with 18px side padding in the
-   * surrounding font size (3 rows by default), under an optional `label`.
    */
-  variant?: InputVariant | 'a2ui';
+  variant?: InputVariant;
 }

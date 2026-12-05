@@ -7,6 +7,7 @@ import { ToggleGroup as BaseUIToggleGroup } from '@base-ui/react/toggle-group';
 import clsx from 'clsx';
 import { type ComponentProps, type CSSProperties, type FC, type ReactNode } from 'react';
 
+import type { SkinStyle } from '@/styles/skin';
 import { focusRing } from '@/styles/stylex/focusRing';
 import { styleProps } from '@/styles/stylex/props';
 import { toDataAttributes } from '@/utils/bem';
@@ -35,14 +36,17 @@ export type SegmentedRootProps<Value extends string = string> = Omit<
   variant?: SegmentedVariant;
 };
 
+type Skinned<P> = P & { xstyle?: SkinStyle };
+
 export const SegmentedRoot = <Value extends string = string>({
   block = false,
   className,
   glass = false,
   shadow = false,
   variant = 'filled',
+  xstyle,
   ...rest
-}: SegmentedRootProps<Value>) => {
+}: Skinned<SegmentedRootProps<Value>>) => {
   return (
     <BaseUIToggleGroup<Value>
       data-variant={variant}
@@ -56,6 +60,7 @@ export const SegmentedRoot = <Value extends string = string>({
             glass && styles.listGlass,
             shadow && styles.listShadow,
             listVariantStyles[variant],
+            xstyle,
           ],
           clsx(segmentedClasses(), className),
         ).className
@@ -80,13 +85,14 @@ export const SegmentedItem = <Value extends string = string>({
   block = false,
   className,
   size = 'middle',
+  xstyle,
   ...rest
-}: SegmentedItemProps<Value>) => {
+}: Skinned<SegmentedItemProps<Value>>) => {
   return (
     <BaseUIToggle<Value>
       className={
         styleProps(
-          [styles.item, focusRing.info, block && styles.itemBlock, itemSizeStyles[size]],
+          [styles.item, focusRing.info, block && styles.itemBlock, itemSizeStyles[size], xstyle],
           clsx(segmentedClasses('item'), className),
         ).className
       }
@@ -122,11 +128,15 @@ export interface SegmentedIndicatorProps {
   style?: CSSProperties;
 }
 
-export const SegmentedIndicator: FC<SegmentedIndicatorProps> = ({ className, style }) => (
+export const SegmentedIndicator: FC<Skinned<SegmentedIndicatorProps>> = ({
+  className,
+  style,
+  xstyle,
+}) => (
   <span
     aria-hidden
     {...styleProps(
-      styles.indicator,
+      [styles.indicator, xstyle],
       clsx('lobe-segmented-indicator', segmentedClasses('indicator'), className),
       style,
     )}

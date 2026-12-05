@@ -24,15 +24,12 @@ describe('MathFormula', () => {
     expect(container.querySelector('.katex-error')).not.toBeNull();
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
+  test('displayMargin={false} sets a block formula flush', () => {
     const value = String.raw`\sum_{i=1}^{n} x_i`;
     const { container, rerender } = render(<MathFormula block value={value} />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const defaultClass = root.className;
-    rerender(<MathFormula block value={value} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(root.className).not.toBe(defaultClass);
-    expect(root.querySelector<HTMLElement>('.katex-display')!.style.margin).toBe('0px');
+    const display = () => container.querySelector<HTMLElement>('.katex-display')!;
+    expect(display().style.margin).toBe('');
+    rerender(<MathFormula block displayMargin={false} value={value} />);
+    expect(display().style.margin).toBe('0px');
   });
 });

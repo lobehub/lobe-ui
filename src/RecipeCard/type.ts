@@ -1,5 +1,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react';
 
+import type { CheckboxProps } from '@/Checkbox';
+
 export interface RecipeCardClassNames {
   cover?: string;
   header?: string;
@@ -23,14 +25,36 @@ export interface RecipeCardTexts {
   steps?: string;
 }
 
-export type RecipeCardVariant = 'default' | 'a2ui';
+export interface RecipeCardChip {
+  /** Leading icon of a `meta` chip. */
+  icon?: ReactNode;
+  /** `meta`: time, servings or difficulty. `tag`: one of `tags`. */
+  kind: 'meta' | 'tag';
+  label: string;
+}
+
+export interface RecipeCardCheckboxInfo {
+  checked: boolean;
+  /** Index of the ingredient. */
+  index: number;
+}
 
 export interface RecipeCardProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'title' | 'defaultChecked'
 > {
+  /**
+   * Draws an ingredient's checkbox in place of `Checkbox`; `props` carries `checked`, `onChange`
+   * and the alignment style.
+   */
+  checkboxRender?: (props: CheckboxProps, info: RecipeCardCheckboxInfo) => ReactNode;
   /** Indexes of the ticked ingredients (controlled). */
   checked?: number[];
+  /**
+   * Draws a chip under the title in place of `Tag`; add `recipeCardClasses('chip')` (or `'tag'`)
+   * to keep the stable class name.
+   */
+  chipRender?: (chip: RecipeCardChip) => ReactNode;
   classNames?: RecipeCardClassNames;
   /** Indexes ticked at first (uncontrolled). */
   defaultChecked?: number[];
@@ -54,10 +78,4 @@ export interface RecipeCardProps extends Omit<
   /** e.g. "25 min". */
   time?: string;
   title: ReactNode;
-  /**
-   * `default`: a plain lobe-ui card (theme border and radius, body type, `Tag` chips, `Checkbox`).
-   * `a2ui`: the A2UI playground recipe card (14px card, faded cover, hairline chips, tinted steps).
-   * @default 'default'
-   */
-  variant?: RecipeCardVariant;
 }

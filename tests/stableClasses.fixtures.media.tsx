@@ -118,6 +118,7 @@ export const MEDIA_FIXTURES: Record<string, StableFixture> = {
     classes: weatherCardClasses,
     render: ({ className }) => (
       <WeatherCard
+        glow
         className={className}
         condition="Sunny"
         daily={[{ label: 'Today', max: 21, min: 12 }]}
@@ -127,7 +128,6 @@ export const MEDIA_FIXTURES: Record<string, StableFixture> = {
         location="San Francisco"
         low={12}
         temp={18}
-        variant="a2ui"
       />
     ),
   },

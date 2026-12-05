@@ -8,6 +8,8 @@ export const formKitClasses = stableClasses({
     ...formSharedElements,
     'field-required',
     'field-extra',
+    'submit-reset',
+    'submit-button',
     'list',
     'list-head',
     'list-title',

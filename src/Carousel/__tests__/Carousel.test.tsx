@@ -1,4 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { motion } from 'motion/react';
+
+import { MotionProvider } from '@/MotionProvider';
 
 import Carousel from '../Carousel';
 import type { CarouselRef } from '../type';
@@ -110,5 +113,56 @@ describe('Carousel', () => {
 
     rerender(<Carousel>{slides[0]}</Carousel>);
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  test('the scroll layout is a focusable row of every slide with arrows and no dots', () => {
+    const { container } = render(
+      <MotionProvider motion={motion}>
+        <Carousel aria-label="Highlights" layout="scroll">
+          {slides}
+        </Carousel>
+      </MotionProvider>,
+    );
+    const root = screen.getByRole('region', { name: 'Highlights' });
+    expect(root.dataset.layout).toBe('scroll');
+    const track = container.querySelector('.lobe-carousel__track') as HTMLElement;
+    expect(track.getAttribute('tabindex')).toBe('0');
+    expect(track.style.gap).toBe('8px');
+    expect(track.style.transform).toBe('');
+    expect(screen.getAllByRole('group').every((slide) => !slide.hasAttribute('inert'))).toBe(true);
+    expect(screen.getByRole('button', { name: 'Previous slide' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Next slide' })).toBeTruthy();
+    expect(container.querySelector('.lobe-carousel__dots')).toBeNull();
+  });
+
+  test('ref.goTo scrolls the scroll layout; arrows can be turned off', () => {
+    const ref: { current: CarouselRef | null } = { current: null };
+    render(
+      <Carousel arrows={false} layout="scroll" ref={ref}>
+        {slides}
+      </Carousel>,
+    );
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(() => act(() => ref.current!.goTo(1))).not.toThrow();
+  });
+
+  test('arrowRender draws the arrows and moves the carousel', () => {
+    render(
+      <Carousel
+        arrows
+        arrowRender={({ direction, disabled, onClick, ...rest }) => (
+          <button {...rest} data-disabled={disabled} type="button" onClick={onClick}>
+            {direction}
+          </button>
+        )}
+      >
+        {slides}
+      </Carousel>,
+    );
+    const nextButton = screen.getByRole('button', { name: 'Next slide' });
+    expect(nextButton.textContent).toBe('next');
+    expect(nextButton.className).toBe('lobe-carousel__next');
+    fireEvent.click(nextButton);
+    expect(activeSlide()).toBe(1);
   });
 });

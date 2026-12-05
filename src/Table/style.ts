@@ -1,6 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
 export const styles = stylex.create({
@@ -217,63 +216,43 @@ export const styles = stylex.create({
   },
 });
 
-// a2ui variant chrome: adapted from CopilotKit a2ui-playground (MIT), `DataTableView`.
-export const a2uiChrome = stylex.create({
-  card: {
-    overflow: 'hidden',
-    display: 'flex',
-    flexDirection: 'column',
-    minWidth: 0,
-    width: '100%',
-  },
+export const chromeStyles = stylex.create({
   count: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextDescription,
     fontSize: 11,
     fontVariantNumeric: 'tabular-nums',
     whiteSpace: 'nowrap',
   },
   empty: {
     paddingBlock: 0,
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextDescription,
     fontSize: 12.5,
     textAlign: 'center',
     height: 80,
   },
-  footer: {
-    gap: 12,
-    paddingBlock: 8,
-    paddingInline: 16,
-    alignItems: 'center',
-    borderBlockStartColor: a2ui.line,
+  frameRuled: {
+    borderBlockStartColor: cssVar.colorBorderSecondary,
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
-    display: 'flex',
-    justifyContent: 'space-between',
   },
-  footerText: {
-    color: a2ui.fgMuted,
-    fontSize: 11,
-    fontVariantNumeric: 'tabular-nums',
-  },
-  header: {
-    paddingInline: 16,
-    alignItems: 'center',
-    columnGap: 12,
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    paddingBlockEnd: 12,
-    paddingBlockStart: 14,
-    rowGap: 8,
-    minWidth: 0,
-  },
-  headerTitle: {
+  heading: {
     gap: 8,
     alignItems: 'baseline',
     display: 'flex',
     minWidth: 0,
   },
-  pageButton: {
+  pager: {
+    gap: 12,
+    paddingBlock: 8,
+    paddingInline: 16,
+    alignItems: 'center',
+    borderBlockStartColor: cssVar.colorBorderSecondary,
+    borderBlockStartStyle: 'solid',
+    borderBlockStartWidth: 1,
+    display: 'flex',
+    justifyContent: 'space-between',
+  },
+  pagerButton: {
     padding: 0,
     borderColor: 'transparent',
     borderRadius: 8,
@@ -283,9 +262,9 @@ export const a2uiChrome = stylex.create({
     alignItems: 'center',
     backgroundColor: {
       'default': 'transparent',
-      ':hover:not(:disabled)': a2ui.overlay6,
+      ':hover:not(:disabled)': cssVar.colorFillTertiary,
     },
-    boxShadow: { 'default': null, ':focus-visible': `0 0 0 3px ${a2ui.ring}` },
+    boxShadow: { 'default': null, ':focus-visible': `0 0 0 3px ${cssVar.colorPrimaryBorder}` },
     color: 'inherit',
     cursor: { 'default': 'pointer', ':disabled': 'default' },
     display: 'inline-flex',
@@ -296,17 +275,22 @@ export const a2uiChrome = stylex.create({
     height: 24,
     width: 24,
   },
-  pageIndex: {
-    color: a2ui.fgMuted,
+  pagerButtons: {
+    gap: 4,
+    alignItems: 'center',
+    display: 'flex',
+  },
+  pagerIndex: {
+    color: cssVar.colorTextDescription,
     fontSize: 11,
     fontVariantNumeric: 'tabular-nums',
     textAlign: 'center',
     minWidth: 48,
   },
-  pager: {
-    gap: 4,
-    alignItems: 'center',
-    display: 'flex',
+  pagerText: {
+    color: cssVar.colorTextDescription,
+    fontSize: 11,
+    fontVariantNumeric: 'tabular-nums',
   },
   search: {
     position: 'relative',
@@ -315,7 +299,7 @@ export const a2uiChrome = stylex.create({
     width: '100%',
   },
   searchIcon: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextDescription,
     insetInlineStart: 10,
     pointerEvents: 'none',
     position: 'absolute',
@@ -324,17 +308,17 @@ export const a2uiChrome = stylex.create({
   },
   searchInput: {
     'margin': 0,
-    'borderColor': { 'default': a2ui.input, ':focus-visible': a2ui.ring },
+    'borderColor': { 'default': cssVar.colorBorder, ':focus-visible': cssVar.colorPrimary },
     'borderRadius': 10,
     'borderStyle': 'solid',
     'borderWidth': 1,
     'outline': 'none',
     'paddingBlock': 4,
     'transition': 'border-color 150ms, box-shadow 150ms',
-    'backgroundColor': a2ui.inputBg,
-    'boxShadow': { 'default': null, ':focus-visible': `0 0 0 3px ${a2ui.ring}` },
+    'backgroundColor': cssVar.colorBgContainer,
+    'boxShadow': { 'default': null, ':focus-visible': `0 0 0 3px ${cssVar.colorPrimaryBorder}` },
     'boxSizing': 'border-box',
-    'color': a2ui.fg,
+    'color': cssVar.colorText,
     'fontFamily': 'inherit',
     'fontSize': 12.5,
     'lineHeight': 1.5,
@@ -342,15 +326,7 @@ export const a2uiChrome = stylex.create({
     'paddingInlineStart': 32,
     'height': 30,
     'width': '100%',
-    '::placeholder': { color: a2ui.fgMuted },
-  },
-  table: {
-    minWidth: 0,
-  },
-  tableRuled: {
-    borderBlockStartColor: a2ui.line,
-    borderBlockStartStyle: 'solid',
-    borderBlockStartWidth: 1,
+    '::placeholder': { color: cssVar.colorTextPlaceholder },
   },
   title: {
     margin: 0,
@@ -360,5 +336,17 @@ export const a2uiChrome = stylex.create({
     letterSpacing: '-0.025em',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
+  },
+  titleBar: {
+    paddingInline: 16,
+    alignItems: 'center',
+    columnGap: 12,
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    paddingBlockEnd: 12,
+    paddingBlockStart: 14,
+    rowGap: 8,
+    minWidth: 0,
   },
 });

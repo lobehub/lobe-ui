@@ -32,13 +32,16 @@ describe('ImageGrid', () => {
     expect(container.firstElementChild).toBeNull();
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
+  test('variant sets the variant of every image tile', () => {
     const { container, rerender } = render(<ImageGrid images={images} />);
     const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const caption = container.querySelector('.lobe-image-grid__caption')!.className;
-    rerender(<ImageGrid images={images} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(container.querySelector('.lobe-image-grid__caption')!.className).not.toBe(caption);
+    const tileVariants = () =>
+      [...container.querySelectorAll('.lobe-image-grid__item [data-variant]')].map(
+        (node) => (node as HTMLElement).dataset.variant,
+      );
+    expect(root.dataset.variant).toBe('filled');
+    expect(tileVariants()).toEqual(['filled', 'filled', 'filled']);
+    rerender(<ImageGrid images={images} variant="borderless" />);
+    expect(tileVariants()).toEqual(['borderless', 'borderless', 'borderless']);
   });
 });

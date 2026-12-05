@@ -34,6 +34,12 @@ export interface HighlighterProps extends Omit<FlexboxProps, 'children' | 'wrap'
     content?: string;
     header?: string;
   };
+  /**
+   * `fullFeatured`: show the expand / collapse toggle and fold the code on a header click; `false`
+   * keeps the code always shown.
+   * @default true
+   */
+  collapsible?: boolean;
   copyable?: boolean;
   defaultExpand?: boolean;
   /**
@@ -53,10 +59,8 @@ export interface HighlighterProps extends Omit<FlexboxProps, 'children' | 'wrap'
   };
   theme?: 'lobe-theme' | BundledHighlighterTheme;
   /**
-   * `a2ui`: the A2UI playground code block, a card with mac dots, the file name (or language) and
-   * a Copy button over the code, in the lobe-ui syntax colours.
    * @default 'filled'
    */
-  variant?: 'filled' | 'outlined' | 'borderless' | 'a2ui';
+  variant?: 'filled' | 'outlined' | 'borderless';
   wrap?: boolean;
 }

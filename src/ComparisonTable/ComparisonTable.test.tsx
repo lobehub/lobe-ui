@@ -65,24 +65,20 @@ describe('ComparisonTable', () => {
     expect(screen.getByText('Best value')).toBeTruthy();
   });
 
-  it('defaults to the lobe-ui variant and switches to a2ui', () => {
-    const { container, rerender } = render(
-      <ComparisonTable highlight={0} options={['Starter', 'Pro']} rows={rows} title="Plans" />,
-    );
-    const root = container.querySelector(`.${comparisonTableClasses()}`) as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const defaultClass = root.className;
-
-    rerender(
+  it('marks the highlighted column and takes a custom badge', () => {
+    const { container } = render(
       <ComparisonTable
-        highlight={0}
+        badgeRender={(label) => <em data-testid="badge">{label}</em>}
+        highlight={1}
         options={['Starter', 'Pro']}
         rows={rows}
         title="Plans"
-        variant="a2ui"
       />,
     );
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(root.className).not.toBe(defaultClass);
+    const marked = [...container.querySelectorAll('[data-highlighted]')];
+    expect(marked.map((el) => el.tagName)).toEqual(['TH', 'TD', 'TD', 'TD', 'TD']);
+    expect(marked[0].textContent).toBe('RecommendedPro');
+    expect(screen.getByTestId('badge').textContent).toBe('Recommended');
+    expect(container.querySelector('.lobe-tag')).toBeNull();
   });
 });

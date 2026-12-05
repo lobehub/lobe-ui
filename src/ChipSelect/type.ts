@@ -26,8 +26,6 @@ export interface ChipSelectTexts {
   selected?: string;
 }
 
-export type ChipSelectVariant = 'default' | 'a2ui';
-
 export interface ChipSelectProps {
   className?: string;
   classNames?: ChipSelectClassNames;
@@ -51,11 +49,4 @@ export interface ChipSelectProps {
   texts?: ChipSelectTexts;
   /** Picked values (controlled). */
   value?: string[];
-  /**
-   * `default`: lobe-ui chips (theme radius, body type, filled when picked).
-   * `a2ui`: the A2UI playground chips: 28px pills, 12.5px type, an accent wash and a check mark
-   * when picked.
-   * @default 'default'
-   */
-  variant?: ChipSelectVariant;
 }

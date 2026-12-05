@@ -2,7 +2,6 @@ import { stableClasses } from '@/utils/bem';
 
 export const recipeCardClasses = stableClasses({
   block: 'recipe-card',
-  dataAttributes: ['variant'],
   elements: [
     'cover',
     'header',

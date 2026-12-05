@@ -36,6 +36,7 @@ export default function DatePanel<DateType extends object = any>(props: DatePane
     onSelect,
     onHover,
     showWeek,
+    fixedWeeks = true,
   } = props;
 
   const panelPrefixCls = `${prefixCls}-${panelName}-panel`;
@@ -50,6 +51,14 @@ export default function DatePanel<DateType extends object = any>(props: DatePane
   const monthStartDate = generateConfig.setDate(pickerValue, 1);
   const baseDate = getWeekStartDate(locale.locale, generateConfig, monthStartDate);
   const month = generateConfig.getMonth(pickerValue);
+  const leadDays =
+    (generateConfig.getWeekDay(monthStartDate) - weekFirstDay + WEEK_DAY_COUNT) % WEEK_DAY_COUNT;
+  const rowNum = fixedWeeks
+    ? 6
+    : Math.ceil(
+        (leadDays + generateConfig.getDate(generateConfig.getEndDate(pickerValue))) /
+          WEEK_DAY_COUNT,
+      );
 
   // =========================== PrefixColumn ===========================
   const showPrefixColumn = showWeek === undefined ? isWeek : showWeek;
@@ -209,7 +218,7 @@ export default function DatePanel<DateType extends object = any>(props: DatePane
           colNum={WEEK_DAY_COUNT}
           getCellText={getCellText}
           prefixColumn={prefixColumn}
-          rowNum={6}
+          rowNum={rowNum}
           baseDate={baseDate}
           // Header
           headerCells={headerCells}

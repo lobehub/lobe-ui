@@ -1,5 +1,6 @@
 'use client';
 
+import * as stylex from '@stylexjs/stylex';
 import clsx from 'clsx';
 import {
   CalendarIcon,
@@ -16,7 +17,8 @@ import Button from '@/Button';
 import { useAppElement } from '@/ConfigProvider/AppElementContext';
 import { useFloatingLayer } from '@/hooks/useFloatingLayer';
 import Icon from '@/Icon';
-import { rootVariants } from '@/Input/style';
+import { inputRootStyles } from '@/Input/style';
+import type { SkinStyle } from '@/styles/skin';
 import { useThemeMode } from '@/styles/theme/scope';
 
 import type { PickerProps as RcPickerProps } from './core';
@@ -27,7 +29,7 @@ import {
   type FilledPickerStyles,
   mergePickerSemantic,
 } from './semantic';
-import type { datePickerClasses } from './stable';
+import type { dateRangePickerClasses } from './stable';
 import { PREFIX_CLS, ROOT_CLS } from './style';
 import type { DatePickerBaseProps, PickerClassNames, PickerStyles } from './type';
 
@@ -61,11 +63,11 @@ type SharedInput = Pick<
   | 'superPrevIcon'
 > & {
   classNames?: PickerClassNames;
-  /** The rc-picker variants; `a2ui` never reaches the shared hook. */
-  variant?: Exclude<DatePickerBaseProps<any>['variant'], 'a2ui'>;
+  variant?: DatePickerBaseProps<any>['variant'];
   generateConfig?: GenerateConfig<any>;
   semanticProps: object;
-  stable: typeof datePickerClasses;
+  skin?: Partial<Record<'root' | 'input' | 'popup', SkinStyle>>;
+  stable: (element?: Parameters<typeof dateRangePickerClasses>[0]) => string;
   styles?: PickerStyles;
 };
 
@@ -132,6 +134,7 @@ export const usePickerShared = ({
   semanticProps,
   shadow,
   size,
+  skin,
   stable,
   status,
   styles,
@@ -175,7 +178,7 @@ export const usePickerShared = ({
     },
     classNames: {
       ...semanticClassNames,
-      input: clsx(stable('input'), semanticClassNames.input),
+      input: clsx(stable('input'), stylex.props(skin?.input).className, semanticClassNames.input),
       popup: {
         ...semanticClassNames.popup,
         body: clsx(stable('body'), semanticClassNames.popup.body),
@@ -187,6 +190,7 @@ export const usePickerShared = ({
         root: clsx(
           isDarkMode && `${PREFIX_CLS}-dropdown-dark`,
           stable('popup'),
+          stylex.props(skin?.popup).className,
           semanticClassNames.popup.root,
         ),
       },
@@ -195,11 +199,14 @@ export const usePickerShared = ({
     },
     className: clsx(
       stable(),
-      rootVariants({
-        shadow,
-        size: size === 'medium' ? 'middle' : size,
-        variant: mergedVariant === 'underlined' ? 'borderless' : mergedVariant,
-      }),
+      stylex.props([
+        inputRootStyles({
+          shadow,
+          size: size === 'medium' ? 'middle' : size,
+          variant: mergedVariant === 'underlined' ? 'borderless' : mergedVariant,
+        }),
+        skin?.root,
+      ]).className,
       (size === 'small' || size === 'large') && `${PREFIX_CLS}-${size}`,
       status && `${PREFIX_CLS}-status-${status}`,
       `${PREFIX_CLS}-${mergedVariant}`,

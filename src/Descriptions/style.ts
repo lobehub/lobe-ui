@@ -27,6 +27,9 @@ export const styles = stylex.create({
     borderInlineEndStyle: 'solid',
     borderInlineEndWidth: 1,
   },
+  columns: (gridTemplateColumns: string) => ({
+    gridTemplateColumns,
+  }),
   content: {
     margin: 0,
     color: cssVar.colorText,
@@ -43,6 +46,13 @@ export const styles = stylex.create({
     justifyContent: 'space-between',
     marginBlockEnd: 8,
   },
+  hint: {
+    color: cssVar.colorTextDescription,
+    fontSize: 12,
+  },
+  item: {
+    display: 'contents',
+  },
   label: {
     color: cssVar.colorTextDescription,
     whiteSpace: 'nowrap',
@@ -55,6 +65,9 @@ export const styles = stylex.create({
     lineHeight: 1.5,
     rowGap: 6,
   },
+  placement: (gridColumn: string) => ({
+    gridColumn,
+  }),
   root: {
     minWidth: 0,
   },

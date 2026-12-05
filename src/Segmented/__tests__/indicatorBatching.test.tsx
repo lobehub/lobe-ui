@@ -193,26 +193,4 @@ describe('Segmented indicator measurement batching', () => {
 
     expect(group.style.getPropertyValue('--active-item-width')).toBe('72px');
   });
-
-  it('skips ResizeObserver and indicator CSS variables for variant="a2ui"', async () => {
-    let observerCount = 0;
-    class SpyResizeObserver {
-      constructor() {
-        observerCount += 1;
-      }
-      disconnect() {}
-      observe() {}
-      unobserve() {}
-    }
-    globalThis.ResizeObserver = SpyResizeObserver as unknown as typeof ResizeObserver;
-
-    const { container } = render(
-      <Segmented defaultValue="a" options={['a', 'b']} variant="a2ui" />,
-    );
-    await flushMicrotasks();
-
-    expect(observerCount).toBe(0);
-    const group = container.querySelector<HTMLElement>('[role="group"]')!;
-    expect(group.style.getPropertyValue('--active-item-left')).toBe('');
-  });
 });

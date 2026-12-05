@@ -57,6 +57,10 @@
       "types": "./es/chat/index.d.mts",
       "import": "./es/chat/index.mjs"
     },
+    "./a2ui": {
+      "types": "./es/a2ui/index.d.mts",
+      "import": "./es/a2ui/index.mjs"
+    },
     "./dashboard": {
       "types": "./es/dashboard/index.d.mts",
       "import": "./es/dashboard/index.mjs"

@@ -1,2 +1,2 @@
 export { default } from './Rate';
-export type { RateProps } from './type';
+export type { RateCharacterInfo, RateCharacterPart, RateProps } from './type';

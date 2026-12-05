@@ -1,25 +1,22 @@
 ---
 title: ProfileCard
-description: A person card with an avatar, name, role and company, location, bio, tags, stats and contact links, as a plain lobe-ui card or in the A2UI playground layout.
+description: A person card with an avatar, name, role and company, location, bio, tags, stats and contact links.
 category: Data Display
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { profileCardClasses } from './stable';
 
 ## Usage
 
-Use it for team members, speakers or candidates. The avatar overlaps a banner; the initials of `name` show while the image loads or when it fails. Up to four `stats` sit in one row, and `email`, `phone` and `website` become `mailto:`, `tel:` and new-tab links. The default variant is a plain lobe-ui card with body-size type and `Tag` chips.
+Use it for team members, speakers or candidates. The avatar overlaps a banner; the initials of `name` show while the image loads or when it fails. Up to four `stats` sit in one row, and `email`, `phone` and `website` become `mailto:`, `tel:` and new-tab links. Tags are lobe-ui `Tag`s; `tagRender` draws each one yourself.
 
 <Demo of={Basic} layout="bare" />
 
 ## A2UI
 
-`variant="a2ui"` takes the layout of the [A2UI playground](https://a2ui.open.bot/components/ProfileCard) profile card: a 14px card under a gradient banner, compact type, hairline chips and a ruled stats strip. Colours stay the lobe-ui theme's in both variants: the banner and the initials take the `purple` and `blue` preset palettes.
-
-<Demo of={A2ui} layout="bare" />
+For the A2UI look, see [A2UI ProfileCard](/components/a2ui/profile-card).
 
 ## APIs
 

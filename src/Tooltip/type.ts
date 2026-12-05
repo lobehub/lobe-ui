@@ -93,6 +93,12 @@ export interface TooltipProps {
 
   hotkeyProps?: Omit<HotkeyProps, 'keys'>;
   /**
+   * Size the text from the text around the trigger, which the portalled popup does not inherit.
+   * The measured size is also exposed to styles as `--lobe-tooltip-font-size`.
+   * @default false
+   */
+  inheritFontSize?: boolean;
+  /**
    * Delay (in seconds) before showing the tooltip on hover.
    * Kept compatible with Ant Design `Tooltip`.
    */
@@ -174,15 +180,6 @@ export interface TooltipProps {
    * Base UI Trigger 组件的 props
    */
   triggerProps?: TooltipTriggerComponentProps;
-
-  /**
-   * `default`: the lobe-ui tooltip.
-   * `a2ui`: the A2UI standard tooltip, an inverted panel with 4px 8px padding, 6px radius, a soft
-   * shadow and text at 0.75 of the font size around the trigger, at most 240px wide. It opens without a delay
-   * and always renders standalone (outside a `TooltipGroup`).
-   * @default 'default'
-   */
-  variant?: 'default' | 'a2ui';
 
   /**
    * z-index for tooltip floating root.

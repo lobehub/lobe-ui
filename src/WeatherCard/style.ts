@@ -1,12 +1,9 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/domain.tsx` WeatherCard.
-// The `d*` entries restyle the same markup for `variant="default"`, the plain lobe-ui card.
+// Layout adapted from CopilotKit (MIT), `renderers/domain.tsx` WeatherCard.
 
-/** Condition tints from the lobe-ui preset palettes (they follow light / dark). */
 const SUN = 'var(--lobe-gold-9)';
 const CLOUD = 'var(--lobe-color-text-tertiary)';
 const RAIN = 'var(--lobe-blue-9)';
@@ -38,7 +35,7 @@ export const glowStyles = stylex.create({
 export const styles = stylex.create({
   bar: {
     borderRadius: 999,
-    backgroundColor: a2ui.overlay7,
+    backgroundColor: cssVar.colorFillSecondary,
     blockSize: 5,
     position: 'relative',
   },
@@ -48,15 +45,26 @@ export const styles = stylex.create({
     backgroundImage: `linear-gradient(90deg, var(--lobe-blue-8), var(--lobe-lime-9) 55%, var(--lobe-gold-9))`,
     position: 'absolute',
   },
+  card: {
+    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
+    backgroundColor: cssVar.colorBgContainer,
+    color: cssVar.colorText,
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
+  },
   conditionText: {
-    fontSize: 14,
+    fontSize: cssVar.fontSizeLG,
     fontWeight: 500,
     marginBlockStart: 8,
   },
   daily: {
     paddingBlock: 8,
     paddingInline: 16,
-    borderBlockStartColor: a2ui.line,
+    borderBlockStartColor: cssVar.colorBorderSecondary,
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
     display: 'flex',
@@ -71,8 +79,8 @@ export const styles = stylex.create({
     gridTemplateColumns: '44px 22px 34px 32px minmax(0, 1fr) 32px',
   },
   dayLabel: {
-    fontSize: 13,
-    fontWeight: 500,
+    fontSize: cssVar.fontSize,
+    fontWeight: 400,
   },
   dayMax: {
     fontSize: 12.5,
@@ -80,7 +88,7 @@ export const styles = stylex.create({
     fontWeight: 500,
   },
   dayMin: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     fontSize: 12.5,
     fontVariantNumeric: 'tabular-nums',
     textAlign: 'end',
@@ -91,21 +99,23 @@ export const styles = stylex.create({
     fontVariantNumeric: 'tabular-nums',
   },
   detail: {
+    borderRadius: cssVar.borderRadius,
     gap: 8,
     paddingBlock: 8,
     paddingInline: 10,
     alignItems: 'center',
+    backgroundColor: cssVar.colorFillQuaternary,
     display: 'flex',
     minInlineSize: 0,
   },
   detailIcon: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     flexShrink: 0,
   },
   detailLabel: {
     overflow: 'hidden',
-    color: a2ui.fgMuted,
-    fontSize: 10.5,
+    color: cssVar.colorTextDescription,
+    fontSize: cssVar.fontSizeSM,
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
@@ -123,7 +133,7 @@ export const styles = stylex.create({
     minInlineSize: 0,
   },
   detailValue: {
-    fontSize: 13,
+    fontSize: cssVar.fontSize,
     fontVariantNumeric: 'tabular-nums',
     fontWeight: 500,
     whiteSpace: 'nowrap',
@@ -147,17 +157,13 @@ export const styles = stylex.create({
     justifyContent: 'space-between',
     position: 'relative',
   },
-  heroIcon: {
-    filter: `drop-shadow(0 6px 18px color-mix(in srgb, ${cssVar.colorText} 14%, transparent))`,
-    flexShrink: 0,
-  },
   heroText: {
     display: 'flex',
     flexDirection: 'column',
     minInlineSize: 0,
   },
   hour: {
-    borderRadius: 10,
+    borderRadius: cssVar.borderRadius,
     flex: '1',
     gap: 6,
     paddingBlock: 8,
@@ -167,21 +173,20 @@ export const styles = stylex.create({
     minInlineSize: 52,
   },
   hourCurrent: {
-    backgroundColor: a2ui.overlay4,
-    boxShadow: `0 0 0 1px ${a2ui.line}`,
+    backgroundColor: cssVar.colorFillTertiary,
   },
   hourLabel: {
-    color: a2ui.fgMuted,
-    fontSize: 11,
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSizeSM,
   },
   hourLabelCurrent: {
-    color: a2ui.fg,
+    color: cssVar.colorText,
     fontWeight: 500,
   },
   hourly: {
     paddingBlock: 12,
     paddingInline: 8,
-    borderBlockStartColor: a2ui.line,
+    borderBlockStartColor: cssVar.colorBorderSecondary,
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
     position: 'relative',
@@ -204,22 +209,25 @@ export const styles = stylex.create({
     overflowX: 'auto',
   },
   hourTemp: {
-    fontSize: 13,
+    fontSize: cssVar.fontSize,
     fontVariantNumeric: 'tabular-nums',
     fontWeight: 500,
   },
   location: {
     gap: 4,
     alignItems: 'center',
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     display: 'flex',
-    fontSize: 12.5,
-    fontWeight: 500,
+    fontSize: cssVar.fontSize,
+    fontWeight: 400,
     minInlineSize: 0,
   },
+  locationIcon: {
+    flexShrink: 0,
+  },
   range: {
-    color: a2ui.fgMuted,
-    fontSize: 12,
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSizeSM,
     fontVariantNumeric: 'tabular-nums',
     marginBlockStart: 2,
     whiteSpace: 'pre',
@@ -233,8 +241,8 @@ export const styles = stylex.create({
   temp: {
     fontSize: 56,
     fontVariantNumeric: 'tabular-nums',
-    fontWeight: 600,
-    letterSpacing: '-0.04em',
+    fontWeight: 500,
+    letterSpacing: '-0.02em',
     lineHeight: 0.95,
   },
   tempRow: {
@@ -242,56 +250,16 @@ export const styles = stylex.create({
     display: 'flex',
     marginBlockStart: 6,
   },
+  truncate: {
+    overflow: 'hidden',
+    minInlineSize: 0,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
   unit: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     fontSize: 20,
     fontWeight: 500,
     marginBlockStart: 6,
-  },
-
-  // variant="default": the plain lobe-ui card.
-  dBar: {
-    backgroundColor: cssVar.colorFillSecondary,
-  },
-  dCondition: {
-    fontSize: cssVar.fontSizeLG,
-  },
-  dDayLabel: {
-    fontSize: cssVar.fontSize,
-    fontWeight: 400,
-  },
-  dDetail: {
-    borderRadius: cssVar.borderRadius,
-    backgroundColor: cssVar.colorFillQuaternary,
-  },
-  dDetailLabel: {
-    color: cssVar.colorTextDescription,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dDetailValue: {
-    fontSize: cssVar.fontSize,
-  },
-  dHourCurrent: {
-    borderRadius: cssVar.borderRadius,
-    backgroundColor: cssVar.colorFillTertiary,
-    boxShadow: 'none',
-  },
-  dLine: {
-    borderBlockStartColor: cssVar.colorBorderSecondary,
-  },
-  dLocation: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSize,
-    fontWeight: 400,
-  },
-  dMuted: {
-    color: cssVar.colorTextSecondary,
-  },
-  dSmall: {
-    fontSize: cssVar.fontSizeSM,
-  },
-  dTemp: {
-    fontWeight: 500,
-    letterSpacing: '-0.02em',
   },
 });

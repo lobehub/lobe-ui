@@ -23,6 +23,8 @@ import {
   calculateEmojiSize,
   formatAvatarText,
   getAvatarFallbackSeed,
+  getAvatarInitials,
+  getAvatarInitialsTint,
   hasValidBackground,
   isDefaultAntAvatar,
 } from './utils';
@@ -94,8 +96,16 @@ export const AvatarImpl = memo<AvatarImplProps>(
     // Plain text avatars (a name, initials) are treated as a seed like `title`; only
     // `fallbackVariant="text"` renders them as uppercase text.
     const fallbackSeed = getAvatarFallbackSeed(avatar, title, alt);
+    const isInitials = fallbackVariant === 'initials';
     const showFallback =
-      fallbackVariant !== 'text' && !!fallbackSeed && !emoji && !showImage && !showElement;
+      fallbackVariant !== 'text' &&
+      !isInitials &&
+      !!fallbackSeed &&
+      !emoji &&
+      !showImage &&
+      !showElement;
+    const initialsName = isInitials ? text || title || alt || '' : undefined;
+    const showInitials = initialsName !== undefined && !emoji && !showImage && !showElement;
     const colors = fallbackColors?.length ? fallbackColors : AVATAR_FALLBACK_COLORS;
 
     const customAvatar = useMemo(
@@ -107,12 +117,15 @@ export const AvatarImpl = memo<AvatarImplProps>(
             type={animation ? 'anim' : '3d'}
             unoptimized={unoptimized}
           />
-        ) : (
+        ) : initialsName === undefined ? (
           formatAvatarText(text || title, sliceText)
+        ) : (
+          getAvatarInitials(initialsName)
         ),
       [
         animation,
         emoji,
+        initialsName,
         hasBackground,
         size,
         sliceText,
@@ -152,6 +165,7 @@ export const AvatarImpl = memo<AvatarImplProps>(
         }
         style={{
           ...(background && { backgroundColor: background, color: safeReadableColor(background) }),
+          ...(!background && showInitials && getAvatarInitialsTint(initialsName)),
           ...(customSize && {
             fontSize: size * (emoji ? 0.7 : 0.5),
             height: size,

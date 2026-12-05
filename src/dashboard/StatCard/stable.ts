@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const dashboardStatCardClasses = stableClasses({
   block: 'dashboard-stat-card',
-  dataAttributes: ['direction', 'tone', 'variant'],
+  dataAttributes: ['direction', 'tone'],
   elements: [
     'cell',
     'head',
@@ -13,6 +13,7 @@ export const dashboardStatCardClasses = stableClasses({
     'skeleton',
     'foot',
     'delta',
+    'delta-icon',
     'hint',
     'chart',
   ],

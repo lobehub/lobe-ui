@@ -14,8 +14,7 @@ export const listClasses = stableClasses({
     'divider',
     'glide',
     'marker',
-    'value',
+    'head',
     'children',
-    'button',
   ],
 });

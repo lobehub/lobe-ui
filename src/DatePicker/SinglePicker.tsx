@@ -2,17 +2,19 @@
 
 import clsx from 'clsx';
 import { X } from 'lucide-react';
+import { useId } from 'react';
 
 import Icon from '@/Icon';
+import FieldFrame from '@/internal/FieldFrame';
+import { useSkin } from '@/styles/skin';
 
-import A2uiDatePicker from './A2uiDatePicker';
 import RcPicker from './core';
 import type { GenerateConfig } from './core/generate';
 import type { PickerMode } from './core/interface';
 import { normalizeLegacyDateProps } from './legacyDate';
 import { usePickerLocale } from './locale';
 import { datePickerClasses } from './stable';
-import { PREFIX_CLS } from './style';
+import { fieldStyles, PREFIX_CLS } from './style';
 import type { GeneratedDatePicker, PickerProps, SinglePickerComponent } from './type';
 import { usePanelKeyboard } from './usePanelKeyboard';
 import { usePickerShared, withDefault } from './usePickerShared';
@@ -24,8 +26,16 @@ const generateSinglePicker = <DateType extends object>(
   generateConfig: GenerateConfig<DateType>,
 ) => {
   const getPicker = (presetPicker?: PickerMode, displayName = 'DatePicker') => {
-    const DefaultPicker = (rawProps: PickerProps<DateType, any>) => {
-      const props = normalizeLegacyDateProps(rawProps, generateConfig);
+    const Picker = (inputProps: PickerProps<DateType, any>) => {
+      const [skinnedProps, skin] = useSkin('datePicker', {
+        ...inputProps,
+        picker: presetPicker ?? inputProps.picker,
+      });
+      const props = normalizeLegacyDateProps(
+        skinnedProps as PickerProps<DateType, any>,
+        generateConfig,
+      );
+      const autoId = useId();
       const {
         allowClear,
         cellRender,
@@ -77,10 +87,10 @@ const generateSinglePicker = <DateType extends object>(
         superPrevIcon,
         value,
         variant,
-        // `label` is the a2ui field label; the default picker has none.
-        label: _label,
+        label,
         ...rest
       } = props;
+      const inputId = rest.id ?? (label == null ? undefined : autoId);
       const picker = presetPicker ?? pickerProp ?? 'date';
       const { locale, placeholder: defaultPlaceholder } = usePickerLocale(localeOverride);
       const keyboard = usePanelKeyboard({
@@ -129,13 +139,14 @@ const generateSinglePicker = <DateType extends object>(
         rootClassName: clsx(keyboard.scopeClassName, rootClassName),
         semanticProps: props,
         shadow,
+        skin,
         size,
         status,
         styles,
         suffixIcon,
         superNextIcon,
         superPrevIcon,
-        variant: variant as Exclude<typeof variant, 'a2ui'>,
+        variant,
       });
 
       const presetActive = usePresetActive(
@@ -144,18 +155,19 @@ const generateSinglePicker = <DateType extends object>(
         multiple ? undefined : defaultValue,
       );
 
-      return (
+      const node = (
         <RcPicker<DateType>
           {...rest}
           {...shared}
+          cellRender={keyboard.cellRender}
           presets={presetActive.presets as any}
           // No footer row by default: Today / Now only when asked for (showNow or the
           // deprecated showToday); showTime + needConfirm still shows OK.
-          cellRender={keyboard.cellRender}
           dateRender={dateRender}
           defaultPickerValue={defaultPickerValue as any}
           defaultValue={defaultValue ?? undefined}
           direction={direction}
+          id={inputId}
           locale={locale.lang}
           mode={mode as any}
           monthCellRender={monthCellRender}
@@ -190,34 +202,19 @@ const generateSinglePicker = <DateType extends object>(
           }}
         />
       );
-    };
-    // `variant="a2ui"` on a single-date picker: the A2UI playground trigger and calendar.
-    const Picker = (rawProps: PickerProps<DateType, any>) => {
-      const picker = presetPicker ?? rawProps.picker ?? 'date';
-      if (rawProps.variant !== 'a2ui' || picker !== 'date' || rawProps.multiple)
-        return <DefaultPicker {...rawProps} />;
-      const props = normalizeLegacyDateProps(rawProps, generateConfig);
+
+      if (label == null) return node;
       return (
-        <A2uiDatePicker<DateType>
-          className={clsx(props.className, props.rootClassName)}
-          defaultOpen={props.defaultOpen}
-          defaultValue={props.defaultValue as DateType | null | undefined}
-          disabled={props.disabled as boolean | undefined}
-          disabledDate={props.disabledDate as ((date: DateType) => boolean) | undefined}
-          generateConfig={generateConfig}
-          id={props.id}
-          label={props.label}
-          maxDate={props.maxDate}
-          minDate={props.minDate}
-          open={props.open}
-          placeholder={props.placeholder as string | undefined}
-          style={props.style}
-          value={props.value as DateType | null | undefined}
-          onOpenChange={props.onOpenChange}
-          onChange={
-            props.onChange as ((date: DateType | null, dateString: string) => void) | undefined
-          }
-        />
+        <FieldFrame
+          className={datePickerClasses('field')}
+          htmlFor={inputId}
+          label={label}
+          labelClassName={datePickerClasses('label')}
+          labelSkin={skin.label}
+          skin={[fieldStyles.field, skin.field]}
+        >
+          {node}
+        </FieldFrame>
       );
     };
     Picker.displayName = displayName;

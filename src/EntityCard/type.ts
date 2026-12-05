@@ -20,7 +20,17 @@ export interface EntityCardAction {
    * `solid` is the primary button, `soft` a filled one, `outline` a bordered one and `ghost` a
    * plain one. Without it, an action with `href` or a card `onAction` is `outline`, else `ghost`.
    */
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  variant?: EntityCardActionVariant;
+}
+
+export type EntityCardActionVariant = 'solid' | 'soft' | 'outline' | 'ghost';
+
+export interface EntityCardActionRenderInfo {
+  index: number;
+  /** Runs the action: its own `onClick`, else its `href`, else the card's `onAction`. */
+  onClick: (event: MouseEvent<HTMLElement>) => void;
+  /** The action's `variant`, or the one it falls back to. */
+  variant: EntityCardActionVariant;
 }
 
 export interface EntityCardClassNames {
@@ -39,13 +49,21 @@ export interface EntityCardStyles {
   title?: CSSProperties;
 }
 
-export type EntityCardVariant = 'default' | 'a2ui';
-
 export interface EntityCardProps {
+  /**
+   * Draws each action instead of the built-in lobe-ui `Button`. Call `info.onClick` from the
+   * node's click handler to run the action.
+   */
+  actionRender?: (action: EntityCardAction, info: EntityCardActionRenderInfo) => ReactNode;
   /** Up to three buttons under the content; more are dropped. */
   actions?: EntityCardAction[];
   /** A short status pill next to the subtitle, e.g. "In stock". */
   badge?: ReactNode | EntityCardBadge;
+  /**
+   * Draws a `{ label, color }` badge instead of the built-in lobe-ui `Tag`; `color` is resolved
+   * to `'default'` when unset. A node passed as `badge` is shown as it is.
+   */
+  badgeRender?: (badge: EntityCardBadge & { color: EntityCardBadgeColor }) => ReactNode;
   className?: string;
   classNames?: EntityCardClassNames;
   /** Up to three lines. */
@@ -83,13 +101,6 @@ export interface EntityCardProps {
   subtitle?: ReactNode;
   /** The name. */
   title: ReactNode;
-  /**
-   * `default`: a lobe-ui card (theme border and radius, body type, lobe-ui `Tag` and `Button`).
-   * `a2ui`: the A2UI playground entity card (CopilotKit standard catalog): 16px radius, compact
-   * type that follows the surrounding font size, pill buttons and text stars.
-   * @default 'default'
-   */
-  variant?: EntityCardVariant;
   /** Card width (number = px). Defaults to the full width of the container. */
   width?: number | string;
 }

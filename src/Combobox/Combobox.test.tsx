@@ -19,7 +19,7 @@ describe('Combobox', () => {
 
   test('shows the picked label, filters by search and picks with the keyboard', async () => {
     const onChange = vi.fn();
-    const { container } = render(
+    render(
       <Combobox
         defaultValue="Europe/London"
         label="Timezone"
@@ -27,7 +27,7 @@ describe('Combobox', () => {
         onChange={onChange}
       />,
     );
-    expect((container.firstElementChild as HTMLElement).dataset.variant).toBe('default');
+    expect(screen.getByText('Timezone').getAttribute('for')).toBe(screen.getByRole('combobox').id);
     expect(screen.getByRole('combobox').textContent).toBe('London');
     await openList();
     const search = await screen.findByPlaceholderText('Search');
@@ -43,16 +43,10 @@ describe('Combobox', () => {
     expect(screen.getByRole('combobox').textContent).toBe('Kolkata');
   });
 
-  test('a2ui variant: placeholder, empty text and a check on the picked option', async () => {
-    const { container } = render(
-      <Combobox
-        defaultValue="Europe/London"
-        options={options}
-        texts={{ empty: 'Nothing here' }}
-        variant="a2ui"
-      />,
+  test('empty text and a check on the picked option', async () => {
+    render(
+      <Combobox defaultValue="Europe/London" options={options} texts={{ empty: 'Nothing here' }} />,
     );
-    expect((container.firstElementChild as HTMLElement).dataset.variant).toBe('a2ui');
     await openList();
     const checked = document.querySelector('.lobe-combobox__item[data-checked]');
     expect(checked?.textContent).toBe('London');
@@ -63,5 +57,6 @@ describe('Combobox', () => {
   test('without a value shows the placeholder', () => {
     render(<Combobox options={options} placeholder="Search timezones" />);
     expect(screen.getByRole('combobox').textContent).toBe('Search timezones');
+    expect(screen.getByText('Search timezones').dataset.placeholder).toBe('');
   });
 });

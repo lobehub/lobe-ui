@@ -26,9 +26,7 @@ describe('RecipeCard', () => {
 
   test('ticks ingredients off and reports the indexes', () => {
     const onCheckedChange = vi.fn();
-    const { container } = render(
-      <RecipeCard {...props} variant="a2ui" onCheckedChange={onCheckedChange} />,
-    );
+    const { container } = render(<RecipeCard {...props} onCheckedChange={onCheckedChange} />);
     const boxes = container.querySelectorAll('[role="checkbox"]');
     fireEvent.click(boxes[2]);
     fireEvent.click(boxes[0]);
@@ -44,13 +42,44 @@ describe('RecipeCard', () => {
     expect(screen.getByText('1/3')).toBeTruthy();
   });
 
-  test('defaults to the lobe-ui variant and switches to a2ui', () => {
-    const { container, rerender } = render(<RecipeCard {...props} />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
-    const defaultClass = root.className;
-    rerender(<RecipeCard {...props} variant="a2ui" />);
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(root.className).not.toBe(defaultClass);
+  test('chipRender draws the meta chips and tags', () => {
+    const { container } = render(
+      <RecipeCard
+        {...props}
+        chipRender={({ kind, label }) => <i data-testid="chip">{`${kind}:${label}`}</i>}
+      />,
+    );
+    expect(screen.getAllByTestId('chip').map((el) => el.textContent)).toEqual([
+      'meta:25 min',
+      'meta:2 servings',
+      'meta:Easy',
+      'tag:Vegetarian',
+    ]);
+    expect(container.querySelector('.lobe-tag')).toBeNull();
+  });
+
+  test('checkboxRender draws each checkbox with its props', () => {
+    const onCheckedChange = vi.fn();
+    render(
+      <RecipeCard
+        {...props}
+        defaultChecked={[1]}
+        checkboxRender={(box, { checked, index }) => (
+          <button
+            data-checked={checked || undefined}
+            data-testid="box"
+            type="button"
+            onClick={() => box.onChange?.(!box.checked)}
+          >
+            {index}
+          </button>
+        )}
+        onCheckedChange={onCheckedChange}
+      />,
+    );
+    const boxes = screen.getAllByTestId('box');
+    expect(boxes.map((box) => box.hasAttribute('data-checked'))).toEqual([false, true, false]);
+    fireEvent.click(boxes[0]);
+    expect(onCheckedChange).toHaveBeenLastCalledWith([0, 1]);
   });
 });

@@ -1,0 +1,18 @@
+---
+title: Radio
+description: The A2UI look of Radio, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Entry
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+import DemoA2uiVariants from './demos/Variants.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, RadioGroup and Radio take the look of the A2UI playground's standard [RadioGroup](https://a2ui.open.bot/components/RadioGroup) (CopilotKit Gen UI 2.0): a muted `label` above the options, 20px radios that turn into a primary ring when chosen, and type that follows the surrounding font size.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+In any look, `label` names the group above its options, an option's `description` adds a muted second line, and `optionVariant` draws each option as a plain `list` row (the default), a bordered `pills` pill or a bordered `cards` card; the chosen pill or card takes a primary border. Options flow in a row unless `horizontal={false}`.
+
+<Demo of={DemoA2uiVariants} layout="bare" />
+
+See [Radio](/components/radio) for the component's API and its default look.

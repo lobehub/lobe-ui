@@ -1,0 +1,14 @@
+---
+title: StatCard
+description: The A2UI look of StatCard, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+importFrom: '@lobehub/ui/dashboard'
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, StatCard takes the look of the [A2UI playground](https://a2ui.open.bot/components/Stat) `Stat`: the label with a 24px icon tile (`mark`), a figure that scales with the card width, a delta with a trend arrow and `hint` as a muted caption. Without `direction` the delta's sign picks the arrow and colour (`-` is down); `valueTone` tints the figure and the icon tile.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [StatCard](/components/dashboard/stat-card) for the component's API and its default look.

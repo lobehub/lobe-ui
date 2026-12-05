@@ -1,17 +1,15 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { a2ui } from '@/internal/a2ui/tokens.stylex';
 import { cssVar } from '@/styles/stylex/cssVar.stylex';
 
-// Adapted from CopilotKit a2ui-playground (MIT), `renderers/domain.tsx` EventCard.
-// The `d*` entries restyle the same markup for `variant="default"`, the plain lobe-ui card.
+// Adapted from CopilotKit (MIT), `renderers/domain.tsx` EventCard.
 export const styles = stylex.create({
   attendees: {
     gap: 8,
     alignItems: 'center',
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     display: 'flex',
-    fontSize: 12,
+    fontSize: cssVar.fontSizeSM,
     fontVariantNumeric: 'tabular-nums',
   },
   body: {
@@ -29,27 +27,26 @@ export const styles = stylex.create({
   },
   cover: {
     overflow: 'hidden',
-    backgroundColor: a2ui.overlay2_5,
+    backgroundColor: cssVar.colorFillQuaternary,
     blockSize: 128,
     position: 'relative',
   },
   coverFade: {
     inset: 0,
-    backgroundImage: `linear-gradient(to top, ${a2ui.surface}, transparent 50%, transparent)`,
+    backgroundImage: `linear-gradient(to top, ${cssVar.colorBgElevated}, transparent 50%, transparent)`,
     position: 'absolute',
   },
   date: {
-    borderColor: a2ui.lineStrong,
-    borderRadius: 12,
+    borderColor: cssVar.colorBorderSecondary,
+    borderRadius: cssVar.borderRadius,
     borderStyle: 'solid',
     borderWidth: 1,
     overflow: 'hidden',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: a2ui.surface,
-    // The playground's surface-2: the card surface under a faint fill wash.
-    backgroundImage: `linear-gradient(${a2ui.overlay4}, ${a2ui.overlay4})`,
-    boxShadow: '0 6px 18px -6px var(--lobe-color-bg-mask)',
+    backgroundColor: cssVar.colorBgElevated,
+    backgroundImage: 'none',
+    boxShadow: cssVar.boxShadowTertiary,
     display: 'flex',
     flexDirection: 'column',
     flexShrink: 0,
@@ -66,15 +63,15 @@ export const styles = stylex.create({
   description: {
     marginBlock: 0,
     paddingInline: 16,
-    color: a2ui.fg80,
-    fontSize: 13,
-    lineHeight: 1.625,
+    color: cssVar.colorTextSecondary,
+    fontSize: cssVar.fontSize,
+    lineHeight: cssVar.lineHeight,
     paddingBlockEnd: 12,
   },
   dot: {
     borderRadius: 999,
     blockSize: 20,
-    boxShadow: `0 0 0 2px ${a2ui.surface}`,
+    boxShadow: `0 0 0 2px ${cssVar.colorBgElevated}`,
     inlineSize: 20,
     marginInlineStart: { 'default': -6, ':first-child': 0 },
   },
@@ -86,11 +83,17 @@ export const styles = stylex.create({
     paddingBlock: 12,
     paddingInline: 16,
     alignItems: 'center',
-    borderBlockStartColor: a2ui.line,
+    borderBlockStartColor: cssVar.colorBorderSecondary,
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
     display: 'flex',
     justifyContent: 'space-between',
+  },
+  img: {
+    blockSize: '100%',
+    display: 'block',
+    inlineSize: '100%',
+    objectFit: 'cover',
   },
   main: {
     flex: '1',
@@ -104,10 +107,10 @@ export const styles = stylex.create({
   },
   meta: {
     gap: 4,
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     display: 'flex',
     flexDirection: 'column',
-    fontSize: 12.5,
+    fontSize: cssVar.fontSize,
   },
   metaRow: {
     gap: 6,
@@ -117,72 +120,55 @@ export const styles = stylex.create({
   },
   month: {
     paddingBlock: 3,
-    backgroundColor: a2ui.accent,
-    color: a2ui.onSolid,
+    backgroundColor: cssVar.colorFillSecondary,
+    color: cssVar.colorText,
     fontSize: 11,
-    fontWeight: 600,
+    fontWeight: 500,
     inlineSize: '100%',
     lineHeight: 1.25,
     textAlign: 'center',
   },
   root: {
+    borderColor: `var(--lobe-fill-border, ${cssVar.colorFill})`,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
     overflow: 'hidden',
+    backgroundColor: cssVar.colorBgContainer,
+    color: cssVar.colorText,
+    fontFamily: cssVar.fontFamily,
+    fontSize: cssVar.fontSize,
     inlineSize: '100%',
+    lineHeight: cssVar.lineHeight,
     minInlineSize: 0,
   },
   tags: {
+    gap: 6,
     paddingInline: 16,
+    display: 'flex',
+    flexWrap: 'wrap',
     paddingBlockEnd: 14,
   },
   title: {
-    fontSize: 15,
+    color: cssVar.colorTextHeading,
+    fontSize: cssVar.fontSizeLG,
     fontWeight: 600,
-    letterSpacing: '-0.025em',
+    letterSpacing: 'normal',
     lineHeight: 1.375,
   },
+  truncate: {
+    overflow: 'hidden',
+    minInlineSize: 0,
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
   weekday: {
-    color: a2ui.fgMuted,
+    color: cssVar.colorTextSecondary,
     fontSize: 10,
     paddingBlockEnd: 6,
   },
-
-  // variant="default": the plain lobe-ui card.
-  dDate: {
-    borderColor: cssVar.colorBorderSecondary,
-    borderRadius: cssVar.borderRadius,
-    backgroundColor: cssVar.colorBgElevated,
-    backgroundImage: 'none',
-    boxShadow: cssVar.boxShadowTertiary,
-  },
-  dDescription: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSize,
-    lineHeight: cssVar.lineHeight,
-  },
-  dFooter: {
-    borderBlockStartColor: cssVar.colorBorderSecondary,
-  },
-  dMeta: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSize,
-  },
-  dMonth: {
-    backgroundColor: cssVar.colorFillSecondary,
-    color: cssVar.colorText,
-    fontWeight: 500,
-  },
-  dSmall: {
-    color: cssVar.colorTextSecondary,
-    fontSize: cssVar.fontSizeSM,
-  },
-  dTitle: {
-    color: cssVar.colorTextHeading,
-    fontSize: cssVar.fontSizeLG,
-    letterSpacing: 'normal',
-  },
 });
 
-/** Attendee dots: lobe-ui preset palettes in place of the playground's chart colours. */
 export const dotStyles = stylex.create({
   0: { backgroundImage: 'linear-gradient(135deg, var(--lobe-purple-9), var(--lobe-blue-9))' },
   1: { backgroundImage: 'linear-gradient(135deg, var(--lobe-blue-9), var(--lobe-green-9))' },

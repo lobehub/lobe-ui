@@ -6,8 +6,8 @@ import type { FormLayout, FormVariant } from '../Form/type';
 import type { ValidateOn } from './engine/types';
 import type { FieldValidate, StandardSchema } from './schema';
 
-/** Form look: the settings-form variants, or the A2UI standard form (`a2ui`). */
-export type FormKitVariant = FormVariant | 'a2ui';
+/** Form look: the settings-form variants, or a bare column of label-over-control fields (`plain`). */
+export type FormKitVariant = FormVariant | 'plain';
 
 type Depth = [never, 0, 1, 2, 3, 4, 5];
 
@@ -140,11 +140,10 @@ export interface FormProps<T extends FormValues = FormValues> extends Omit<
   style?: CSSProperties;
   styles?: { group?: CSSProperties; item?: CSSProperties };
   /**
-   * `borderless`, `filled` and `outlined` are the settings-form looks. `a2ui` is the A2UI
-   * playground's standard `Form`: fields stacked 16px apart, each label above its control, in
-   * the surrounding font size; groups render their fields without group chrome, and
-   * `Form.SubmitFooter` becomes a right-aligned row of pill buttons. Pair it with the controls'
-   * own `variant="a2ui"`.
+   * `borderless`, `filled` and `outlined` are the settings-form looks. `plain` is a bare column:
+   * fields stacked 16px apart, each label above its control, its note below; groups render their
+   * fields without group chrome, and `Form.SubmitFooter` becomes a row of reset and submit buttons
+   * at the end (one full-width submit with `enableReset={false}`).
    * @default 'borderless'
    */
   variant?: FormKitVariant;

@@ -1,0 +1,28 @@
+---
+title: List
+description: The A2UI look of List, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Navigation
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+import DemoA2uiRich from './demos/Rich.tsx?demo';
+import DemoA2uiPick from './demos/Pick.tsx?demo';
+import DemoA2uiMarker from './demos/Marker.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, List takes the look of the [A2UI playground](https://a2ui.open.bot/components/List) list (the CopilotKit standard `List` and `ListItem`): a content list rather than a menu. It defaults to `marker="bullet"`, `interactive="auto"` and `extraPlacement="label"`, and follows the font size of the text around it.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+Descriptions and values make key and value rows; `connector="solid"` joins the rows with a line.
+
+<Demo of={DemoA2uiRich} layout="bare" />
+
+With `onClick` (on the list or an item) or `href`, rows become pickable buttons or links, and the `value` becomes the payload of the pick instead of being shown.
+
+<Demo of={DemoA2uiPick} layout="bare" />
+
+A row's own `marker` replaces the bullet or number; `markerSize` (or the list's `maxMarkerSize`) sets the marker column width.
+
+<Demo of={DemoA2uiMarker} layout="bare" />
+
+See [List](/components/list) for the component's API and its default look.

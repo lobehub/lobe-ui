@@ -4,38 +4,25 @@ description: A card for one product, place, person or listing with an image, tit
 category: Data Display
 ---
 
-import A2ui from './demos/a2ui.tsx?demo';
-import A2uiHorizontal from './demos/a2uiHorizontal.tsx?demo';
-import A2uiImage from './demos/a2uiImage.tsx?demo';
 import Basic from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { entityCardClasses } from './stable';
 
 ## Usage
 
-The subtitle and badge sit above the title, then the rating, a description clamped to three lines, a meta line such as a price, and up to three actions. `layout="horizontal"` puts a square image on the left. With `href` or `onClick` the whole card is a link-like control; actions stop the click from reaching it. The default variant is a lobe-ui card with lobe-ui `Tag` and `Button`.
+The subtitle and badge sit above the title, then the rating, a description clamped to three lines, a meta line such as a price, and up to three actions. `layout="horizontal"` puts a square image on the left. With `href` or `onClick` the whole card is a link-like control; actions stop the click from reaching it. The badge is a lobe-ui `Tag` and the actions are lobe-ui `Button`s; `badgeRender` and `actionRender` draw them yourself.
 
 <Demo of={Basic} layout="bare" />
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/EntityCard) entity card (the CopilotKit standard `EntityCard`): a 16px card, compact type that follows the surrounding font size, a soft badge pill, text stars and pill buttons. Colours stay the lobe-ui theme's.
-
-<Demo of={A2ui} layout="bare" />
-
-With images and actions, side by side at a fixed `width`:
-
-<Demo of={A2uiImage} layout="bare" />
-
-`layout="horizontal"`, with and without an image:
-
-<Demo of={A2uiHorizontal} layout="bare" />
+For the A2UI look, see [A2UI EntityCard](/components/a2ui/entity-card).
 
 ## APIs
 
 <Api name="EntityCard" />
 
-An action's `variant` is `solid` (primary), `soft` (filled), `outline` or `ghost`; without one, an action with `href` (or any action when the card has `onAction`) is `outline`, else `ghost`. An action runs its own `onClick`, else opens its `href` in a new tab, else calls the card's `onAction`. `badge` takes `{ label, color }` (`default`, `secondary`, `success`, `danger`, `warning`, `info`, `discovery`) or any node.
+An action's `variant` is `solid` (primary), `soft` (filled), `outline` or `ghost`; without one, an action with `href` (or any action when the card has `onAction`) is `outline`, else `ghost`. An action runs its own `onClick`, else opens its `href` in a new tab, else calls the card's `onAction`. `actionRender(action, { index, onClick, variant })` replaces the built-in `Button`: call `onClick` from your node to run the action this way. `badgeRender(badge)` replaces the built-in `Tag` for a `{ label, color }` badge (`color` is resolved to `default` when unset); a node `badge` is shown as it is. `badge` takes `{ label, color }` (`default`, `secondary`, `success`, `danger`, `warning`, `info`, `discovery`) or any node.
 
 ## Styles
 

@@ -13,18 +13,21 @@ import type {
 } from 'react';
 
 import type { CheckboxProps } from '@/Checkbox/type';
+import type { EmptyProps } from '@/Empty/type';
 import type { PaginationProps, PaginationSemanticName } from '@/Pagination/type';
 import type { PopoverPlacement } from '@/Popover/type';
 import type { SpinProps } from '@/Spin/type';
 import type { TooltipProps } from '@/Tooltip/type';
 
-/** `null` (or `undefined`) means unsorted. */
-/**
- * `a2ui`: the A2UI playground data table, a card with a title / row count / search header,
- * hairline rows and a compact pager footer.
- */
-export type TableVariant = 'filled' | 'outlined' | 'borderless' | 'a2ui';
+export type TableVariant = 'filled' | 'outlined' | 'borderless';
 
+/**
+ * `default` renders the `Pagination` bar; `compact` a one-line footer with the row range and
+ * previous / next buttons around `page / pages`, hidden while every row fits on one page.
+ */
+export type TablePaginationVariant = 'default' | 'compact';
+
+/** `null` (or `undefined`) means unsorted. */
 export type SortOrder = 'ascend' | 'descend' | null;
 
 /** The third argument is the order being applied; return the ascending comparison either way. */
@@ -508,6 +511,12 @@ export interface TableProps<T> {
   columns?: TableColumnsType<T>;
   components?: TableComponents<T>;
   dataSource?: T[];
+  /**
+   * Icon of the built-in empty state; `null` shows the message alone as one line of muted text.
+   * Ignored when `locale.emptyText` is set.
+   * @default Inbox
+   */
+  emptyIcon?: EmptyProps['icon'] | null;
   /** Expandable rows (`expandedRowRender`) and tree data (`childrenColumnName`). */
   expandable?: TableExpandableConfig<T>;
   footer?: (currentPageData: readonly T[]) => ReactNode;
@@ -533,6 +542,8 @@ export interface TableProps<T> {
   onRow?: (record: T, index: number) => HTMLAttributes<HTMLTableRowElement>;
   onScroll?: UIEventHandler<HTMLDivElement>;
   pagination?: false | TablePaginationConfig;
+  /** How `pagination` is drawn, see `TablePaginationVariant`. @default 'default' */
+  paginationVariant?: TablePaginationVariant;
   ref?: Ref<HTMLDivElement> | Ref<TableRef>;
   /** Extra class on the root element, like `className`. */
   rootClassName?: string;
@@ -550,8 +561,8 @@ export interface TableProps<T> {
    */
   scroll?: { scrollToFirstRowOnChange?: boolean; x?: number | string | true; y?: number | string };
   /**
-   * Search box in the card header that filters rows by any of their text or number values
-   * (case-insensitive). Only the `a2ui` variant renders it.
+   * Search box in a bar above the table that filters rows by any of their text or number
+   * values (case-insensitive). It shows the title bar even without `titleBar`.
    * @default false
    */
   searchable?: boolean;
@@ -574,10 +585,14 @@ export interface TableProps<T> {
   tableLayout?: 'auto' | 'fixed';
   title?: (currentPageData: readonly T[]) => ReactNode;
   /**
+   * Draw `title` in a bar above the table, next to the total row count (and the
+   * `searchable` box), instead of inside the table.
+   * @default false
+   */
+  titleBar?: boolean;
+  /**
    * Visual style: `borderless` (default) has no cell grid; `outlined` draws cell borders
-   * like antd `bordered`; `filled` uses a fill background without the grid; `a2ui` is the A2UI
-   * playground data table card (title, row count and `searchable` box in its header, a compact
-   * pager footer, and a horizontal scroll that fades the hidden edge).
+   * like antd `bordered`; `filled` uses a fill background without the grid.
    */
   variant?: TableVariant;
   /** Virtual scrolling; needs numeric `scroll.y`, and numeric `scroll.x` with fixed columns. */

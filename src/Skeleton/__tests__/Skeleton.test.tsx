@@ -30,6 +30,39 @@ describe('Skeleton', () => {
     expect(block().style.height).toBe('20px');
   });
 
+  test('type="text" draws lines, the last at 60%', () => {
+    const { container } = render(<Skeleton lines={4} type="text" />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.dataset.type).toBe('text');
+    expect(root.getAttribute('aria-hidden')).toBe('true');
+    const lines = [...root.querySelectorAll<HTMLElement>('.lobe-skeleton__line')];
+    expect(lines).toHaveLength(4);
+    expect(lines.at(-1)!.style.width).toBe('60%');
+    expect(lines[0].style.width).toBe('100%');
+  });
+
+  test('type="card" draws an avatar and three lines', () => {
+    const { container } = render(<Skeleton type="card" />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.dataset.type).toBe('card');
+    expect(root.querySelectorAll('.lobe-skeleton__avatar')).toHaveLength(1);
+    expect(root.querySelectorAll('.lobe-skeleton__body .lobe-skeleton__line')).toHaveLength(3);
+  });
+
+  test('type="chart" draws seven bars sized in percent', () => {
+    const { container } = render(<Skeleton type="chart" />);
+    const bars = container.querySelectorAll<HTMLElement>('.lobe-skeleton__bar');
+    expect(bars).toHaveLength(7);
+    expect(bars[0].style.height).toBe('40%');
+  });
+
+  test('a block has no parts and no type attribute', () => {
+    const { container } = render(<Skeleton height={16} />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.dataset.type).toBeUndefined();
+    expect(root.children).toHaveLength(0);
+  });
+
   test('animated picks fade by default, sweep on request and nothing when false', () => {
     const cls = (node: HTMLElement) => node.className;
     const { container, rerender } = render(<Skeleton animated={false} />);

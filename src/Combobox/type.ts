@@ -34,8 +34,6 @@ export interface ComboboxTexts {
   search?: string;
 }
 
-export type ComboboxVariant = 'default' | 'a2ui';
-
 export interface ComboboxProps {
   className?: string;
   classNames?: ComboboxClassNames;
@@ -63,11 +61,4 @@ export interface ComboboxProps {
   texts?: ComboboxTexts;
   /** Picked value (controlled). */
   value?: string;
-  /**
-   * `default`: a lobe-ui select-like trigger and popup list.
-   * `a2ui`: the A2UI playground combobox: a 34px outline trigger with an up-down chevron and a
-   * command list (search field, 13px items, a check on the picked one) in a 10px popover.
-   * @default 'default'
-   */
-  variant?: ComboboxVariant;
 }

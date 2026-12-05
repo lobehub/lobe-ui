@@ -4,7 +4,6 @@ description: Star rating that displays any fractional score read-only, or lets u
 category: Data Entry
 ---
 
-import DemoA2ui from './demos/a2ui.tsx?demo';
 import DemoIndex from './demos/index.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
 import { rateClasses } from './stable';
@@ -15,9 +14,7 @@ import { rateClasses } from './stable';
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/Rating) rating: a read-only row of 16px stars, the value to one decimal and an optional `reviewCount`, under an optional `label`.
-
-<Demo of={DemoA2ui} layout="bare" />
+For the A2UI look, see [A2UI Rate](/components/a2ui/rate).
 
 ## APIs
 
@@ -28,7 +25,7 @@ import { rateClasses } from './stable';
 ### Migrating from antd Rate
 
 - Display-only `disabled` → `readOnly`; `disabled` now dims the control.
-- `character` takes a node only; `allowClear`, `tooltips`, `keyboard` and `autoFocus` are not supported.
+- `character` takes a node or a function of `{ index, part }`; `allowClear`, `tooltips`, `keyboard` and `autoFocus` are not supported.
 - Size and colours are props (`size`, `color`) instead of `ConfigProvider` theme tokens.
 
 ## Styles

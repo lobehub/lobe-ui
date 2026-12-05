@@ -8,6 +8,7 @@ import { EXEMPT, FIXTURES, type StableFixture } from './stableClasses.fixtures';
 
 const ENTRIES: Record<string, () => Promise<Record<string, unknown>>> = {
   '': () => import('@/index'),
+  'a2ui': () => import('@/a2ui'),
   'awesome': () => import('@/awesome'),
   'brand': () => import('@/brand'),
   'chat': () => import('@/chat'),

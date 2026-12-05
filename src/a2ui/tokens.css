@@ -1,0 +1,27 @@
+/* Card geometry and shadows adapted from CopilotKit a2ui-playground (MIT), `.a2-card`. */
+:root,
+[data-theme='light'] {
+  --lobe-a2ui-floor: color-mix(in srgb, var(--lobe-color-text) 2.5%, transparent);
+  --lobe-a2ui-input-bg: var(--lobe-color-bg-container);
+  --lobe-a2ui-surface: var(--lobe-color-bg-container);
+  --lobe-a2ui-surface-2: var(--lobe-color-bg-elevated);
+  --lobe-a2ui-card-shadow: 0 1px 2px color-mix(in srgb, var(--lobe-color-text) 6%, transparent), 0 1px 3px color-mix(in srgb, var(--lobe-color-text) 4%, transparent);
+  --lobe-a2ui-card-sheen: transparent;
+  --lobe-a2ui-radius: 14px;
+  --lobe-a2ui-shadow-md: 0 4px 12px color-mix(in srgb, var(--lobe-color-text) 8%, transparent);
+  --lobe-a2ui-shadow-sm: 0 1px 3px color-mix(in srgb, var(--lobe-color-text) 12%, transparent);
+  --lobe-a2ui-shadow-xs: 0 1px 2px color-mix(in srgb, var(--lobe-color-text) 12%, transparent);
+}
+
+[data-theme='dark'] {
+  --lobe-a2ui-floor: color-mix(in srgb, var(--lobe-color-text) 2.5%, var(--lobe-color-bg-container));
+  --lobe-a2ui-input-bg: color-mix(in srgb, var(--lobe-color-text) 3%, transparent);
+  --lobe-a2ui-surface: var(--lobe-color-bg-elevated);
+  --lobe-a2ui-surface-2: color-mix(in srgb, var(--lobe-color-text) 6%, var(--lobe-color-bg-elevated));
+  --lobe-a2ui-card-shadow: inset 0 1px 0 color-mix(in srgb, var(--lobe-color-text) 4%, transparent), 0 1px 2px color-mix(in srgb, var(--lobe-color-bg-layout) 30%, transparent);
+  --lobe-a2ui-card-sheen: color-mix(in srgb, var(--lobe-color-text) 2.2%, transparent);
+  --lobe-a2ui-radius: 14px;
+  --lobe-a2ui-shadow-md: 0 4px 12px color-mix(in srgb, var(--lobe-color-bg-layout) 40%, transparent);
+  --lobe-a2ui-shadow-sm: 0 1px 3px color-mix(in srgb, var(--lobe-color-bg-layout) 50%, transparent);
+  --lobe-a2ui-shadow-xs: 0 1px 2px color-mix(in srgb, var(--lobe-color-bg-layout) 50%, transparent);
+}

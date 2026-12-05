@@ -18,7 +18,6 @@ describe('EntityCard', () => {
   test('renders every part in the default variant', () => {
     const { container } = render(<EntityCard {...props} image="https://example.com/a.png" />);
     const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('default');
     expect(screen.getByText('Trailhead Daypack 22L')).toBeTruthy();
     expect(screen.getByText('In stock')).toBeTruthy();
     expect(screen.getByRole('img', { name: '4.6 out of 5' })).toBeTruthy();
@@ -28,12 +27,17 @@ describe('EntityCard', () => {
     expect(root.getAttribute('role')).toBeNull();
   });
 
-  test('a2ui variant: badge tone, text stars and at most three pill actions', () => {
+  test('badgeRender and actionRender draw the badge and at most three actions', () => {
     const onAction = vi.fn();
     const { container } = render(
       <EntityCard
         {...props}
-        variant="a2ui"
+        badgeRender={({ color, label }) => <i data-color={color}>{label}</i>}
+        actionRender={(action, { onClick, variant }) => (
+          <button className="custom-action" data-kind={variant} type="button" onClick={onClick}>
+            {action.label}
+          </button>
+        )}
         actions={[
           { label: 'One', variant: 'solid' },
           { label: 'Two' },
@@ -43,20 +47,30 @@ describe('EntityCard', () => {
         onAction={onAction}
       />,
     );
-    const root = container.firstElementChild as HTMLElement;
-    expect(root.dataset.variant).toBe('a2ui');
-    expect(screen.getByText('In stock').dataset.tone).toBe('success');
+    expect((screen.getByText('In stock') as HTMLElement).dataset.color).toBe('success');
     expect(container.querySelectorAll('.lobe-entity-card__stars svg[data-filled]')).toHaveLength(5);
-    const buttons = container.querySelectorAll('.lobe-entity-card__action');
-    expect(buttons).toHaveLength(3);
+    const buttons = container.querySelectorAll<HTMLElement>('.custom-action');
+    expect([...buttons].map((b) => b.dataset.kind)).toEqual(['solid', 'outline', 'outline']);
+    expect(container.querySelectorAll('.lobe-entity-card__action')).toHaveLength(0);
     fireEvent.click(buttons[1]);
     expect(onAction).toHaveBeenCalledWith(expect.objectContaining({ label: 'Two' }), 1);
+  });
+
+  test('badgeRender gets the default colour and leaves a node badge alone', () => {
+    const badgeRender = vi.fn(({ label }) => <i>{label}</i>);
+    const { rerender } = render(
+      <EntityCard badge={{ label: 'New' }} badgeRender={badgeRender} title="A" />,
+    );
+    expect(badgeRender).toHaveBeenCalledWith({ color: 'default', label: 'New' });
+    rerender(<EntityCard badge={<b>Node</b>} badgeRender={badgeRender} title="A" />);
+    expect(badgeRender).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Node').tagName).toBe('B');
   });
 
   test('href or onClick makes the card a link-like control', () => {
     const onClick = vi.fn();
     const { container } = render(
-      <EntityCard layout="horizontal" title="Tartine" variant="a2ui" onClick={onClick} />,
+      <EntityCard layout="horizontal" title="Tartine" onClick={onClick} />,
     );
     const root = container.firstElementChild as HTMLElement;
     expect(root.getAttribute('role')).toBe('link');

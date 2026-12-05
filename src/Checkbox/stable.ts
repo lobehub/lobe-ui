@@ -2,7 +2,7 @@ import { stableClasses } from '@/utils/bem';
 
 export const checkboxClasses = stableClasses({
   block: 'checkbox',
-  dataAttributes: ['shape', 'variant'],
+  dataAttributes: ['shape'],
   elements: ['checkbox', 'control', 'indicator', 'text'],
 });
 

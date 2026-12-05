@@ -1,0 +1,14 @@
+---
+title: MetricStrip
+description: The A2UI look of MetricStrip, rendered inside A2uiScope from @lobehub/ui/a2ui.
+category: Data Display
+importFrom: '@lobehub/ui/dashboard'
+---
+
+import DemoA2ui from './demos/index.tsx?demo';
+
+Inside `<A2uiScope>` from `@lobehub/ui/a2ui`, MetricStrip takes the look of the [A2UI playground](https://a2ui.open.bot/components/StatGroup) `StatGroup`: one card whose cells are divided by hairlines, each with a label, a figure that scales with its cell and a delta with an arrow that follows `direction` (or the delta's sign). `hint` becomes a caption under the delta.
+
+<Demo of={DemoA2ui} layout="bare" />
+
+See [MetricStrip](/components/dashboard/metric-strip) for the component's API and its default look.

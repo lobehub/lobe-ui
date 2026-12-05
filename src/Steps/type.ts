@@ -7,28 +7,46 @@ export interface StepItem {
   icon?: ReactNode;
   key?: Key;
   status?: StepStatus;
-  /** Time or date shown at the end of the title row (`variant="a2ui"`). */
+  /** Time or date shown at the end of the title row. */
   time?: ReactNode;
   title?: ReactNode;
 }
 
+export interface StepIndicatorInfo {
+  index: number;
+  item: StepItem;
+  /** `undefined` when neither `current` nor the item's `status` sets one. */
+  status?: StepStatus;
+}
+
+export interface StepsClassNames {
+  description?: string;
+  indicator?: string;
+  item?: string;
+  time?: string;
+  title?: string;
+}
+
+export interface StepsStyles {
+  description?: CSSProperties;
+  indicator?: CSSProperties;
+  item?: CSSProperties;
+  time?: CSSProperties;
+  title?: CSSProperties;
+}
+
 export interface StepsProps extends Omit<ComponentProps<'ol'>, 'children'> {
-  classNames?: { description?: string; indicator?: string; item?: string; title?: string };
+  classNames?: StepsClassNames;
   current?: number;
+  /**
+   * Content of a step's indicator; return `undefined` to keep the default (a check when finished,
+   * else the step number). An item's own `icon` wins. Not used by `variant="dot"`.
+   */
+  indicatorRender?: (info: StepIndicatorInfo) => ReactNode;
   items: StepItem[];
   orientation?: 'horizontal' | 'vertical';
   ref?: Ref<HTMLOListElement>;
-  styles?: {
-    description?: CSSProperties;
-    indicator?: CSSProperties;
-    item?: CSSProperties;
-    title?: CSSProperties;
-  };
-  /**
-   * `a2ui`: the A2UI playground timeline, always vertical, in a card: a check on finished
-   * steps, a ringed accent dot on the current one, a hollow dot on waiting ones, each item's
-   * `time` at the end of its title row.
-   * @default 'default'
-   */
-  variant?: 'default' | 'dot' | 'a2ui';
+  styles?: StepsStyles;
+  /** @default 'default' */
+  variant?: 'default' | 'dot';
 }

@@ -4,7 +4,6 @@ description: The Highlighter component is used to display syntax-highlighted cod
 category: Data Display
 ---
 
-import DemoA2ui from './demos/A2ui.tsx?demo';
 import DemoIndex from './demos/index.tsx?demo';
 import DemoFullFeatured from './demos/FullFeatured.tsx?demo';
 import DemoActionsRender from './demos/ActionsRender.tsx?demo';
@@ -25,9 +24,7 @@ import { highlighterClasses, syntaxHighlighterClasses } from './stable';
 
 ## A2UI
 
-`variant="a2ui"` takes the look of the [A2UI playground](https://a2ui.open.bot/components/CodeBlock) code block: a card with three dots, the `fileName` (or the language) and a Copy button over the code, highlighted with the same lobe-ui syntax theme as the other variants, so it follows light and dark; pass `theme` to use another highlighter theme inside the same frame.
-
-<Demo of={DemoA2ui} layout="bare" />
+For the A2UI look, see [A2UI Highlighter](/components/a2ui/highlighter).
 
 ## APIs
 
@@ -42,7 +39,11 @@ import { highlighterClasses, syntaxHighlighterClasses } from './stable';
 | children | Code content to highlight | `string` | - |
 | language | Programming language for syntax highlighting | `string` | - |
 | theme | Syntax highlighting theme | `'lobe-theme' \| BundledHighlighterTheme` | - |
-| variant | Visual style variant | `'filled' \| 'outlined' \| 'borderless' \| 'a2ui'` | - |
+| variant | Visual style variant | `'filled' \| 'outlined' \| 'borderless'` | - |
+
+### CSS variables
+
+`--lobe-highlighter-font-size` (default `12px`) sets the code size; `--lobe-syntax-highlighter-padding-block` / `--lobe-syntax-highlighter-padding-inline` (default `16px`) the padding around the code of a padded variant, and `--lobe-syntax-highlighter-line-gap` (default `4px`) the space between lines. Set them on the Highlighter or any ancestor.
 
 ## Styles
 
