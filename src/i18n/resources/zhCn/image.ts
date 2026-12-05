@@ -12,6 +12,7 @@ export default {
   'image.flipVertical': '垂直翻转',
   'image.more': '更多',
   'image.next': '下一张',
+  'image.preview': '图片预览',
   'image.prev': '上一张',
   'image.rotateLeft': '向左旋转',
   'image.rotateRight': '向右旋转',

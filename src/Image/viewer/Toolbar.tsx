@@ -209,12 +209,12 @@ const Toolbar = memo<ToolbarProps>(
     return (
       <TooltipGroup popupContainer={containerEl ?? undefined}>
         <div {...styleProps(styles.toolbar, 'lobe-image-viewer-toolbar')} ref={setContainerEl}>
-          <Flexbox horizontal align="center" gap={8} {...stylex.props(styles.toolbarRow)}>
+          <Flexbox horizontal align="center" gap={2} {...stylex.props(styles.toolbarRow)}>
             <ActionIcon
               disabled={!canZoomOut}
               icon={ZoomOut}
-              style={{ borderRadius: 999 }}
               title={t('image.zoomOut')}
+              xstyle={styles.toolbarIcon}
               onClick={zoomOut}
             />
             <Center horizontal {...stylex.props(styles.toolbarPercentage)}>
@@ -223,24 +223,23 @@ const Toolbar = memo<ToolbarProps>(
             <ActionIcon
               disabled={!canZoomIn}
               icon={ZoomIn}
-              style={{ borderRadius: 999 }}
               title={t('image.zoomIn')}
+              xstyle={styles.toolbarIcon}
               onClick={zoomIn}
             />
             <ActionIcon
               data-actual-size={showFitAffordance ? 'fit' : 'actual'}
               disabled={!canToggleActualSize}
               icon={ActualSizeIcon}
-              style={{ borderRadius: 999 }}
               title={showFitAffordance ? t('image.fitToScreen') : t('image.actualSize')}
-              xstyle={actualSizeMarker}
+              xstyle={[styles.toolbarIcon, actualSizeMarker]}
               onClick={toggleActualSize}
             />
             <ActionIcon
               icon={Download}
               loading={downloadLoading}
-              style={{ borderRadius: 999 }}
               title={t('image.download')}
+              xstyle={styles.toolbarIcon}
               onClick={handleDownload}
             />
             <DropdownMenu
@@ -252,8 +251,8 @@ const Toolbar = memo<ToolbarProps>(
               <ActionIcon
                 icon={Ellipsis}
                 loading={copyLoading}
-                style={{ borderRadius: 999 }}
                 title={t('image.more')}
+                xstyle={styles.toolbarIcon}
               />
             </DropdownMenu>
             {toolbarAddon}

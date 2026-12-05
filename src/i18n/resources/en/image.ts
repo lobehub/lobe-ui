@@ -12,6 +12,7 @@ export default {
   'image.flipVertical': 'Flip Vertical',
   'image.more': 'More',
   'image.next': 'Next',
+  'image.preview': 'Image Preview',
   'image.prev': 'Previous',
   'image.rotateLeft': 'Rotate Left',
   'image.rotateRight': 'Rotate Right',

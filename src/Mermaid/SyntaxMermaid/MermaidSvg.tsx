@@ -1,11 +1,12 @@
 'use client';
 
+import * as Lightbox from '@ramka/react/lightbox';
 import * as stylex from '@stylexjs/stylex';
-import { memo, type Ref, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, type Ref, useCallback, useEffect, useId, useRef } from 'react';
 
 import { DEFAULT_AUTO_ZOOM_THRESHOLD, DEFAULT_MAX_SCALE } from '@/Image/viewer/geometry';
-import PreviewOutlet from '@/Image/viewer/PreviewOutlet';
-import { openPreview } from '@/Image/viewer/registry';
+import { ImageViewerRoot } from '@/Image/viewer/ImageViewer';
+import type { ResolvedPreviewOptions, ViewerEntry } from '@/Image/viewer/types';
 
 import { toStandaloneSvgString } from './standaloneSvg';
 import { styles } from './style';
@@ -18,67 +19,65 @@ interface MermaidSvgProps {
   svg: string;
 }
 
-// The viewer flies the image out of the element it was opened from, so the
-// diagram needs a real <img> to measure — hence a hidden anchor tracking the
-// diagram box rather than a display:none preview image.
-const anchorStyle: React.CSSProperties = {
-  height: '100%',
-  insetBlockStart: 0,
-  insetInlineStart: 0,
-  pointerEvents: 'none',
-  position: 'absolute',
-  visibility: 'hidden',
-  width: '100%',
+const PREVIEW_OPTIONS: ResolvedPreviewOptions = {
+  autoZoomThreshold: DEFAULT_AUTO_ZOOM_THRESHOLD,
+  defaultZoom: 'auto',
+  maxScale: DEFAULT_MAX_SCALE,
+  // The SVG's natural size is already in CSS pixels on any screen.
+  pixelRatio: 1,
 };
 
 const MermaidSvg = memo<MermaidSvgProps>(({ className, dataAttributes, ref, style, svg }) => {
+  const id = useId();
   const containerRef = useRef<HTMLDivElement>(null);
-  const anchorRef = useRef<HTMLImageElement>(null);
-  const [previewUrl, setPreviewUrl] = useState<string>();
+  const previewRef = useRef<{ svg: string; url: string } | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-    };
-  }, [previewUrl]);
+  useEffect(
+    () => () => {
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current.url);
+    },
+    [],
+  );
 
   // The preview copy is only built on demand: it has to bake in the resolved
   // CSS variables, which the inline copy does not need.
-  const handleOpen = useCallback(() => {
+  const getEntries = useCallback((): ViewerEntry[] => {
     const element = containerRef.current?.querySelector('svg');
-    const anchor = anchorRef.current;
-    if (!element || !anchor) return;
+    if (!element) return [];
 
-    const standalone = toStandaloneSvgString(element);
-    const url = URL.createObjectURL(new Blob([standalone], { type: 'image/svg+xml' }));
-    setPreviewUrl((previous) => {
-      if (previous) URL.revokeObjectURL(previous);
-      return url;
-    });
+    if (previewRef.current?.svg !== svg) {
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current.url);
+      const standalone = toStandaloneSvgString(element);
+      const url = URL.createObjectURL(new Blob([standalone], { type: 'image/svg+xml' }));
+      previewRef.current = { svg, url };
+    }
 
-    openPreview({
-      element: anchor,
-      options: {
-        autoZoomThreshold: DEFAULT_AUTO_ZOOM_THRESHOLD,
-        defaultZoom: 'auto',
-        maxScale: DEFAULT_MAX_SCALE,
-        // The SVG's natural size is already in CSS pixels on any screen.
-        pixelRatio: 1,
+    const { height, width } = element.getBoundingClientRect();
+    return [
+      {
+        alt: '',
+        id,
+        natural: { height, width },
+        options: PREVIEW_OPTIONS,
+        src: previewRef.current.url,
       },
-      src: url,
-    });
-  }, []);
+    ];
+  }, [id, svg]);
 
   return (
     <div {...dataAttributes} className={className} ref={ref} style={style}>
-      <div
-        {...stylex.props(styles.zoomIn)}
-        dangerouslySetInnerHTML={{ __html: svg }}
-        ref={containerRef}
-        onClick={handleOpen}
-      />
-      <img aria-hidden alt="" ref={anchorRef} src={previewUrl} style={anchorStyle} />
-      <PreviewOutlet elementRef={anchorRef} />
+      <ImageViewerRoot getEntries={getEntries}>
+        <Lightbox.Trigger
+          itemId={id}
+          render={
+            <div
+              {...stylex.props(styles.zoomIn)}
+              dangerouslySetInnerHTML={{ __html: svg }}
+              ref={containerRef}
+            />
+          }
+        />
+      </ImageViewerRoot>
     </div>
   );
 });

@@ -6,11 +6,6 @@ import { actualSizeMarker, imageMarker } from './marker.stylex';
 
 const reducedMotion = '@media (prefers-reduced-motion: reduce)';
 
-// Bare viewer controls float directly over arbitrary image content; the
-// theme-side halo (light halo around dark icons in light mode and vice
-// versa) is what keeps them readable without a container panel.
-const controlHalo = `drop-shadow(0 0 2px ${cssVar.colorBgLayout}) drop-shadow(0 1px 6px ${cssVar.colorBgLayout})`;
-
 export const styles = stylex.create({
   actions: {
     cursor: 'pointer',
@@ -71,10 +66,15 @@ export const styles = stylex.create({
   // Fixed, not min-width: this is a readout that changes digit count as it
   // zooms (9% → 100% → 800%), and letting it size to content shifts every
   // control beside it on each wheel tick. Wide enough for four digits.
+  toolbarIcon: {
+    borderRadius: 999,
+    color: cssVar.colorText,
+  },
   toolbarPercentage: {
-    color: cssVar.colorTextTertiary,
+    color: cssVar.colorTextSecondary,
     fontSize: 12,
     fontVariantNumeric: 'tabular-nums',
+    fontWeight: 500,
     userSelect: 'none',
     height: 36,
     width: 56,
@@ -83,24 +83,11 @@ export const styles = stylex.create({
   // the more-menu portal into the toolbar element, and an ancestor
   // backdrop-filter/filter would distort those popups too.
   toolbarRow: {
+    padding: 4,
     borderRadius: 999,
-    paddingBlock: 4,
-    paddingInline: 6,
-    backdropFilter: 'blur(12px)',
-    backgroundColor: `color-mix(in srgb, ${cssVar.colorBgLayout} 60%, transparent)`,
-  },
-  viewerBackdrop: {
-    inset: 0,
-    backdropFilter: 'blur(8px)',
-    backgroundColor: `color-mix(in srgb, ${cssVar.colorBgLayout} 90%, transparent)`,
-    opacity: 0,
-    position: 'fixed',
-  },
-  viewerChrome: {
-    inset: 0,
-    opacity: 0,
-    pointerEvents: 'none',
-    position: 'absolute',
+    backdropFilter: 'blur(20px) saturate(1.6)',
+    backgroundColor: `color-mix(in srgb, ${cssVar.colorBgElevated} 86%, transparent)`,
+    boxShadow: `inset 0 0 0 1px ${cssVar.colorFillSecondary}, 0 6px 20px rgba(0, 0, 0, 0.16)`,
   },
   viewerChromeIdle: {
     inset: 0,
@@ -114,7 +101,11 @@ export const styles = stylex.create({
     visibility: { 'default': null, ':is([data-idle-hidden])': 'hidden' },
   },
   viewerClose: {
-    filter: controlHalo,
+    borderRadius: 999,
+    backdropFilter: 'blur(20px) saturate(1.6)',
+    backgroundColor: `color-mix(in srgb, ${cssVar.colorBgElevated} 86%, transparent)`,
+    boxShadow: `inset 0 0 0 1px ${cssVar.colorFillSecondary}, 0 6px 20px rgba(0, 0, 0, 0.16)`,
+    color: cssVar.colorText,
     insetBlockStart: 16,
     insetInlineEnd: 16,
     pointerEvents: 'auto',
@@ -124,27 +115,25 @@ export const styles = stylex.create({
     borderRadius: 999,
     paddingBlock: 4,
     paddingInline: 12,
-    backdropFilter: 'blur(12px)',
-    backgroundColor: `color-mix(in srgb, ${cssVar.colorBgLayout} 60%, transparent)`,
+    backdropFilter: 'blur(20px) saturate(1.6)',
+    backgroundColor: `color-mix(in srgb, ${cssVar.colorBgElevated} 86%, transparent)`,
+    boxShadow: `inset 0 0 0 1px ${cssVar.colorFillSecondary}, 0 6px 20px rgba(0, 0, 0, 0.16)`,
     color: cssVar.colorTextSecondary,
     fontSize: 12,
     fontVariantNumeric: 'tabular-nums',
+    fontWeight: 500,
     insetBlockStart: 16,
     insetInlineStart: '50%',
     pointerEvents: 'none',
     position: 'absolute',
     transform: 'translateX(-50%)',
   },
-  viewerImage: {
-    cursor: 'zoom-out',
-    objectFit: 'contain',
-    position: 'absolute',
-    transformOrigin: 'center center',
-    userSelect: 'none',
-    willChange: 'transform',
-  },
   viewerNavButton: {
-    filter: controlHalo,
+    borderRadius: 999,
+    backdropFilter: 'blur(20px) saturate(1.6)',
+    backgroundColor: `color-mix(in srgb, ${cssVar.colorBgElevated} 86%, transparent)`,
+    boxShadow: `inset 0 0 0 1px ${cssVar.colorFillSecondary}, 0 6px 20px rgba(0, 0, 0, 0.16)`,
+    color: cssVar.colorText,
     insetBlockStart: '50%',
     pointerEvents: 'auto',
     position: 'absolute',
@@ -155,12 +144,6 @@ export const styles = stylex.create({
   },
   viewerNavPrev: {
     insetInlineStart: 16,
-  },
-  viewerPopup: {
-    inset: 0,
-    outline: 'none',
-    overflow: 'hidden',
-    position: 'fixed',
   },
   wrapper: {
     overflow: 'hidden',
