@@ -139,8 +139,10 @@ export const PopoverStandalone = memo<PopoverProps>((rawProps) => {
     };
 
     return (
+      // Keep PopoverTriggerElement bound to PopoverRootContext rather than passing popoverHandle:
+      // passing handle makes Base UI subscribe via useSyncExternalStore, which can get stuck on
+      // the fallback noop store across React 19 <Activity> hide -> rerender -> show cycles.
       <PopoverTriggerElement
-        handle={popoverHandle}
         {...baseTriggerProps}
         className={resolvedClassNames.trigger}
         nativeButton={resolvedNativeButton}
@@ -154,7 +156,6 @@ export const PopoverStandalone = memo<PopoverProps>((rawProps) => {
     disabled,
     inheritFontSize,
     openOnHover,
-    popoverHandle,
     refProp,
     resolvedClassNames.trigger,
     resolvedNativeButton,
