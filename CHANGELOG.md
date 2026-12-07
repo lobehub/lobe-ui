@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.29.3](https://github.com/lobehub/lobe-ui/compare/v6.29.2...v6.29.3)
+
+<sup>Released on **2026-12-07**</sup>
+
+#### 🐛 Bug Fixes
+
+- **popover**: Keep in-root trigger bound to root context under React Activity.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **popover**: Keep in-root trigger bound to root context under React Activity ([f369e02](https://github.com/lobehub/lobe-ui/commit/f369e02))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.29.2](https://github.com/lobehub/lobe-ui/compare/v6.29.1...v6.29.2)
 
 <sup>Released on **2026-12-05**</sup>
