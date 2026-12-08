@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.29.5](https://github.com/lobehub/lobe-ui/compare/v6.29.4...v6.29.5)
+
+<sup>Released on **2026-12-08**</sup>
+
+#### 🐛 Bug Fixes
+
+- **theme**: Use 100dvh for body min-height in global.css.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **theme**: Use 100dvh for body min-height in global.css, closes [#847](https://github.com/lobehub/lobe-ui/issues/847) ([0d36ddf](https://github.com/lobehub/lobe-ui/commit/0d36ddf))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.29.4](https://github.com/lobehub/lobe-ui/compare/v6.29.3...v6.29.4)
 
 <sup>Released on **2026-12-07**</sup>
