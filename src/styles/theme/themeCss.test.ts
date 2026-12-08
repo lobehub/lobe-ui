@@ -132,6 +132,8 @@ describe('getThemeCss', () => {
 
     expect(body).toBeDefined();
     expect(body).not.toMatch(/(^|\s)(line-height|font-size|font-family|color):/);
+    expect(body).toContain('min-height: 100dvh;');
+    expect(body).not.toContain('100vh');
     expect(globalCss).toMatch(
       /input,\s*button,\s*select,\s*optgroup,\s*textarea \{[^}]*font-family: inherit;/,
     );
