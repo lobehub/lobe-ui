@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.29.6](https://github.com/lobehub/lobe-ui/compare/v6.29.5...v6.29.6)
+
+<sup>Released on **2026-12-08**</sup>
+
+#### 🐛 Bug Fixes
+
+- **flex**: Isolate logical padding overrides so multi-value padding works.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **flex**: Isolate logical padding overrides so multi-value padding works, closes [#848](https://github.com/lobehub/lobe-ui/issues/848) ([f85ce59](https://github.com/lobehub/lobe-ui/commit/f85ce59))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.29.5](https://github.com/lobehub/lobe-ui/compare/v6.29.4...v6.29.5)
 
 <sup>Released on **2026-12-08**</sup>
