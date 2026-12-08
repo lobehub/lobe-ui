@@ -68,7 +68,9 @@ const FlexBasic: FC<FlexBasicProps> = ({
   const baseClassName = 'lobe-flex';
   const mergedClassName = [
     baseClassName,
-    visible === false ? `${baseClassName}--hidden` : undefined,
+    paddingBlock !== undefined ? `${baseClassName}-padding-block` : undefined,
+    paddingInline !== undefined ? `${baseClassName}-padding-inline` : undefined,
+    visible === false ? `${baseClassName}-hidden` : undefined,
     prefixCls ? `${prefixCls}-flex` : undefined,
     className,
   ]

@@ -147,4 +147,25 @@ describe('getThemeCss', () => {
     expect(getGlobalCss().startsWith(order)).toBe(true);
     expect(getGlobalCss()).toMatch(/@layer lobe-base \{\n\s*:root/);
   });
+
+  it('isolates .lobe-flex padding variables across nesting without clobbering multi-value shorthands', () => {
+    const base = getThemeCss().match(/@layer lobe-base \{([\s\S]*?)\n\}/)?.[1] ?? '';
+    const flexRule = base.match(/:where\(\.lobe-flex\) \{([^}]*)\}/)?.[1] ?? '';
+
+    expect(flexRule).toContain('--lobe-flex-padding: 0;');
+    expect(flexRule).toContain('--lobe-flex-padding-inline: initial;');
+    expect(flexRule).toContain('--lobe-flex-padding-block: initial;');
+    expect(flexRule).toContain('padding: var(--lobe-flex-padding);');
+    expect(flexRule).not.toMatch(/^\s*padding-inline:/m);
+    expect(flexRule).not.toMatch(/^\s*padding-block:/m);
+
+    const flexPos = base.indexOf(':where(.lobe-flex)');
+    const blockPos = base.indexOf(':where(.lobe-flex-padding-block)');
+    const inlinePos = base.indexOf(':where(.lobe-flex-padding-inline)');
+    expect(flexPos).toBeGreaterThan(-1);
+    expect(blockPos).toBeGreaterThan(flexPos);
+    expect(inlinePos).toBeGreaterThan(flexPos);
+
+    expect(base).toMatch(/\.lobe-flex-hidden \{\s*display:\s*none;/);
+  });
 });

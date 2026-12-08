@@ -215,8 +215,8 @@ const essentialCss = `@layer lobe-ui {
     --lobe-flex-width: auto;
     --lobe-flex-height: auto;
     --lobe-flex-padding: 0;
-    --lobe-flex-padding-inline: var(--lobe-flex-padding);
-    --lobe-flex-padding-block: var(--lobe-flex-padding);
+    --lobe-flex-padding-inline: initial;
+    --lobe-flex-padding-block: initial;
     --lobe-flex-gap: 0;
 
     display: flex;
@@ -229,7 +229,13 @@ const essentialCss = `@layer lobe-ui {
     width: var(--lobe-flex-width);
     height: var(--lobe-flex-height);
     padding: var(--lobe-flex-padding);
+  }
+
+  :where(.lobe-flex-padding-block) {
     padding-block: var(--lobe-flex-padding-block);
+  }
+
+  :where(.lobe-flex-padding-inline) {
     padding-inline: var(--lobe-flex-padding-inline);
   }
 
