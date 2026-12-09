@@ -13,25 +13,25 @@ const agent = { code: 'Read https://example.com/skills.md', description: 'Send t
 const human = { code: 'npx skills add example/kit', description: 'Install the skills' };
 
 it('shows the agent prompt with the default agent logos, then the human command', () => {
-  render(<AgentSkillCard agent={agent} human={human} />);
+  const { container } = render(<AgentSkillCard agent={agent} human={human} />);
 
-  expect(screen.getByText(agent.code)).toBeTruthy();
+  expect(container.querySelector('.lobe-snippet-highlight')?.textContent).toBe(agent.code);
   expect(screen.getAllByTitle('Claude Code').length).toBeGreaterThan(0);
   expect(screen.getByRole('button', { name: /Use with AI Agent/ })).toBeTruthy();
 
   fireEvent.click(screen.getByRole('button', { name: /Install Manually/ }));
 
-  expect(screen.getByText(/\$\s*npx skills add example\/kit/)).toBeTruthy();
+  expect(container.querySelector('.lobe-snippet-highlight')?.textContent).toBe(`$ ${human.code}`);
   expect(screen.getByText('Install the skills')).toBeTruthy();
   expect(screen.queryAllByTitle('Claude Code')).toHaveLength(0);
 });
 
 it('renders only the prompt without tabs when no human panel is given', () => {
-  render(<AgentSkillCard agent={agent} agents={[]} />);
+  const { container } = render(<AgentSkillCard agent={agent} agents={[]} />);
 
   expect(screen.queryByRole('button', { name: /Install Manually/ })).toBeNull();
   expect(screen.queryAllByTitle('Claude Code')).toHaveLength(0);
-  expect(screen.getByText(agent.code)).toBeTruthy();
+  expect(container.querySelector('.lobe-snippet-highlight')?.textContent).toBe(agent.code);
 });
 
 it('accepts avatar components and ready-made nodes', () => {
