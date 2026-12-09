@@ -187,7 +187,7 @@
     "@mdx-js/mdx": "^3.1.1",
     "@pierre/diffs": "1.7.1",
     "@pierre/highlights": "^0.5.0",
-    "@ramka/react": "0.1.0",
+    "@ramka/react": "0.1.1",
     "@stylexjs/stylex": "0.19.2",
     "@tanstack/form-core": "^1.33.5",
     "@tanstack/react-table": "^9.2.8",
