@@ -231,7 +231,7 @@
     "virtua": "^0.55.0"
   },
   "devDependencies": {
-    "@bramus/specificity": "2.4.3",
+    "@bramus/specificity": "2.4.5",
     "@commitlint/cli": "^21.2.3",
     "@lobehub/docs-kit": "^6.5.0",
     "@lobehub/eslint-config": "4.0.1",
