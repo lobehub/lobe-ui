@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.29.7](https://github.com/lobehub/lobe-ui/compare/v6.29.6...v6.29.7)
+
+<sup>Released on **2026-12-11**</sup>
+
+#### 🐛 Bug Fixes
+
+- **dropdown-menu**: Lower default popup minWidth to 140px and cap maxWidth.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **dropdown-menu**: Lower default popup minWidth to 140px and cap maxWidth, closes [#849](https://github.com/lobehub/lobe-ui/issues/849) ([c52d83c](https://github.com/lobehub/lobe-ui/commit/c52d83c))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.29.6](https://github.com/lobehub/lobe-ui/compare/v6.29.5...v6.29.6)
 
 <sup>Released on **2026-12-08**</sup>
