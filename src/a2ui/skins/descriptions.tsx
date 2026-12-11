@@ -85,11 +85,14 @@ const styles = stylex.create({
     minWidth: 0,
     paddingBlock: 8,
   },
+  /**
+   * A value is inline markdown: text, `code`, punctuation. It has to stay in one line box and
+   * read left to right — a flex column here turned every inline node into its own right-aligned
+   * line, so "沿用项目标的 `SKHYNIXUSDT`；官方盘口接口 `GET /fapi/v1/depth`，取 20 档。" broke into
+   * six lines with the punctuation hanging at the start of a line.
+   */
   value: {
     gridColumn: null,
-    alignItems: { default: null, [NARROW]: 'flex-end' },
-    display: 'flex',
-    flexDirection: 'column',
     margin: 0,
     minWidth: 0,
     overflowWrap: 'break-word',
@@ -98,12 +101,21 @@ const styles = stylex.create({
     fontVariantNumeric: 'tabular-nums',
     fontWeight: 500,
     lineHeight: 1.5,
-    textAlign: { default: null, [NARROW]: 'right' },
+    textAlign: 'start',
+  },
+  /** Numbers keep the playground's right alignment; prose reads better flush left. */
+  valueNumber: {
+    display: 'block',
+    textAlign: { default: 'start', [NARROW]: 'end' },
   },
 });
 
 const renderValue = ({ children }: DescriptionsItem) =>
-  typeof children === 'number' ? formatA2uiNumber(children) : children;
+  typeof children === 'number' ? (
+    <span {...stylex.props(styles.valueNumber)}>{formatA2uiNumber(children)}</span>
+  ) : (
+    children
+  );
 
 export const descriptionsSkin: SkinRegistry['descriptions'] = {
   props: { colon: false, valueRender: renderValue },
