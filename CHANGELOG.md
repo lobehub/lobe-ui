@@ -2,6 +2,31 @@
 
 # Changelog
 
+## [Version&nbsp;6.31.0](https://github.com/lobehub/lobe-ui/compare/v6.30.0...v6.31.0)
+
+<sup>Released on **2026-12-14**</sup>
+
+#### ✨ Features
+
+- **metric**: Let a figure take a success tone.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **metric**: Let a figure take a success tone, closes [#856](https://github.com/lobehub/lobe-ui/issues/856) ([c58e835](https://github.com/lobehub/lobe-ui/commit/c58e835))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ## [Version&nbsp;6.30.0](https://github.com/lobehub/lobe-ui/compare/v6.29.9...v6.30.0)
 
 <sup>Released on **2026-12-14**</sup>
