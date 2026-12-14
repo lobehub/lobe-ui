@@ -2,6 +2,31 @@
 
 # Changelog
 
+## [Version&nbsp;6.30.0](https://github.com/lobehub/lobe-ui/compare/v6.29.9...v6.30.0)
+
+<sup>Released on **2026-12-14**</sup>
+
+#### ✨ Features
+
+- **DropdownMenu**: Default DropdownMenuSubmenuArrow to the filled caret.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **DropdownMenu**: Default DropdownMenuSubmenuArrow to the filled caret, closes [#858](https://github.com/lobehub/lobe-ui/issues/858) ([8585ef0](https://github.com/lobehub/lobe-ui/commit/8585ef0))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.29.9](https://github.com/lobehub/lobe-ui/compare/v6.29.8...v6.29.9)
 
 <sup>Released on **2026-12-14**</sup>
