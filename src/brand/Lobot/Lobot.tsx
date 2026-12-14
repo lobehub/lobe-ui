@@ -54,7 +54,7 @@ const Lobot = memo<LobotProps>(({ type = 'mono', size = 32, style, extra, classN
             className={brandLobotClasses('text')}
             size={textSize}
             style={{
-              marginLeft: Math.round(size * SPACE_MULTIPLE),
+              marginInlineStart: Math.round(size * SPACE_MULTIPLE),
               transform: `translateY(${size * TEXT_SHIFT_MULTIPLE}px)`,
             }}
           />

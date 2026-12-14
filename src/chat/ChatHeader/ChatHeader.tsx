@@ -54,7 +54,7 @@ const ChatHeader = memo<ChatHeaderProps>(
             <ActionIcon
               className={chatChatHeaderClasses('back')}
               icon={ChevronLeft}
-              style={{ marginRight: gaps?.left ? -gaps.left / 2 : -6 }}
+              style={{ marginInlineEnd: gaps?.left ? -gaps.left / 2 : -6 }}
               onClick={() => onBackClick?.()}
             />
           )}

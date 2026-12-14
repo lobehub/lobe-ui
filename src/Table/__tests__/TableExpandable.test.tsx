@@ -405,7 +405,7 @@ describe('Table tree data', () => {
     expect(child.classList.contains('lobe-table-row-level-1')).toBe(true);
     const indent = child.querySelector<HTMLElement>('.lobe-table-row-indent')!;
     expect(indent.classList.contains('indent-level-1')).toBe(true);
-    expect(indent.style.paddingLeft).toBe('15px');
+    expect(indent.style.paddingInlineStart).toBe('15px');
 
     fireEvent.click(iconOf(container, '1'));
     expect(rowKeys(container)).toEqual(['1', '2']);
@@ -419,7 +419,7 @@ describe('Table tree data', () => {
 
     expect(rowKeys(container)).toEqual(['1', '1-2', '1-1', '1-1-1', '2']);
     const grandchild = container.querySelector('tr[data-row-key="1-1-1"] .lobe-table-row-indent')!;
-    expect((grandchild as HTMLElement).style.paddingLeft).toBe('48px');
+    expect((grandchild as HTMLElement).style.paddingInlineStart).toBe('48px');
   });
 
   test('expandable.childrenColumnName reads a custom children field', () => {

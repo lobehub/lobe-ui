@@ -55,7 +55,7 @@ const LobeHub = memo<LobeHubProps>(
             <LogoText
               className={brandLobeHubClasses('text')}
               size={size}
-              style={{ marginLeft: Math.round(size / 4) }}
+              style={{ marginInlineStart: Math.round(size / 4) }}
             />
           </>
         );
