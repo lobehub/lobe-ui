@@ -63,6 +63,25 @@ describe('StatCard in A2uiScope', () => {
     expectStyled(container.querySelector('.lobe-dashboard-stat-card__mark'), a2uiToneSoft.positive);
   });
 
+  test('each value tone colors the figure, not only the icon tile', () => {
+    const figureColor = (tone: 'danger' | 'success' | 'warning', label: string) => {
+      const { container, unmount } = render(
+        <A2uiScope>
+          <StatCard label={label} value="1" valueTone={tone} />
+        </A2uiScope>,
+      );
+      const color = window.getComputedStyle(
+        container.querySelector<HTMLElement>('.lobe-dashboard-stat-card__value')!,
+      ).color;
+      unmount();
+      return color;
+    };
+
+    expect(figureColor('danger', 'Errors')).toContain('--lobe-color-error-text');
+    expect(figureColor('success', 'Uptime')).toContain('--lobe-color-success-text');
+    expect(figureColor('warning', 'Usage')).toContain('--lobe-color-warning-text');
+  });
+
   test('outside the scope the card keeps the plain look', () => {
     const { container } = render(<StatCard delta="-2.1%" label="Revenue" value="$48.2k" />);
     const root = container.firstElementChild as HTMLElement;
@@ -90,6 +109,17 @@ describe('MetricStrip in A2uiScope', () => {
     expect(screen.getByText('2,318')).toBeTruthy();
     expect(container.querySelector('[data-direction="up"]')?.textContent).toBe('+8.1%');
     expect(container.querySelector('[data-direction="flat"]')?.textContent).toBe('0.0%');
+  });
+
+  test('a figure takes the success tone the item asks for', () => {
+    const { container } = render(
+      <A2uiScope>
+        <MetricStrip items={[{ label: 'Uptime', value: '99.98%', valueTone: 'success' }]} />
+      </A2uiScope>,
+    );
+    const value = container.querySelector<HTMLElement>('.lobe-dashboard-metric-strip__value')!;
+    expect(value.dataset.tone).toBe('success');
+    expect(window.getComputedStyle(value).color).toContain('--lobe-color-success-text');
   });
 
   test('a caller valueRender wins over the fitted figure', () => {

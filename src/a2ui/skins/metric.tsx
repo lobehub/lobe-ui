@@ -11,6 +11,7 @@ import { a2uiCard } from './surface';
 const up = ':is([data-direction="up"])';
 const down = ':is([data-direction="down"])';
 const danger = ':is([data-tone="danger"])';
+const success = ':is([data-tone="success"])';
 const warning = ':is([data-tone="warning"])';
 
 // Adapted from CopilotKit a2ui-playground (MIT), `renderers/data.tsx` (`Stat`, `StatGroup`,
@@ -87,6 +88,7 @@ const styles = stylex.create({
     color: {
       default: null,
       [danger]: 'var(--lobe-color-error-text)',
+      [success]: 'var(--lobe-color-success-text)',
       [warning]: 'var(--lobe-color-warning-text)',
     },
     maxInlineSize: '100%',
