@@ -16,7 +16,6 @@ import {
   type RenderOptions,
 } from '@/internal/menu/renderUtils';
 import type { MenuDividerType, MenuInfo, MenuItemType } from '@/internal/menu/type';
-import { SubmenuArrowIcon } from '@/internal/SubmenuArrowIcon';
 
 import {
   DropdownMenuCheckboxItemIndicator,
@@ -91,9 +90,7 @@ const renderItemContent = (
       {extra ? <DropdownMenuItemExtra>{extra}</DropdownMenuItemExtra> : null}
       {indicatorOnRight && iconNode ? iconNode : null}
       {options?.submenu ? (
-        <DropdownMenuSubmenuArrow>
-          <SubmenuArrowIcon />
-        </DropdownMenuSubmenuArrow>
+        <DropdownMenuSubmenuArrow />
       ) : null}
     </DropdownMenuItemContentImpl>
   );
