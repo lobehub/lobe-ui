@@ -23,8 +23,11 @@ export interface MetricItem {
   mark?: IconProps['icon'];
   onClick?: () => void;
   value: ReactNode;
-  /** Color the figure when the number itself is the thing to act on. */
-  valueTone?: 'danger' | 'warning';
+  /**
+   * Colors the figure when the number itself is the thing to read: `danger` and `warning` for a
+   * figure that needs attention, `success` for one that is where it should be.
+   */
+  valueTone?: 'danger' | 'success' | 'warning';
 }
 
 export type MetricStripSize = 'default' | 'small';

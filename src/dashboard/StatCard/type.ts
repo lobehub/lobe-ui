@@ -49,8 +49,11 @@ export interface StatCardProps {
    * the card. The result sits inside the `value` element.
    */
   valueRender?: (value: ReactNode) => ReactNode;
-  /** Color the figure when the number itself is the thing to act on. */
-  valueTone?: 'danger' | 'warning';
+  /**
+   * Colors the figure when the number itself is the thing to read: `danger` and `warning` for a
+   * figure that needs attention, `success` for one that is where it should be.
+   */
+  valueTone?: 'danger' | 'success' | 'warning';
   /** @deprecated Ignored. StatCard renders as a MetricStrip item without a wash. */
   wash?: StatWash;
 }
