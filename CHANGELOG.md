@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.29.9](https://github.com/lobehub/lobe-ui/compare/v6.29.8...v6.29.9)
+
+<sup>Released on **2026-12-14**</sup>
+
+#### 🐛 Bug Fixes
+
+- **descriptions**: Keep a multi-node value on one line.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **descriptions**: Keep a multi-node value on one line, closes [#852](https://github.com/lobehub/lobe-ui/issues/852) ([e8b8919](https://github.com/lobehub/lobe-ui/commit/e8b8919))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.29.8](https://github.com/lobehub/lobe-ui/compare/v6.29.7...v6.29.8)
 
 <sup>Released on **2026-12-11**</sup>
