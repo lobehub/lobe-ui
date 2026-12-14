@@ -11,6 +11,7 @@ import { useAppElement } from '@/ConfigProvider/AppElementContext';
 import { FloatingLayerProvider } from '@/hooks/useFloatingLayer';
 import { useNativeButton } from '@/hooks/useNativeButton';
 import { getFloatingCollisionPadding } from '@/internal/floating';
+import { SubmenuArrowIcon } from '@/internal/SubmenuArrowIcon';
 import { MenuVirtualList, type VirtualListProps } from '@/internal/virtual';
 import { CLASSNAMES } from '@/styles/classNames';
 import { type styleProps } from '@/styles/stylex/props';
@@ -481,7 +482,15 @@ DropdownMenuItemExtra.displayName = 'DropdownMenuItemExtra';
 
 export type DropdownMenuSubmenuArrowProps = React.HTMLAttributes<HTMLSpanElement>;
 
-export const DropdownMenuSubmenuArrow = ({ className, ...rest }: DropdownMenuSubmenuArrowProps) => {
+/**
+ * Trailing arrow of a submenu trigger. Renders the same filled caret as items-built
+ * submenus unless `children` replaces it.
+ */
+export const DropdownMenuSubmenuArrow = ({
+  children = <SubmenuArrowIcon />,
+  className,
+  ...rest
+}: DropdownMenuSubmenuArrowProps) => {
   return (
     <span
       {...rest}
@@ -492,7 +501,9 @@ export const DropdownMenuSubmenuArrow = ({ className, ...rest }: DropdownMenuSub
         ),
         className,
       )}
-    />
+    >
+      {children}
+    </span>
   );
 };
 
