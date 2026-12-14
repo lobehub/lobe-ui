@@ -55,7 +55,7 @@ const NestIcon = <T,>({
     <>
       <span
         className={`${prefixCls}-row-indent indent-level-${depth}`}
-        style={{ paddingLeft: `${expand.indentSize * depth}px` }}
+        style={{ paddingInlineStart: `${expand.indentSize * depth}px` }}
       />
       {expand.expandIcon({
         expandable: hasChildren,

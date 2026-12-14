@@ -32,6 +32,6 @@ describe('AvatarGroup in A2uiScope', () => {
     expect(avatars[0].dataset.shape).toBe('circle');
     expect(avatars[0].style.width).toBe('32px');
     expect(avatars[0].style.backgroundColor).toMatch(/^var\(--lobe-\w+-3\)$/);
-    expect(avatars[1].style.marginLeft).toBe('-6px');
+    expect(avatars[1].style.marginInlineStart).toBe('-6px');
   });
 });

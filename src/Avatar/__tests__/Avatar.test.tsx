@@ -370,7 +370,7 @@ describe('AvatarGroup', () => {
     expect(screen.getByLabelText('Lin').contains(badge)).toBe(false);
     expect(first.contains(badge)).toBe(true);
     expect(Number(first.style.zIndex)).toBeGreaterThan(Number(second.style.zIndex));
-    expect(second.style.marginLeft).toBe('-6px');
+    expect(second.style.marginInlineStart).toBe('-6px');
   });
 
   test('the count names the people it hides', () => {

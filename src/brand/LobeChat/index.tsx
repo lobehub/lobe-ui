@@ -55,7 +55,7 @@ const LobeChat = memo<LobeChatProps>(
             <LogoText
               className={brandLobeChatClasses('text')}
               size={size}
-              style={{ marginLeft: Math.round(size / 4) }}
+              style={{ marginInlineStart: Math.round(size / 4) }}
             />
           </>
         );

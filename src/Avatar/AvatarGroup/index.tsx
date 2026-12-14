@@ -88,7 +88,7 @@ const AvatarGroup = memo<AvatarGroupProps>((rawProps) => {
         } = avatar;
         const interactive = !disabled && (!!onClick || !!itemClick);
         const stacking = {
-          marginLeft: index === 0 ? 0 : gapValue,
+          marginInlineStart: index === 0 ? 0 : gapValue,
           zIndex: badge ? items.length + 1 : zIndexReverse ? items.length - index : undefined,
         };
         const node = (
@@ -139,7 +139,7 @@ const AvatarGroup = memo<AvatarGroupProps>((rawProps) => {
           sliceText={false}
           xstyle={[styles.avatar, styles.countRoot, skin.count]}
           style={{
-            marginLeft: gapValue,
+            marginInlineStart: gapValue,
             zIndex: zIndexReverse ? 0 : undefined,
             ...customStyles?.count,
           }}
