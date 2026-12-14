@@ -183,7 +183,7 @@ const fitFigure = (max: number) => {
 const stripFigure = fitFigure(22);
 const statFigure = fitFigure(26);
 
-const TONE = { danger: 'negative', warning: 'warning' } as const;
+const TONE = { danger: 'negative', success: 'positive', warning: 'warning' } as const;
 
 const metricSlots = {
   delta: styles.delta,

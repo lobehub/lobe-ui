@@ -54,6 +54,15 @@ describe('StatCard in A2uiScope', () => {
     expectStyled(container.querySelector('.lobe-dashboard-stat-card__mark'), a2uiToneSoft.negative);
   });
 
+  test('valueTone="success" tints the icon tile with the positive tone', () => {
+    const { container } = render(
+      <A2uiScope>
+        <StatCard label="Uptime" mark={TrendingUp} value="99.98%" valueTone="success" />
+      </A2uiScope>,
+    );
+    expectStyled(container.querySelector('.lobe-dashboard-stat-card__mark'), a2uiToneSoft.positive);
+  });
+
   test('outside the scope the card keeps the plain look', () => {
     const { container } = render(<StatCard delta="-2.1%" label="Revenue" value="$48.2k" />);
     const root = container.firstElementChild as HTMLElement;

@@ -191,6 +191,9 @@ export const styles = stylex.create({
   valueDanger: {
     color: cssVar.colorError,
   },
+  valueSuccess: {
+    color: cssVar.colorSuccess,
+  },
   valueWarning: {
     color: cssVar.colorWarning,
   },

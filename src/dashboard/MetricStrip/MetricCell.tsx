@@ -106,6 +106,7 @@ const MetricBody = ({
               styles.value,
               small && styles.valueSmall,
               item.valueTone === 'danger' && styles.valueDanger,
+              item.valueTone === 'success' && styles.valueSuccess,
               item.valueTone === 'warning' && styles.valueWarning,
               skin.value,
             ],

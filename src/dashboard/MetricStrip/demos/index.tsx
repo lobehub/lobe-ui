@@ -12,6 +12,7 @@ export default () => (
       },
       { delta: '-3.1%', direction: 'down', label: 'Requests', value: '1.2M' },
       { href: '#errors', label: 'Errors', value: 37, valueTone: 'danger' },
+      { label: 'Uptime', value: '99.98%', valueTone: 'success' },
       { label: 'Pending reviews', loading: true, value: 0 },
     ]}
   />

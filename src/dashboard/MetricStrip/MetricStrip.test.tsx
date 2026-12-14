@@ -33,6 +33,21 @@ describe('MetricStrip', () => {
     );
   });
 
+  test('valueTone marks the figure, and success is one of the tones', () => {
+    const { container } = render(
+      <MetricStrip
+        items={[
+          { label: 'Errors', value: '37', valueTone: 'danger' },
+          { label: 'Uptime', value: '99.98%', valueTone: 'success' },
+        ]}
+      />,
+    );
+    const tones = [
+      ...container.querySelectorAll<HTMLElement>('.lobe-dashboard-metric-strip__value'),
+    ].map((value) => value.dataset.tone);
+    expect(tones).toEqual(['danger', 'success']);
+  });
+
   test('size="small" marks the strip and columns fix the count', () => {
     const { container } = render(<MetricStrip columns={4.6} items={items} size="small" />);
     const strip = container.firstElementChild as HTMLElement;
