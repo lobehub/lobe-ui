@@ -51,6 +51,22 @@ export const sheetStyles = stylex.create({
   headerButtonActive: {
     color: cssVar.colorPrimary,
   },
+  headerPlain: {
+    borderColor: 'currentcolor',
+    borderStyle: 'none',
+    borderWidth: 0,
+    font: 'inherit',
+    marginBlock: -10,
+    overflow: 'hidden',
+    paddingBlock: 10,
+    paddingInline: 0,
+    backgroundColor: 'transparent',
+    color: 'inherit',
+    cursor: 'pointer',
+    textAlign: 'start',
+    textOverflow: 'ellipsis',
+    minWidth: 0,
+  },
   headerTitle: {
     cursor: 'pointer',
     marginBlock: -10,

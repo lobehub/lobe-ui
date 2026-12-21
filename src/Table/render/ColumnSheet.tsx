@@ -77,7 +77,20 @@ const ColumnSheet = <T,>({
   const filterGlyph = typeof filterIcon === 'function' ? filterIcon(filtered) : filterIcon;
   const filteredCount = filters ? filterState?.filteredKeys?.length : undefined;
 
-  const trigger = (
+  const plain = !sorter && !filterable;
+  const trigger = plain ? (
+    <button
+      aria-expanded={open}
+      aria-haspopup="dialog"
+      aria-label={`${label}: ${t('table.columnOptions')}`}
+      className={sx(sheetStyles.headerPlain, focusRing.info)}
+      ref={triggerRef}
+      type="button"
+      onClick={openSheet}
+    >
+      {title}
+    </button>
+  ) : (
     <>
       <span className={sx(sheetStyles.headerTitle)} onClick={openSheet}>
         {title}
@@ -87,11 +100,7 @@ const ColumnSheet = <T,>({
         aria-haspopup="dialog"
         ref={triggerRef}
         type="button"
-        aria-label={`${label}: ${[
-          sorter && locale.sortTitle,
-          filterable && t('table.filter'),
-          !sorter && !filterable && t('table.columnOptions'),
-        ]
+        aria-label={`${label}: ${[sorter && locale.sortTitle, filterable && t('table.filter')]
           .filter(Boolean)
           .join(', ')}`}
         className={clsx(
