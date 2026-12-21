@@ -149,8 +149,10 @@ export const useViewContexts = <T>({
 
   const triggerSort = useEventCallback(state.triggerSort);
   const triggerFilter = useEventCallback(state.triggerFilter);
+  const countFiltered = useEventCallback(state.countFiltered);
   const headerValue = useMemo(
     (): HeaderView<T> => ({
+      countFiltered,
       filterStates: state.filterStates,
       getPopupContainer,
       locale: tableLocale,
@@ -163,6 +165,7 @@ export const useViewContexts = <T>({
       triggerSort,
     }),
     [
+      countFiltered,
       state.filterStates,
       getPopupContainer,
       tableLocale,

@@ -3,18 +3,11 @@
 import * as stylex from '@stylexjs/stylex';
 import clsx from 'clsx';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
-import {
-  type KeyboardEvent,
-  memo,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react';
+import { type KeyboardEvent, memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { useControlledState } from '@/hooks/useControlledState';
 import { useEventCallback } from '@/hooks/useEventCallback';
+import { useIsXs } from '@/hooks/useIsXs';
 import { Input } from '@/Input';
 import Select from '@/Select';
 import { styleProps } from '@/styles/stylex/props';
@@ -25,8 +18,6 @@ import { paginationJumpMarker } from './marker.stylex';
 import { paginationClasses } from './stable';
 import { styles } from './style';
 import type { PaginationItemType, PaginationProps } from './type';
-
-const XS_QUERY = '(max-width: 575px)';
 
 /** One-line dots that swap to a double chevron on hover / focus of the jump item. */
 const JumpIcon = ({ direction }: { direction: 'next' | 'prev' }) => {
@@ -39,24 +30,6 @@ const JumpIcon = ({ direction }: { direction: 'next' | 'prev' }) => {
       <Icon aria-hidden size={14} {...stylex.props(styles.ellipsisIcon)} />
     </>
   );
-};
-
-const canMatchMedia = () =>
-  typeof window !== 'undefined' && typeof window.matchMedia === 'function';
-
-const subscribeXs = (onChange: () => void) => {
-  if (!canMatchMedia()) return () => {};
-  const query = window.matchMedia(XS_QUERY);
-  query.addEventListener?.('change', onChange);
-  return () => query.removeEventListener?.('change', onChange);
-};
-const getXs = () => canMatchMedia() && window.matchMedia(XS_QUERY).matches;
-const getServerXs = () => false;
-
-/** Whether the viewport is antd's `xs` breakpoint; only tracked when `enabled`. */
-const useIsXs = (enabled: boolean) => {
-  const isXs = useSyncExternalStore(subscribeXs, getXs, getServerXs);
-  return enabled && isXs;
 };
 
 const Pagination = memo<PaginationProps>(

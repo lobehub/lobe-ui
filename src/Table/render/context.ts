@@ -92,6 +92,7 @@ export const SelectionContext = createContext<SelectionView | null>(null);
 export const useSelectionView = <T>() => use(SelectionContext) as SelectionView<T>;
 
 export interface HeaderView<T = any> {
+  countFiltered: (columnKey: string, filteredKeys: FilterKeys) => number | undefined;
   filterStates: readonly FilterState<T>[];
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   locale: TableLocale;

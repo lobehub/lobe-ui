@@ -85,6 +85,8 @@ Columns can also be declared as `Table.Column` / `Table.ColumnGroup` children in
 
 `sorter` takes a compare function, `defaultSortOrder` sets the initial order and `sortDirections` limits the cycle (Name only sorts descending). `sorter: { compare, multiple }` joins a multi-column sort (`multipleSorter`); a higher `multiple` sorts first, and with more than one active sorter `onChange` receives an array of `{ column, columnKey, field, order }`. `showSorterTooltip={{ target: 'sorter-icon' }}` moves the hint tooltip from the whole header to the sort icon. Sort and filter both use a small borderless `ActionIcon` (the sort control owns the click; the title stays a plain span so there is no nested button). The sort glyph is `ArrowUpDown` while unsorted, `ArrowUpToLine` ascending and `ArrowDownFromLine` descending (primary color while sorted); `sortIcon` replaces the glyph.
 
+On a phone (up to 575px wide) the sort and filter icons become one button per column. It opens a bottom sheet with the sort orders and the filter options; a sort applies at once, and filters apply with the button below them. That button says how many rows are left when the table can count them (every active filter has `onFilter` and there is no `pagination.total`), otherwise "Apply"; a custom `locale.filterConfirm` replaces both. Dragging the sheet down closes it and follows `filterOnClose`. `filterDropdown` renders in the same sheet, where `filterDropdownProps.placement` and `style` have no effect.
+
 <Demo of={DemoFilterSorter} layout="bare" />
 
 ## Reset filters and sorters

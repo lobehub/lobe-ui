@@ -185,6 +185,25 @@
     }
   }
 
+  .lobe-pro-table-status-processing {
+    color: var(--lobe-color-primary);
+    animation: lobe-pro-table-status-pulse 1.2s ease-out infinite;
+  }
+
+  @media (width <= 575px) {
+    .lobe-pro-table-density-item {
+      height: 48px;
+      padding-inline: 12px;
+      font-size: 15px;
+    }
+
+    .lobe-pro-table-setting-item {
+      min-height: 48px;
+      padding-inline: 8px 16px;
+      font-size: 15px;
+    }
+  }
+
   @keyframes lobe-pro-table-status-pulse {
     0% {
       box-shadow: 0 0 0 0 color-mix(in srgb, currentcolor 40%, transparent);
@@ -193,10 +212,5 @@
     100% {
       box-shadow: 0 0 0 4px transparent;
     }
-  }
-
-  .lobe-pro-table-status-processing {
-    color: var(--lobe-color-primary);
-    animation: lobe-pro-table-status-pulse 1.2s ease-out infinite;
   }
 }

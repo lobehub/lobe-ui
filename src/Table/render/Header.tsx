@@ -6,6 +6,7 @@ import { ArrowDownFromLine, ArrowUpDown, ArrowUpToLine } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import ActionIcon from '@/ActionIcon';
+import { useIsXs } from '@/hooks/useIsXs';
 import Tooltip from '@/Tooltip';
 
 import { TableHeader, TableHeaderCell, TableRow } from '../atoms';
@@ -22,6 +23,7 @@ import type {
   TableLocale,
   TableSorterTooltipProps,
 } from '../type';
+import ColumnSheet from './ColumnSheet';
 import { useHeaderView, useTableView } from './context';
 import FilterDropdown from './FilterDropdown';
 import { SelectionHeaderTitle } from './SelectionCells';
@@ -48,6 +50,7 @@ interface HeaderParts {
 const useDataHeader = <T,>(source: ColumnSource<T>): HeaderParts => {
   const { prefixCls } = useTableView<T>();
   const header = useHeaderView<T>();
+  const isXs = useIsXs();
   const column = source.column as TableColumnType<T>;
   const { id } = source;
   const {
@@ -70,35 +73,36 @@ const useDataHeader = <T,>(source: ColumnSource<T>): HeaderParts => {
     titleNode
   );
 
-  const filterNode =
-    filters || filterDropdown ? (
-      <FilterDropdown<T>
-        column={column}
-        columnKey={id}
-        filterState={header.filterStates.find(({ key }) => key === id)}
-        getPopupContainer={header.getPopupContainer}
-        label={titleText ?? id}
-        locale={header.locale}
-        triggerFilter={header.triggerFilter}
-      />
-    ) : null;
-  const hasControls = Boolean(sorter) || Boolean(filterNode);
+  const filterable = Boolean(filters || filterDropdown);
+  const hasControls = Boolean(sorter) || filterable;
+  const directions = sortDirections ?? header.sortDirections;
+  const sortBy = (sortOrder: SortOrder | undefined) =>
+    header.triggerSort({
+      column: column as TableColumn<T>,
+      key: id,
+      multiplePriority: getMultiplePriority(column as TableColumn<T>),
+      sortOrder,
+    });
+  const filterProps = {
+    column,
+    columnKey: id,
+    filterState: header.filterStates.find(({ key }) => key === id),
+    getPopupContainer: header.getPopupContainer,
+    label: titleText ?? id,
+    locale: header.locale,
+    triggerFilter: header.triggerFilter,
+  };
+  const opensSheet = isXs && hasControls;
 
   let sorterNode: ReactNode = null;
-  if (sorter) {
-    const nextOrder = getNextSortOrder(sortDirections ?? header.sortDirections, order);
+  if (sorter && !opensSheet) {
+    const nextOrder = getNextSortOrder(directions, order);
     const showTooltip = showSorterTooltip ?? header.showSorterTooltip;
     const { target, ...tooltipOptions } =
       typeof showTooltip === 'object' ? showTooltip : ({} as TableSorterTooltipProps);
     const tooltipProps = { title: sortTipOf(nextOrder, header.locale), ...tooltipOptions };
     const iconOnlyTooltip = Boolean(showTooltip) && target === 'sorter-icon';
-    const onSort = () =>
-      header.triggerSort({
-        column: column as TableColumn<T>,
-        key: id,
-        multiplePriority: getMultiplePriority(column as TableColumn<T>),
-        sortOrder: nextOrder,
-      });
+    const onSort = () => sortBy(nextOrder);
     const sortAction = (
       <ActionIcon
         active={Boolean(order)}
@@ -149,8 +153,22 @@ const useDataHeader = <T,>(source: ColumnSource<T>): HeaderParts => {
     className: order ? `${prefixCls}-column-sort` : undefined,
     content: hasControls ? (
       <span className={sx(styles.headerInner)}>
-        {sorterNode ?? titleContent}
-        {filterNode}
+        {opensSheet ? (
+          <ColumnSheet<T>
+            {...filterProps}
+            countFiltered={header.countFiltered}
+            order={order}
+            sheetTitle={titleNode}
+            sortDirections={directions}
+            title={titleContent}
+            onSort={sortBy}
+          />
+        ) : (
+          <>
+            {sorterNode ?? titleContent}
+            {filterable && <FilterDropdown<T> {...filterProps} />}
+          </>
+        )}
       </span>
     ) : (
       titleContent

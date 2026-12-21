@@ -161,6 +161,18 @@ export const useTableState = <T>({
     report('filter', firstPage, nextStates, sortStates);
   };
 
+  const countFiltered = (columnKey: string, filteredKeys: FilterKeys): number | undefined => {
+    if (config?.total) return undefined;
+    const nextStates = filterStates.map((item) =>
+      item.key === columnKey ? { ...item, filteredKeys } : item,
+    );
+    const local = nextStates.every(
+      ({ column, filteredKeys: keys, key }) =>
+        Boolean(column.onFilter) || (key !== columnKey && !keys?.length),
+    );
+    return local ? filterData(dataSource, nextStates, childrenColumnName).length : undefined;
+  };
+
   const titleProps = useMemo(
     (): TableColumnTitleProps<T> => ({
       filters,
@@ -177,6 +189,7 @@ export const useTableState = <T>({
   return {
     clampPage,
     config,
+    countFiltered,
     data,
     filterStates,
     filters,
