@@ -5,7 +5,7 @@ import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import ConfigProvider from '@/ConfigProvider';
 
 import ProTable from '../ProTable';
-import type { ProColumns } from '../type';
+import type { ProColumns, ProTableProps } from '../type';
 
 interface Row {
   id: string;
@@ -44,7 +44,10 @@ afterAll(() => {
 
 afterEach(cleanup);
 
-const renderTable = (onSizeChange?: (size: string) => void) =>
+const renderTable = (
+  onSizeChange?: (size: string) => void,
+  props: Partial<ProTableProps<Row>> = {},
+) =>
   render(
     <ConfigProvider motion={motion}>
       <ProTable<Row>
@@ -53,6 +56,7 @@ const renderTable = (onSizeChange?: (size: string) => void) =>
         rowKey="id"
         search={false}
         onSizeChange={onSizeChange}
+        {...props}
       />
     </ConfigProvider>,
   );
@@ -80,4 +84,37 @@ it('opens density in a sheet and closes it on a pick', async () => {
   fireEvent.click(openOption(1).getByRole('menuitemradio', { name: 'Compact' }));
   expect(onSizeChange).toHaveBeenCalledWith('small');
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+});
+
+it('hides a column from its header sheet', async () => {
+  renderTable();
+  fireEvent.click(screen.getByRole('button', { name: 'Owner: Column options' }));
+  fireEvent.click(
+    within(screen.getByRole('dialog')).getByRole('button', { name: 'Hide this column' }),
+  );
+  await waitFor(() => expect(headers()).toEqual(['Name']));
+  expect(screen.queryByRole('button', { name: 'Name: Column options' })).toBeNull();
+});
+
+it('locks the list title in the column settings', () => {
+  renderTable(undefined, { mobileView: 'auto' });
+  const sheet = openOption(2);
+  expect(sheet.queryByRole('checkbox', { name: 'Name' })).toBeNull();
+  expect(sheet.getByText('Title')).toBeTruthy();
+  expect(sheet.getByRole('checkbox', { name: 'Owner' })).toBeTruthy();
+});
+
+it('places value types in the list without listSlot', () => {
+  renderTable(undefined, {
+    columns: [
+      { title: '#', valueType: 'index' },
+      { dataIndex: 'name', title: 'Name' },
+      { dataIndex: 'owner', title: 'Owner', valueEnum: { Ada: { text: 'Ada L.' } } },
+      { dataIndex: 'spend', title: 'Spend', valueType: 'money' },
+      { render: () => [<button key="edit">Edit</button>], title: 'Action', valueType: 'option' },
+    ],
+    dataSource: [{ id: '1', name: 'gateway', owner: 'Ada', spend: 5 } as Row],
+    mobileView: 'list',
+  });
+  expect(screen.getByRole('listitem').textContent).toBe('gateway¥5.00Ada L.');
 });

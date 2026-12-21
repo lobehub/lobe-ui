@@ -92,7 +92,9 @@ const useDataHeader = <T,>(source: ColumnSource<T>): HeaderParts => {
     locale: header.locale,
     triggerFilter: header.triggerFilter,
   };
-  const opensSheet = isXs && hasControls;
+  const onHide =
+    isXs && header.hideableColumns?.has(id) ? () => header.onHideColumn?.(id) : undefined;
+  const opensSheet = isXs && (hasControls || Boolean(onHide));
 
   let sorterNode: ReactNode = null;
   if (sorter && !opensSheet) {
@@ -151,28 +153,30 @@ const useDataHeader = <T,>(source: ColumnSource<T>): HeaderParts => {
       className: clsx(sorter && `${prefixCls}-column-has-sorters`, cell?.className),
     },
     className: order ? `${prefixCls}-column-sort` : undefined,
-    content: hasControls ? (
-      <span className={sx(styles.headerInner)}>
-        {opensSheet ? (
-          <ColumnSheet<T>
-            {...filterProps}
-            countFiltered={header.countFiltered}
-            order={order}
-            sheetTitle={titleNode}
-            sortDirections={directions}
-            title={titleContent}
-            onSort={sortBy}
-          />
-        ) : (
-          <>
-            {sorterNode ?? titleContent}
-            {filterable && <FilterDropdown<T> {...filterProps} />}
-          </>
-        )}
-      </span>
-    ) : (
-      titleContent
-    ),
+    content:
+      hasControls || opensSheet ? (
+        <span className={sx(styles.headerInner)}>
+          {opensSheet ? (
+            <ColumnSheet<T>
+              {...filterProps}
+              countFiltered={header.countFiltered}
+              order={order}
+              sheetTitle={titleNode}
+              sortDirections={directions}
+              title={titleContent}
+              onHide={onHide}
+              onSort={sortBy}
+            />
+          ) : (
+            <>
+              {sorterNode ?? titleContent}
+              {filterable && <FilterDropdown<T> {...filterProps} />}
+            </>
+          )}
+        </span>
+      ) : (
+        titleContent
+      ),
   };
 };
 

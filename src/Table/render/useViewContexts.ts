@@ -3,9 +3,10 @@ import { type CSSProperties, useMemo } from 'react';
 import { useEventCallback } from '@/hooks/useEventCallback';
 
 import { PREFIX_CLS } from '../constants';
+import type { TableInternalProps } from '../internal';
 import { DEFAULT_SORT_DIRECTIONS } from '../pipeline/useSorter';
 import type { NormalizedSemantic } from '../semantic';
-import type { TableProps, TableSorterTooltipProps } from '../type';
+import type { TableSorterTooltipProps } from '../type';
 import type { useTableController } from '../useTableController';
 import type { HeaderView, SelectionView, TableComponentSet, TableViewValue } from './context';
 
@@ -13,7 +14,7 @@ const DEFAULT_SORTER_TOOLTIP: TableSorterTooltipProps = { target: 'full-header' 
 
 interface ViewContextsOptions<T> {
   controller: ReturnType<typeof useTableController<T>>;
-  props: TableProps<T>;
+  props: TableInternalProps<T>;
   semanticClassNames: NormalizedSemantic<string>;
   semanticStyles: NormalizedSemantic<CSSProperties>;
 }
@@ -27,6 +28,8 @@ export const useViewContexts = <T>({
   const {
     components,
     expandable,
+    hideableColumns,
+    onHideColumn,
     getPopupContainer,
     onHeaderRow,
     onRow,
@@ -149,11 +152,17 @@ export const useViewContexts = <T>({
 
   const triggerSort = useEventCallback(state.triggerSort);
   const triggerFilter = useEventCallback(state.triggerFilter);
+  const applyFilters = useEventCallback(state.applyFilters);
+  const clearSort = useEventCallback(state.clearSort);
   const countFiltered = useEventCallback(state.countFiltered);
   const headerValue = useMemo(
     (): HeaderView<T> => ({
+      applyFilters,
+      clearSort,
       countFiltered,
       filterStates: state.filterStates,
+      hideableColumns,
+      onHideColumn,
       getPopupContainer,
       locale: tableLocale,
       onHeaderRow,
@@ -165,8 +174,12 @@ export const useViewContexts = <T>({
       triggerSort,
     }),
     [
+      applyFilters,
+      clearSort,
       countFiltered,
       state.filterStates,
+      hideableColumns,
+      onHideColumn,
       getPopupContainer,
       tableLocale,
       onHeaderRow,

@@ -148,6 +148,10 @@ const raw = stylex.create({
     paddingBlockEnd: 8,
     paddingBlockStart: 4,
   },
+  settingItemTag: {
+    color: cssVar.colorTextDescription,
+    fontSize: cssVar.fontSizeSM,
+  },
   settingItemTitle: {
     flex: '1',
     overflow: 'hidden',
@@ -249,6 +253,7 @@ export const styles = {
   settingHeader: cls(raw.settingHeader),
   settingItem: `${PRO_PREFIX_CLS}-setting-item`,
   settingItemActions: `${PRO_PREFIX_CLS}-setting-item-actions`,
+  settingItemTag: cls(raw.settingItemTag),
   settingItemTitle: cls(raw.settingItemTitle),
   settingList: cls(raw.settingList),
   status: cls(raw.status),

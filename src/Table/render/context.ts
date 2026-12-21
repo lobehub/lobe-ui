@@ -12,7 +12,7 @@ import {
 import type { LeafColumnModel } from '../engine/types';
 import type { ColumnSource } from '../pipeline/normalizeColumns';
 import type { ExpandType } from '../pipeline/useExpandable';
-import type { FilterKeys, FilterState } from '../pipeline/useFilter';
+import type { FilterKeys, FiltersState, FilterState } from '../pipeline/useFilter';
 import type { MergedSelectionItem, SelectionActions } from '../pipeline/useSelection';
 import type { SortState } from '../pipeline/useSorter';
 import type { NormalizedSemantic } from '../semantic';
@@ -92,14 +92,18 @@ export const SelectionContext = createContext<SelectionView | null>(null);
 export const useSelectionView = <T>() => use(SelectionContext) as SelectionView<T>;
 
 export interface HeaderView<T = any> {
-  countFiltered: (columnKey: string, filteredKeys: FilterKeys) => number | undefined;
+  applyFilters: (changes: FiltersState) => void;
+  clearSort: () => void;
+  countFiltered: (changes: FiltersState) => number | undefined;
   filterStates: readonly FilterState<T>[];
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
+  hideableColumns?: ReadonlySet<string>;
   locale: TableLocale;
   onHeaderRow?: (
     columns: readonly TableColumn<T>[],
     index?: number,
   ) => HTMLAttributes<HTMLTableRowElement>;
+  onHideColumn?: (columnKey: string) => void;
   showSorterTooltip: boolean | TableSorterTooltipProps;
   sortDirections: SortOrder[];
   sortStates: readonly SortState<T>[];

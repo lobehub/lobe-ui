@@ -371,6 +371,8 @@ export interface ProTableLocale {
   fixedStart?: string;
   fixedStartTitle?: ReactNode;
   fullScreen?: string;
+  /** Marks the column used as the title of the phone list in the column settings. */
+  listTitle?: string;
   moveDown?: string;
   moveUp?: string;
   noFixed?: string;

@@ -23,11 +23,16 @@ import { useTranslation } from '@/i18n/useTranslation';
 import Spin from '@/Spin';
 import { useSkin } from '@/styles/skin';
 
+import { TableElement, TableRoot } from './atoms';
 import Column from './Column';
 import ColumnGroup from './ColumnGroup';
 import { PREFIX_CLS } from './constants';
 import { getStickyOffsets } from './engine/fixed';
 import type { TableInternalProps } from './internal';
+import { ListPager } from './mobile/ListPager';
+import { ListToolbar } from './mobile/ListToolbar';
+import { ListView } from './mobile/ListView';
+import { useMobileView } from './mobile/useMobileView';
 import { EXPAND_COLUMN } from './pipeline/columnUtils';
 import { searchRows } from './pipeline/searchRows';
 import {
@@ -41,7 +46,7 @@ import { HeaderContext, SelectionContext, TableViewContext } from './render/cont
 import FixedFrost from './render/FixedFrost';
 import TableLoadingSkeleton from './render/LoadingSkeleton';
 import { renderPaginationBars } from './render/PaginationBar';
-import { TableSummary } from './render/Summary';
+import { SummaryFooter, SummaryProvider, TableSummary } from './render/Summary';
 import { toTableRef } from './render/tableHelpers';
 import TableView from './render/TableView';
 import { TableTitleBar } from './render/TitleBar';
@@ -128,6 +133,7 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
     semanticStyles,
   });
   const leafColumns = model.leafColumns;
+  const mobile = useMobileView(controller, props);
 
   const {
     spinning: isLoading = true,
@@ -177,8 +183,20 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
     [controller.columnWidths, leafColumns],
   );
 
-  const pager =
-    paginationVariant === 'compact'
+  const pager = mobile.active
+    ? {
+        bottom: state.config && (
+          <ListPager
+            config={state.config}
+            framed={!mobile.list || variant !== 'borderless'}
+            page={state.page}
+            total={state.total}
+            onChange={state.onPaginationChange}
+          />
+        ),
+        top: null,
+      }
+    : paginationVariant === 'compact'
       ? {
           bottom:
             state.config && sourceRows.length > state.page.pageSize ? (
@@ -211,6 +229,15 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
 
   // The loading mask is a sibling of the table, so it needs the column count here to stack
   // above fixed cells (z-index up to 2 × columns).
+  const listSummary = mobile.list && summaryNode && (
+    <SummaryProvider value={{ leaves: leafColumns, offsets }}>
+      <TableRoot size={size}>
+        <TableElement style={{ minWidth: '100%' }}>
+          <SummaryFooter>{summaryNode}</SummaryFooter>
+        </TableElement>
+      </TableRoot>
+    </SummaryProvider>
+  );
   const titleBarVisible = searchable || (titleBar && Boolean(title));
   const tableSkin = stylex.props(skin.table);
 
@@ -258,6 +285,13 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                   }}
                 />
               )}
+              {mobile.active && (
+                <ListToolbar
+                  framed={!mobile.list || variant !== 'borderless'}
+                  mobile={mobile}
+                  selectable={Boolean(rowSelection)}
+                />
+              )}
               <div
                 data-table-wrapper=""
                 style={frameStyle}
@@ -269,34 +303,56 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                   ).className
                 }
               >
-                <TableView<T>
-                  bodyRef={controller.bodyRef}
-                  className={tableSkin.className}
-                  colWidths={controller.columnWidths}
-                  emptyNode={emptyNode}
-                  fixFooter={fixFooter}
-                  fixHeader={controller.fixHeader}
-                  footer={footer ? footer(rows) : undefined}
-                  grouped={controller.grouped}
-                  headerRows={model.headerRows}
-                  hoverable={rowHoverable}
-                  offsets={offsets}
-                  rows={model.rows}
-                  scrollX={controller.scrollX}
-                  scrollY={scroll?.y}
-                  showHeader={showHeader}
-                  size={size}
-                  sticky={stickyConfig}
-                  style={tableSkin.style}
-                  summaryNode={summaryNode}
-                  tableLayout={controller.tableLayout}
-                  title={title && !titleBarVisible ? title(rows) : undefined}
-                  variant={variant}
-                  virtual={controller.virtualInput}
-                  virtualScrollRef={controller.virtualScrollRef}
-                  onColumnResize={controller.onColumnResize}
-                  onScroll={onScroll}
-                />
+                {mobile.list ? (
+                  <ListView<T>
+                    bodyRef={controller.bodyRef}
+                    emptyNode={emptyNode}
+                    footer={footer ? footer(rows) : undefined}
+                    loadingRows={isLoading ? Math.min(5, state.page.pageSize) : 0}
+                    renderListItem={props.renderListItem}
+                    rows={model.rows}
+                    scrollY={scroll?.y}
+                    selecting={mobile.selecting}
+                    showHeader={showHeader}
+                    size={size}
+                    sticky={stickyConfig}
+                    summary={listSummary}
+                    title={title && !titleBarVisible ? title(rows) : undefined}
+                    variant={variant}
+                    onScroll={onScroll}
+                    onSelectingChange={rowSelection && mobile.setSelecting}
+                    onSortOpen={() => mobile.setSortOpen(true)}
+                  />
+                ) : (
+                  <TableView<T>
+                    bodyRef={controller.bodyRef}
+                    className={tableSkin.className}
+                    colWidths={controller.columnWidths}
+                    emptyNode={emptyNode}
+                    fixFooter={fixFooter}
+                    fixHeader={controller.fixHeader}
+                    footer={footer ? footer(rows) : undefined}
+                    grouped={controller.grouped}
+                    headerRows={model.headerRows}
+                    hoverable={rowHoverable}
+                    offsets={offsets}
+                    rows={model.rows}
+                    scrollX={controller.scrollX}
+                    scrollY={scroll?.y}
+                    showHeader={showHeader}
+                    size={size}
+                    sticky={stickyConfig}
+                    style={tableSkin.style}
+                    summaryNode={summaryNode}
+                    tableLayout={controller.tableLayout}
+                    title={title && !titleBarVisible ? title(rows) : undefined}
+                    variant={variant}
+                    virtual={controller.virtualInput}
+                    virtualScrollRef={controller.virtualScrollRef}
+                    onColumnResize={controller.onColumnResize}
+                    onScroll={onScroll}
+                  />
+                )}
                 {isLoading && (
                   <div {...stylex.props(styles.loading)} data-table-loading="">
                     <Block
@@ -311,7 +367,7 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                     </Block>
                   </div>
                 )}
-                {hasFixedColumn && <FixedFrost rootRef={rootRef} />}
+                {hasFixedColumn && !mobile.list && <FixedFrost rootRef={rootRef} />}
               </div>
               {pager.bottom}
             </div>

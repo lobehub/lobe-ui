@@ -27,6 +27,7 @@ interface ToolbarOptionsProps {
   reloading: boolean;
   settingColumns: SettingColumn[];
   size: ProTableDensity;
+  titleKey?: string;
 }
 
 const ToolbarOptions = ({
@@ -42,6 +43,7 @@ const ToolbarOptions = ({
   reloading,
   settingColumns,
   size,
+  titleKey,
 }: ToolbarOptionsProps) => {
   const [open, setOpen] = useState<{ anchor: HTMLElement; key: string } | null>(null);
   const toggle = (key: string, event: unknown) => {
@@ -146,6 +148,7 @@ const ToolbarOptions = ({
           locale={locale}
           showListItemOption={settingProps.showListItemOption}
           state={columnsState}
+          titleKey={titleKey}
           onChange={onColumnsStateChange}
           onReset={onColumnsStateReset}
         />
