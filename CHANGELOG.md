@@ -2,6 +2,40 @@
 
 # Changelog
 
+## [Version&nbsp;6.32.0](https://github.com/lobehub/lobe-ui/compare/v6.31.0...v6.32.0)
+
+<sup>Released on **2026-12-21**</sup>
+
+#### ✨ Features
+
+- **table**: Open sort, filter and column settings in a bottom sheet on phones, show rows as a list on phones.
+
+#### 🐛 Bug Fixes
+
+- **table**: Keep columns readable when a fixed layout runs out of room.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **table**: Open sort, filter and column settings in a bottom sheet on phones, closes [#865](https://github.com/lobehub/lobe-ui/issues/865) ([f0ccc99](https://github.com/lobehub/lobe-ui/commit/f0ccc99))
+- **table**: Show rows as a list on phones, closes [#866](https://github.com/lobehub/lobe-ui/issues/866) ([1d0e231](https://github.com/lobehub/lobe-ui/commit/1d0e231))
+
+#### What's fixed
+
+- **table**: Keep columns readable when a fixed layout runs out of room, closes [#864](https://github.com/lobehub/lobe-ui/issues/864) ([4bc9d13](https://github.com/lobehub/lobe-ui/commit/4bc9d13))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ## [Version&nbsp;6.31.0](https://github.com/lobehub/lobe-ui/compare/v6.30.0...v6.31.0)
 
 <sup>Released on **2026-12-14**</sup>
