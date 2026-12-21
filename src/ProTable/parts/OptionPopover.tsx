@@ -9,14 +9,22 @@ export interface OptionPopoverProps {
   children: ReactNode;
   onOpenChange: (open: boolean) => void;
   open: boolean;
+  sheetExtra?: ReactNode;
   title: ReactNode;
 }
 
-const OptionPopover = ({ anchor, children, onOpenChange, open, title }: OptionPopoverProps) => {
+const OptionPopover = ({
+  anchor,
+  children,
+  onOpenChange,
+  open,
+  sheetExtra,
+  title,
+}: OptionPopoverProps) => {
   const isXs = useIsXs();
   if (isXs) {
     return (
-      <MobileSheet open={open} title={title} onClose={() => onOpenChange(false)}>
+      <MobileSheet extra={sheetExtra} open={open} title={title} onClose={() => onOpenChange(false)}>
         {children}
       </MobileSheet>
     );

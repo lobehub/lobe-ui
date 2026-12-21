@@ -138,7 +138,7 @@ const raw = stylex.create({
     paddingBlockStart: 6,
   },
   settingHeader: {
-    paddingInline: 12,
+    paddingInline: { default: 12, [phone]: 16 },
     alignItems: 'center',
     borderBlockEndColor: cssVar.colorSplit,
     borderBlockEndStyle: 'solid',

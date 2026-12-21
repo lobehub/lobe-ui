@@ -4,6 +4,7 @@ import { Check, Fullscreen, Minimize, RotateCw, Rows3, Settings } from 'lucide-r
 import { useState } from 'react';
 
 import ActionIconGroup, { type ActionIconGroupItemType } from '@/ActionIconGroup';
+import Button from '@/Button';
 
 import type { ProTableLocaleResolved } from '../locale';
 import { PRO_PREFIX_CLS, styles } from '../style';
@@ -131,6 +132,11 @@ const ToolbarOptions = ({
         anchor={open?.key === 'setting' ? open.anchor : null}
         open={open?.key === 'setting'}
         title={locale.columnSetting}
+        sheetExtra={
+          <Button size="small" type="text" onClick={onColumnsStateReset}>
+            {locale.columnSettingReset}
+          </Button>
+        }
         onOpenChange={(next) => !next && close()}
       >
         <ColumnSetting

@@ -24,6 +24,15 @@ export const fixedGroupOf = (fixed: ProTableColumnsStateItem['fixed']): FixedGro
   return 'none';
 };
 
+const sheetRow = {
+  alignItems: 'center',
+  flex: 1,
+  flexDirection: 'row-reverse',
+  justifyContent: 'space-between',
+  minHeight: 48,
+  minWidth: 0,
+} as const;
+
 export interface ColumnSettingProps {
   checkable?: boolean;
   columns: SettingColumn[];
@@ -103,7 +112,7 @@ const ColumnSetting = ({
         checked={isShown(column.key)}
         disabled={column.disabled}
         size={isXs ? 20 : undefined}
-        style={isXs ? { alignItems: 'center', flex: 1, minHeight: 48 } : undefined}
+        style={isXs ? sheetRow : undefined}
         onChange={(checked) => patch(column.key, { show: checked })}
       >
         <span className={styles.settingItemTitle}>{column.title}</span>
@@ -180,6 +189,8 @@ const ColumnSetting = ({
           <Checkbox
             checked={shownCount > 0 && shownCount === toggleable.length}
             indeterminate={shownCount > 0 && shownCount < toggleable.length}
+            size={isXs ? 20 : undefined}
+            style={isXs ? sheetRow : undefined}
             onChange={(checked) => setAll(checked)}
           >
             {locale.columnSettingTitle}
@@ -187,9 +198,11 @@ const ColumnSetting = ({
         ) : (
           <span>{locale.columnSettingTitle}</span>
         )}
-        <Button size="small" variant="link" onClick={onReset}>
-          {locale.columnSettingReset}
-        </Button>
+        {!isXs && (
+          <Button size="small" variant="link" onClick={onReset}>
+            {locale.columnSettingReset}
+          </Button>
+        )}
       </div>
       <div className={styles.settingList}>
         {isXs ? (

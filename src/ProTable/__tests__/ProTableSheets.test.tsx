@@ -70,6 +70,8 @@ it('opens column settings in a sheet on a phone, without the pin actions', () =>
   expect(sheet.queryByRole('button', { name: 'Pin to start' })).toBeNull();
   fireEvent.click(sheet.getByRole('checkbox', { name: 'Owner' }));
   expect(headers()).toEqual(['Name']);
+  fireEvent.click(sheet.getByRole('button', { name: 'Reset' }));
+  expect(headers()).toEqual(['Name', 'Owner']);
 });
 
 it('opens density in a sheet and closes it on a pick', async () => {

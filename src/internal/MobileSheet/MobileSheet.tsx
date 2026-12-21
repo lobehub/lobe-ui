@@ -27,6 +27,7 @@ export interface MobileSheetProps {
   children?: ReactNode;
   className?: string;
   container?: HTMLElement;
+  extra?: ReactNode;
   footer?: ReactNode;
   onClose: () => void;
   open: boolean;
@@ -38,6 +39,7 @@ const MobileSheet = ({
   children,
   className,
   container,
+  extra,
   footer,
   onClose,
   open,
@@ -77,6 +79,7 @@ const MobileSheet = ({
           >
             <span aria-hidden {...stylex.props(styles.grabber)} />
             <DrawerTitle className={stylex.props(styles.title).className}>{title}</DrawerTitle>
+            {extra && <div style={{ flex: 'none', marginInlineStart: 'auto' }}>{extra}</div>}
             <DrawerClose aria-label={t('common.close')} />
           </DrawerHeader>
           <DrawerContent style={footer ? undefined : { paddingBlockEnd }}>
