@@ -4,6 +4,8 @@ import { type ReactNode } from 'react';
 import ActionIcon from '@/ActionIcon';
 import Button from '@/Button';
 import Checkbox from '@/Checkbox/Checkbox';
+import { useIsXs } from '@/hooks/useIsXs';
+import SortableList from '@/SortableList';
 
 import { styles } from '../style';
 import type { ProTableColumnsStateItem, ProTableColumnsStateMap, ProTableLocale } from '../type';
@@ -21,6 +23,15 @@ export const fixedGroupOf = (fixed: ProTableColumnsStateItem['fixed']): FixedGro
   if (fixed === 'right' || fixed === 'end') return 'end';
   return 'none';
 };
+
+const sheetRow = {
+  alignItems: 'center',
+  flex: 1,
+  flexDirection: 'row-reverse',
+  justifyContent: 'space-between',
+  minHeight: 48,
+  minWidth: 0,
+} as const;
 
 export interface ColumnSettingProps {
   checkable?: boolean;
@@ -58,6 +69,7 @@ const ColumnSetting = ({
   showListItemOption = true,
   state,
 }: ColumnSettingProps) => {
+  const isXs = useIsXs();
   const isShown = (key: string) => state[key]?.show !== false;
   const toggleable = columns.filter((column) => !column.disabled);
   const shownCount = toggleable.filter((column) => isShown(column.key)).length;
@@ -76,35 +88,44 @@ const ColumnSetting = ({
   const groups: Record<FixedGroup, SettingColumn[]> = { end: [], none: [], start: [] };
   columns.forEach((column) => groups[fixedGroupOf(state[column.key]?.fixed)].push(column));
 
-  // Reorder within the full list; `order` is rewritten for every column so it stays dense.
+  // `order` is rewritten for every column so it stays dense.
+  const reorder = (keys: string[]) => {
+    const next = { ...state };
+    keys.forEach((key, order) => {
+      next[key] = { ...next[key], order };
+    });
+    onChange(next);
+  };
+
   const move = (key: string, delta: -1 | 1) => {
     const keys = columns.map((column) => column.key);
     const from = keys.indexOf(key);
     const to = from + delta;
     if (from < 0 || to < 0 || to >= keys.length) return;
     [keys[from], keys[to]] = [keys[to], keys[from]];
-    const next = { ...state };
-    keys.forEach((k, order) => {
-      next[k] = { ...next[k], order };
-    });
-    onChange(next);
+    reorder(keys);
   };
+
+  const renderToggle = (column: SettingColumn) =>
+    checkable ? (
+      <Checkbox
+        checked={isShown(column.key)}
+        disabled={column.disabled}
+        size={isXs ? 20 : undefined}
+        style={isXs ? sheetRow : undefined}
+        onChange={(checked) => patch(column.key, { show: checked })}
+      >
+        <span className={styles.settingItemTitle}>{column.title}</span>
+      </Checkbox>
+    ) : (
+      <span className={styles.settingItemTitle}>{column.title}</span>
+    );
 
   const renderItem = (column: SettingColumn, group: FixedGroup) => {
     const position = columns.indexOf(column);
     return (
       <div className={styles.settingItem} data-column-key={column.key} key={column.key}>
-        {checkable ? (
-          <Checkbox
-            checked={isShown(column.key)}
-            disabled={column.disabled}
-            onChange={(checked) => patch(column.key, { show: checked })}
-          >
-            <span className={styles.settingItemTitle}>{column.title}</span>
-          </Checkbox>
-        ) : (
-          <span className={styles.settingItemTitle}>{column.title}</span>
-        )}
+        {renderToggle(column)}
         <span style={{ flex: 1 }} />
         <span className={styles.settingItemActions} data-setting-actions="">
           {showListItemOption && group !== 'start' && (
@@ -168,6 +189,8 @@ const ColumnSetting = ({
           <Checkbox
             checked={shownCount > 0 && shownCount === toggleable.length}
             indeterminate={shownCount > 0 && shownCount < toggleable.length}
+            size={isXs ? 20 : undefined}
+            style={isXs ? sheetRow : undefined}
             onChange={(checked) => setAll(checked)}
           >
             {locale.columnSettingTitle}
@@ -175,18 +198,41 @@ const ColumnSetting = ({
         ) : (
           <span>{locale.columnSettingTitle}</span>
         )}
-        <Button size="small" variant="link" onClick={onReset}>
-          {locale.columnSettingReset}
-        </Button>
+        {!isXs && (
+          <Button size="small" variant="link" onClick={onReset}>
+            {locale.columnSettingReset}
+          </Button>
+        )}
       </div>
       <div className={styles.settingList}>
-        {(['start', 'none', 'end'] as FixedGroup[]).map((group) =>
-          groups[group].length === 0 ? null : (
-            <div data-group={group} key={group}>
-              {pinnedAny && <div className={styles.settingGroupTitle}>{titles[group]}</div>}
-              {groups[group].map((column) => renderItem(column, group))}
-            </div>
-          ),
+        {isXs ? (
+          <SortableList
+            gap={0}
+            items={columns.map((column) => ({ column, id: column.key }))}
+            style={{ margin: 0 }}
+            renderItem={({ column, id }) => (
+              <SortableList.Item className={styles.settingItem} data-column-key={id} id={id}>
+                {draggable && (
+                  <SortableList.DragHandle
+                    aria-label={`${locale.moveUp} / ${locale.moveDown}`}
+                    size={{ blockSize: 40, size: 18 }}
+                    style={{ touchAction: 'none' }}
+                  />
+                )}
+                {renderToggle(column as SettingColumn)}
+              </SortableList.Item>
+            )}
+            onChange={(items) => reorder(items.map(({ id }) => String(id)))}
+          />
+        ) : (
+          (['start', 'none', 'end'] as FixedGroup[]).map((group) =>
+            groups[group].length === 0 ? null : (
+              <div data-group={group} key={group}>
+                {pinnedAny && <div className={styles.settingGroupTitle}>{titles[group]}</div>}
+                {groups[group].map((column) => renderItem(column, group))}
+              </div>
+            ),
+          )
         )}
       </div>
     </div>

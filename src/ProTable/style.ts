@@ -9,6 +9,8 @@ import { proTableClasses } from './stable';
 
 export const PRO_PREFIX_CLS = 'lobe-pro-table';
 
+const phone = '@media (max-width: 575px)';
+
 const raw = stylex.create({
   alert: {
     borderRadius: cssVar.borderRadius,
@@ -125,8 +127,8 @@ const raw = stylex.create({
     paddingBlock: 4,
     display: 'flex',
     flexDirection: 'column',
-    maxHeight: 420,
-    width: 260,
+    maxHeight: { default: 420, [phone]: 'none' },
+    width: { default: 260, [phone]: '100%' },
   },
   settingGroupTitle: {
     paddingInline: 12,
@@ -136,7 +138,7 @@ const raw = stylex.create({
     paddingBlockStart: 6,
   },
   settingHeader: {
-    paddingInline: 12,
+    paddingInline: { default: 12, [phone]: 16 },
     alignItems: 'center',
     borderBlockEndColor: cssVar.colorSplit,
     borderBlockEndStyle: 'solid',

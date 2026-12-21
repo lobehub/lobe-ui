@@ -17,7 +17,8 @@ import { PREFIX_CLS } from '../constants';
 import { flattenFilterKeys } from '../pipeline/useFilter';
 import { styles } from '../style';
 import type { TableColumnFilterItem, TableColumnType, TableLocale } from '../type';
-import { FILTER_CLS, findLineage, sameKeys, sx, textMatches } from './filterUtils';
+import { FILTER_CLS, findLineage, sx, textMatches } from './filterUtils';
+import { sheetStyles } from './sheetStyle';
 
 export interface FilterPanelProps<T> {
   column: TableColumnType<T>;
@@ -32,9 +33,11 @@ export interface FilterPanelProps<T> {
   onConfirm: () => void;
   onReset: () => void;
   onSearchChange: (value: string) => void;
+  resetDisabled: boolean;
   searchValue: string;
   selectedKeys: Key[];
   setSelectedKeys: (keys: Key[]) => void;
+  touch?: boolean;
 }
 
 const FilterPanel = <T,>({
@@ -43,18 +46,13 @@ const FilterPanel = <T,>({
   onConfirm,
   onReset,
   onSearchChange,
+  resetDisabled,
   searchValue,
   selectedKeys,
   setSelectedKeys,
+  touch = false,
 }: FilterPanelProps<T>) => {
-  const {
-    defaultFilteredValue,
-    filterMode = 'menu',
-    filterMultiple = true,
-    filterResetToDefaultFilteredValue,
-    filters,
-    filterSearch = false,
-  } = column;
+  const { filterMode = 'menu', filterMultiple = true, filters, filterSearch = false } = column;
   const normalizedSearch = searchValue.trim().toLowerCase();
   const selectedSet = new Set(selectedKeys.map(String));
   const allKeys = useMemo(() => flattenFilterKeys(filters).map(String), [filters]);
@@ -79,7 +77,10 @@ const FilterPanel = <T,>({
         return [
           <div className={sx(styles.filterGroup)} key={key || index} role="group">
             <div
-              className={clsx(sx(styles.filterGroupTitle), `${FILTER_CLS}-dropdown-submenu-title`)}
+              className={clsx(
+                sx(styles.filterGroupTitle, touch && sheetStyles.caption),
+                `${FILTER_CLS}-dropdown-submenu-title`,
+              )}
             >
               {item.text}
             </div>
@@ -89,16 +90,30 @@ const FilterPanel = <T,>({
       }
       if (normalizedSearch && !matches(item)) return [];
       return [
-        <div className={clsx(sx(styles.filterItem), `${FILTER_CLS}-dropdown-item`)} key={key}>
+        <div
+          key={key}
+          className={clsx(
+            sx(styles.filterItem, touch && sheetStyles.item),
+            `${FILTER_CLS}-dropdown-item`,
+          )}
+        >
           {filterMultiple ? (
             <Checkbox
               checked={selectedSet.has(key)}
+              className={touch ? sx(sheetStyles.itemLabel) : undefined}
+              size={touch ? 20 : undefined}
               onChange={(checked) => toggleKey(key, checked)}
             >
               {item.text}
             </Checkbox>
           ) : (
-            <Radio value={key}>{item.text}</Radio>
+            <Radio
+              className={touch ? sx(sheetStyles.itemLabel) : undefined}
+              size={touch ? 20 : undefined}
+              value={key}
+            >
+              {item.text}
+            </Radio>
           )}
         </div>,
       ];
@@ -123,12 +138,17 @@ const FilterPanel = <T,>({
 
   const renderSearch = () =>
     filterSearch ? (
-      <div className={clsx(sx(styles.filterSearch), `${PREFIX_CLS}-filter-dropdown-search`)}>
+      <div
+        className={clsx(
+          sx(styles.filterSearch, touch && sheetStyles.search),
+          `${PREFIX_CLS}-filter-dropdown-search`,
+        )}
+      >
         <Input
           allowClear
           placeholder={locale.filterSearchPlaceholder}
-          prefix={<Icon icon={Search} size={14} />}
-          size="small"
+          prefix={<Icon icon={Search} size={touch ? 16 : 14} />}
+          size={touch ? 'large' : 'small'}
           value={searchValue}
           onChange={(event) => onSearchChange(event.target.value)}
         />
@@ -160,7 +180,12 @@ const FilterPanel = <T,>({
     body = (
       <>
         {renderSearch()}
-        <div className={clsx(sx(styles.filterTree), `${PREFIX_CLS}-filter-dropdown-tree`)}>
+        <div
+          className={clsx(
+            sx(styles.filterTree, touch && sheetStyles.list),
+            `${PREFIX_CLS}-filter-dropdown-tree`,
+          )}
+        >
           {filterMultiple && (
             <Checkbox
               checked={selectedKeys.length > 0 && selectedKeys.length === allKeys.length}
@@ -179,7 +204,7 @@ const FilterPanel = <T,>({
               checkedKeys={selectedKeys.map(String)}
               multiple={filterMultiple}
               selectedKeys={[]}
-              size="small"
+              size={touch ? 'large' : 'small'}
               treeData={treeData}
               onCheck={(_, { checked, node }) => onTreeCheck(checked, node)}
             />
@@ -192,7 +217,14 @@ const FilterPanel = <T,>({
   } else {
     const items = renderMenuItems(filters);
     const list = (
-      <div className={clsx(sx(styles.filterMenu), `${FILTER_CLS}-dropdown-menu`)}>{items}</div>
+      <div
+        className={clsx(
+          sx(styles.filterMenu, touch && sheetStyles.list),
+          `${FILTER_CLS}-dropdown-menu`,
+        )}
+      >
+        {items}
+      </div>
     );
     body = (
       <>
@@ -213,9 +245,7 @@ const FilterPanel = <T,>({
     );
   }
 
-  const resetDisabled = filterResetToDefaultFilteredValue
-    ? sameKeys((defaultFilteredValue ?? []).map(String), selectedKeys.map(String))
-    : selectedKeys.length === 0;
+  if (touch) return body;
 
   return (
     <>
