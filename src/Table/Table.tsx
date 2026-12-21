@@ -299,6 +299,11 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                   stylex.props(
                     styles.spinContainer,
                     titleBarVisible && chromeStyles.frameRuled,
+                    mobile.active &&
+                      !mobile.list &&
+                      !controller.horizonScroll &&
+                      !stickyConfig.isSticky &&
+                      styles.scrollFrame,
                     skin.frame,
                   ).className
                 }

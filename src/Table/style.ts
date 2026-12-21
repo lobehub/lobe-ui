@@ -149,6 +149,9 @@ export const styles = stylex.create({
   root: {
     minWidth: 0,
   },
+  scrollFrame: {
+    overflowX: 'auto',
+  },
   selection: {
     display: 'inline-flex',
     flexDirection: 'column',
