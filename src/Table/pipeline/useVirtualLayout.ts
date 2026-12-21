@@ -16,7 +16,7 @@ const parseWidth = (total: number, width: number | string | undefined) => {
   return null;
 };
 
-const leavesOf = <T>(columns: readonly NormalizedColumn<T>[]): NormalizedColumn<T>[] =>
+export const leavesOf = <T>(columns: readonly NormalizedColumn<T>[]): NormalizedColumn<T>[] =>
   columns.flatMap((column) => (column.children?.length ? leavesOf(column.children) : [column]));
 
 export const fillColumnWidths = <T>(

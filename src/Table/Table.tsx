@@ -42,7 +42,7 @@ import FixedFrost from './render/FixedFrost';
 import TableLoadingSkeleton from './render/LoadingSkeleton';
 import { renderPaginationBars } from './render/PaginationBar';
 import { TableSummary } from './render/Summary';
-import { resolveSticky, toTableRef } from './render/tableHelpers';
+import { toTableRef } from './render/tableHelpers';
 import TableView from './render/TableView';
 import { TableTitleBar } from './render/TitleBar';
 import { useViewContexts } from './render/useViewContexts';
@@ -84,10 +84,8 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
     searchable = false,
     showHeader = true,
     size = 'middle',
-    sticky,
     style,
     styles: customStyles,
-    tableLayout,
     title,
     titleBar = false,
     variant = 'borderless',
@@ -159,8 +157,7 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
     customEmpty
   );
 
-  const stickyConfig = resolveSticky(sticky);
-  const { summaryNode } = controller;
+  const { stickyConfig, summaryNode } = controller;
   const summaryFixed =
     isValidElement<{ fixed?: boolean | 'top' | 'bottom' }>(summaryNode) &&
     summaryNode.type === TableSummary
@@ -174,17 +171,6 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
       : false;
 
   const hasFixedColumn = leafColumns.some((leaf) => leaf.fixed);
-  const mergedTableLayout =
-    tableLayout ??
-    (hasFixedColumn
-      ? scroll?.x === 'max-content'
-        ? 'auto'
-        : 'fixed'
-      : controller.fixHeader ||
-          stickyConfig.isSticky ||
-          leafColumns.some((leaf) => (leaf.column.source.column as { ellipsis?: unknown }).ellipsis)
-        ? 'fixed'
-        : 'auto');
 
   const offsets = useMemo(
     () => getStickyOffsets(controller.columnWidths, leafColumns),
@@ -228,6 +214,12 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
   const titleBarVisible = searchable || (titleBar && Boolean(title));
   const tableSkin = stylex.props(skin.table);
 
+  // A widened table must not hold a content-sized parent open: the parent would measure as wide
+  // enough, drop the widening, and flip back. The zero-minimum track lets it shrink and grow.
+  const frameStyle: CSSProperties | undefined = controller.narrow
+    ? { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }
+    : undefined;
+
   const rootStyle = {
     '--columns-count': leafColumns.length,
     ...semanticStyles.root,
@@ -268,6 +260,7 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
               )}
               <div
                 data-table-wrapper=""
+                style={frameStyle}
                 className={
                   stylex.props(
                     styles.spinContainer,
@@ -289,14 +282,14 @@ const TableInner = <T,>(rawProps: TableInternalProps<T>) => {
                   hoverable={rowHoverable}
                   offsets={offsets}
                   rows={model.rows}
-                  scrollX={scroll?.x}
+                  scrollX={controller.scrollX}
                   scrollY={scroll?.y}
                   showHeader={showHeader}
                   size={size}
                   sticky={stickyConfig}
                   style={tableSkin.style}
                   summaryNode={summaryNode}
-                  tableLayout={mergedTableLayout}
+                  tableLayout={controller.tableLayout}
                   title={title && !titleBarVisible ? title(rows) : undefined}
                   variant={variant}
                   virtual={controller.virtualInput}
