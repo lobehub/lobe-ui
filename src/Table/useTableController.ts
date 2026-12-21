@@ -18,11 +18,13 @@ import { normalizeColumns } from './pipeline/normalizeColumns';
 import { isPlainObject } from './pipeline/selectionUtils';
 import { useBreakpoint } from './pipeline/useBreakpoint';
 import { getExpandType, useExpandable } from './pipeline/useExpandable';
+import { useNarrowLayout } from './pipeline/useNarrowLayout';
 import { useSelection } from './pipeline/useSelection';
 import { useTableLocale } from './pipeline/useTableLocale';
 import { useTableState } from './pipeline/useTableState';
-import { useVirtualLayout } from './pipeline/useVirtualLayout';
+import { leavesOf, useVirtualLayout } from './pipeline/useVirtualLayout';
 import renderExpandIcon from './render/ExpandIcon';
+import { resolveSticky } from './render/tableHelpers';
 import { createTableStore } from './store/createTableStore';
 import type {
   TableExpandableConfig,
@@ -49,7 +51,9 @@ export const useTableController = <T>(props: TableProps<T>) => {
     rowSelection,
     scroll,
     size = 'middle',
+    sticky,
     summary,
+    tableLayout,
     variant = 'borderless',
     virtual,
   } = props;
@@ -224,28 +228,37 @@ export const useTableController = <T>(props: TableProps<T>) => {
     });
   }, []);
 
-  const scrollX = scroll?.x;
+  const leaves = useMemo(() => leavesOf(normalized), [normalized]);
   const fixHeader = Boolean(scroll && isPresent(scroll.y));
-  const horizonScroll = Boolean(scroll && isPresent(scrollX)) || Boolean(expandable?.fixed);
+  const stickyConfig = resolveSticky(sticky);
+  const resolvedTableLayout =
+    tableLayout ??
+    (leaves.some((leaf) => leaf.fixed)
+      ? scroll?.x === 'max-content'
+        ? 'auto'
+        : 'fixed'
+      : fixHeader ||
+          stickyConfig.isSticky ||
+          leaves.some((leaf) => (leaf.source.column as { ellipsis?: unknown }).ellipsis)
+        ? 'fixed'
+        : 'auto');
+  const narrowLayout = useNarrowLayout(
+    leaves,
+    resolvedTableLayout === 'fixed' && !virtual && !isPresent(scroll?.x),
+  );
+  const scrollX = scroll?.x ?? narrowLayout.scrollWidth;
+  const horizonScroll = isPresent(scrollX) || Boolean(expandable?.fixed);
 
-  const { componentWidth, measureRef } = virtualDefaults;
+  const { componentWidth } = virtualDefaults;
+  const measureRef = virtual ? virtualDefaults.measureRef : narrowLayout.measureRef;
   const virtualWidths = useMemo(
     () => (virtual ? virtualDefaults.fillWidths(normalized, scrollX, componentWidth) : undefined),
     [virtual, virtualDefaults, normalized, scrollX, componentWidth],
   );
 
-  const leafKeys = useMemo(() => {
-    const keys: string[] = [];
-    const dig = (list: typeof normalized) =>
-      list.forEach((column) =>
-        column.children?.length ? dig(column.children) : keys.push(column.key),
-      );
-    dig(normalized);
-    return keys;
-  }, [normalized]);
   const columnWidths = useMemo(
-    () => virtualWidths ?? leafKeys.map((key) => colWidthMap.get(key) ?? 0),
-    [virtualWidths, leafKeys, colWidthMap],
+    () => virtualWidths ?? leaves.map(({ key }) => colWidthMap.get(key) ?? 0),
+    [virtualWidths, leaves, colWidthMap],
   );
 
   const getChildren = useMemo(
@@ -349,15 +362,19 @@ export const useTableController = <T>(props: TableProps<T>) => {
       typeof expandable?.indentSize === 'number' ? expandable.indentSize : DEFAULT_INDENT_SIZE,
     measureRef,
     model,
+    narrow: narrowLayout.scrollWidth !== undefined,
     nestIconColumnIndex,
     onColumnResize,
     rows,
     screens,
     scrollTo,
+    scrollX,
     selection,
     state,
+    stickyConfig,
     store,
     summaryNode,
+    tableLayout: resolvedTableLayout,
     tableLocale,
     toggleExpand: toggle,
     virtualInput,
