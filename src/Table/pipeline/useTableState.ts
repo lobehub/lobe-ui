@@ -148,10 +148,19 @@ export const useTableState = <T>({
     report('sort', page, filterStates, nextStates);
   };
 
-  const triggerFilter = (columnKey: string, filteredKeys: FilterKeys) => {
-    const nextStates = filterStates.map((item) =>
-      item.key === columnKey ? { ...item, filteredKeys } : item,
+  const clearSort = () => {
+    const nextStates = sortStates.map((item) => ({ ...item, sortOrder: undefined }));
+    setInnerSortStates(nextStates);
+    report('sort', page, filterStates, nextStates);
+  };
+
+  const withFilters = (changes: FiltersState) =>
+    filterStates.map((item) =>
+      item.key in changes ? { ...item, filteredKeys: changes[item.key] ?? null } : item,
     );
+
+  const applyFilters = (changes: FiltersState) => {
+    const nextStates = withFilters(changes);
     const firstPage = { ...page, pageIndex: 0 };
     setInnerFilterKeys(
       Object.fromEntries(nextStates.map(({ filteredKeys, key }) => [key, filteredKeys])),
@@ -161,14 +170,15 @@ export const useTableState = <T>({
     report('filter', firstPage, nextStates, sortStates);
   };
 
-  const countFiltered = (columnKey: string, filteredKeys: FilterKeys): number | undefined => {
+  const triggerFilter = (columnKey: string, filteredKeys: FilterKeys) =>
+    applyFilters({ [columnKey]: filteredKeys });
+
+  const countFiltered = (changes: FiltersState): number | undefined => {
     if (config?.total) return undefined;
-    const nextStates = filterStates.map((item) =>
-      item.key === columnKey ? { ...item, filteredKeys } : item,
-    );
+    const nextStates = withFilters(changes);
     const local = nextStates.every(
-      ({ column, filteredKeys: keys, key }) =>
-        Boolean(column.onFilter) || (key !== columnKey && !keys?.length),
+      ({ column, filteredKeys, key }) =>
+        Boolean(column.onFilter) || (!(key in changes) && !filteredKeys?.length),
     );
     return local ? filterData(dataSource, nextStates, childrenColumnName).length : undefined;
   };
@@ -187,7 +197,9 @@ export const useTableState = <T>({
   };
 
   return {
+    applyFilters,
     clampPage,
+    clearSort,
     config,
     countFiltered,
     data,

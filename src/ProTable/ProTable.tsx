@@ -91,7 +91,7 @@ const ProTable = <
   const columnsStateApi = useColumnsState(columns, columnsState);
   const { config: paginationConfig, pageInfo, setPageInfo } = usePageInfo(paginationProp);
 
-  const { settingColumns, sortFieldOf, tableColumns } = useProColumns<T>({
+  const { settingColumns, sortFieldOf, tableColumns, titleKey } = useProColumns<T>({
     actionRef: actionHolderRef,
     columnEmptyText,
     columns,
@@ -149,6 +149,22 @@ const ProTable = <
   const lightMode = search !== false && search?.filterType === 'light';
   const reloading = !!loading && !!request;
 
+  const listTitleKey = (props.mobileView ?? 'table') === 'table' ? undefined : titleKey;
+  const hideable = Boolean(optionConfig && optionConfig.setting);
+  const columnStates = columnsStateApi.state;
+  const hideableColumns = useMemo(() => {
+    const visible = settingColumns.filter(({ key }) => columnStates[key]?.show !== false);
+    if (!hideable || visible.length < 2) return undefined;
+    return new Set(
+      visible
+        .filter(({ disabled, key }) => !disabled && key !== listTitleKey)
+        .map(({ key }) => key),
+    );
+  }, [columnStates, hideable, listTitleKey, settingColumns]);
+  const hideColumn = useEventCallback((key: string) =>
+    columnsStateApi.setState({ ...columnStates, [key]: { ...columnStates[key], show: false } }),
+  );
+
   const keywordDom = searchOption ? (
     <KeywordInput
       config={searchOption}
@@ -184,6 +200,7 @@ const ProTable = <
       reloading={reloading}
       settingColumns={settingColumns}
       size={size}
+      titleKey={listTitleKey}
       onColumnsStateChange={columnsStateApi.setState}
       onColumnsStateReset={columnsStateApi.resetState}
       onReload={() => void requestApi.reload()}
@@ -228,6 +245,7 @@ const ProTable = <
       className={tableClassName}
       columns={tableColumns}
       dataSource={rows}
+      hideableColumns={hideableColumns}
       internalRef={handleRef}
       loading={tableLoading}
       locale={tableLocale}
@@ -237,6 +255,7 @@ const ProTable = <
       style={tableStyle}
       variant={variant}
       onChange={requestApi.handleTableChange}
+      onHideColumn={hideColumn}
     />
   );
 

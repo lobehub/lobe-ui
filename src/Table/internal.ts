@@ -9,5 +9,7 @@ export interface TableInternalHandle {
 }
 
 export type TableInternalProps<T> = TableProps<T> & {
+  hideableColumns?: ReadonlySet<string>;
   internalRef?: Ref<TableInternalHandle>;
+  onHideColumn?: (columnKey: string) => void;
 };

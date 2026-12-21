@@ -26,6 +26,7 @@ import DemoVirtualList from './demos/virtual-list.tsx?demo';
 import DemoSticky from './demos/sticky.tsx?demo';
 import DemoStyleClass from './demos/style-class.tsx?demo';
 import DemoLocale from './demos/locale.tsx?demo';
+import DemoMobileView from './demos/mobile-view.tsx?demo';
 import DemoIndex from './demos/index.tsx?demo';
 import DemoAtoms from './demos/atoms.tsx?demo';
 import { StableClassTable } from '../../docs/stable-classes/StableClassTable';
@@ -88,6 +89,26 @@ Columns can also be declared as `Table.Column` / `Table.ColumnGroup` children in
 On a phone (up to 575px wide) the sort and filter icons become one button per column. It opens a bottom sheet with the sort orders and the filter options; a sort applies at once, and filters apply with the button below them. That button says how many rows are left when the table can count them (every active filter has `onFilter` and there is no `pagination.total`), otherwise "Apply"; a custom `locale.filterConfirm` replaces both. Dragging the sheet down closes it and follows `filterOnClose`. `filterDropdown` renders in the same sheet, where `filterDropdownProps.placement` and `style` have no effect.
 
 <Demo of={DemoFilterSorter} layout="bare" />
+
+## Phone list
+
+`mobileView="auto"` shows rows as a list up to 575px wide, with a List / Table switch above it; `"list"` drops the switch, and the default `"table"` keeps the table. Open the demo on a phone, or narrow the window, to see it. A toolbar holds one Filter sheet for every filterable column and one Sort sheet, and the pager shrinks to previous / next with the page number opening a jump sheet.
+
+Tapping a row opens its details: every column, `expandedRowRender`, and the actions at the bottom. A left swipe reveals the same actions. When `onRow` returns an `onClick`, the tap runs that instead and a ⋯ button opens the details; a tree row expands on tap and has the same button. With `rowSelection`, a long press starts selecting, as does the checklist button in the toolbar.
+
+Each column's place comes from its fields, and `listSlot` overrides it:
+
+| `listSlot` | Place | Picked by default |
+| --- | --- | --- |
+| `'title'` | Start of the first line | The first column |
+| `'value'` | End of the first, then second line | Right-aligned columns. The sorted column always comes first, so the number in view is the one sorted by |
+| `'meta'` | Second line, up to three | Columns with a filter; without any, the next two columns |
+| `'actions'` | Left swipe and row details | The last column with a `render` and no `dataIndex`, sorter or filter |
+| `false` | Row details only | Everything else |
+
+`renderListItem(record, index)` replaces the content of a row and keeps the tap, swipe and selection. Tables with `virtual`, custom `components` or cells merged by `onCell` always stay tables.
+
+<Demo of={DemoMobileView} title="Phone list" />
 
 ## Reset filters and sorters
 

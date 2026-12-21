@@ -19,6 +19,7 @@ export const styles = stylex.create({
     width: 36,
   },
   title: {
+    flex: '1',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',

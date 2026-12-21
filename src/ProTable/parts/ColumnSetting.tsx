@@ -47,6 +47,7 @@ export interface ColumnSettingProps {
       | 'fixedEndTitle'
       | 'fixedStart'
       | 'fixedStartTitle'
+      | 'listTitle'
       | 'moveDown'
       | 'moveUp'
       | 'noFixed'
@@ -57,6 +58,7 @@ export interface ColumnSettingProps {
   onReset: () => void;
   showListItemOption?: boolean;
   state: ProTableColumnsStateMap;
+  titleKey?: string;
 }
 
 const ColumnSetting = ({
@@ -68,10 +70,13 @@ const ColumnSetting = ({
   onReset,
   showListItemOption = true,
   state,
+  titleKey,
 }: ColumnSettingProps) => {
   const isXs = useIsXs();
   const isShown = (key: string) => state[key]?.show !== false;
-  const toggleable = columns.filter((column) => !column.disabled);
+  const toggleable = columns.filter(
+    (column) => !column.disabled && !(isXs && column.key === titleKey),
+  );
   const shownCount = toggleable.filter((column) => isShown(column.key)).length;
 
   const patch = (key: string, value: Partial<ProTableColumnsStateItem>) =>
@@ -210,18 +215,30 @@ const ColumnSetting = ({
             gap={0}
             items={columns.map((column) => ({ column, id: column.key }))}
             style={{ margin: 0 }}
-            renderItem={({ column, id }) => (
-              <SortableList.Item className={styles.settingItem} data-column-key={id} id={id}>
-                {draggable && (
-                  <SortableList.DragHandle
-                    aria-label={`${locale.moveUp} / ${locale.moveDown}`}
-                    size={{ blockSize: 40, size: 18 }}
-                    style={{ touchAction: 'none' }}
-                  />
-                )}
-                {renderToggle(column as SettingColumn)}
-              </SortableList.Item>
-            )}
+            renderItem={({ column, id }) =>
+              id === titleKey ? (
+                <SortableList.Item className={styles.settingItem} data-column-key={id} id={id}>
+                  <span
+                    className={styles.settingItemTitle}
+                    style={{ paddingInlineStart: draggable ? 44 : 8 }}
+                  >
+                    {(column as SettingColumn).title}
+                  </span>
+                  <span className={styles.settingItemTag}>{locale.listTitle}</span>
+                </SortableList.Item>
+              ) : (
+                <SortableList.Item className={styles.settingItem} data-column-key={id} id={id}>
+                  {draggable && (
+                    <SortableList.DragHandle
+                      aria-label={`${locale.moveUp} / ${locale.moveDown}`}
+                      size={{ blockSize: 40, size: 18 }}
+                      style={{ touchAction: 'none' }}
+                    />
+                  )}
+                  {renderToggle(column as SettingColumn)}
+                </SortableList.Item>
+              )
+            }
             onChange={(items) => reorder(items.map(({ id }) => String(id)))}
           />
         ) : (

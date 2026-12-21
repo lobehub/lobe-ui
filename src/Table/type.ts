@@ -101,6 +101,19 @@ export type TableColumnAlign = 'left' | 'center' | 'right' | 'start' | 'end';
 
 export type TableDataIndex = Key | readonly Key[];
 
+/**
+ * How rows are shown up to 575px wide: `table` keeps the table, `list` shows a list, and `auto`
+ * starts with the list and adds a List / Table switch.
+ */
+export type TableMobileView = 'auto' | 'list' | 'table';
+
+/**
+ * Where a column goes in the phone list: `title` and `value` are the two ends of the first line,
+ * `meta` is the second line, `actions` opens with a left swipe and sits at the bottom of the row
+ * details. `false` keeps the column for the details only.
+ */
+export type TableListSlot = 'actions' | 'meta' | 'title' | 'value' | false;
+
 /** Arguments of a function `title`; mirrors antd `ColumnTitleProps`. */
 export interface TableColumnTitleProps<T> {
   filters?: TableFilters;
@@ -165,6 +178,8 @@ export interface TableColumnType<T> {
   /** Remove the column without unmounting the table's sort / filter state. */
   hidden?: boolean;
   key?: Key;
+  /** Place in the phone list (`mobileView`); picked from the column's other fields when not set. */
+  listSlot?: TableListSlot;
   /** Minimum width when `tableLayout` is `auto`. */
   minWidth?: number;
   /** `colSpan` / `rowSpan` of `0` skip the cell. */
@@ -525,6 +540,12 @@ export interface TableProps<T> {
   loading?: boolean | TableLoadingConfig;
   /** Texts of the table; unset fields use the `table.*` i18n texts (English by default). */
   locale?: TableLocale;
+  /**
+   * Row layout up to 575px wide, see `TableMobileView`. Tables with `virtual`, custom `components`
+   * or cells merged by `onCell` always stay tables.
+   * @default 'table'
+   */
+  mobileView?: TableMobileView;
   onChange?: (
     pagination: TablePaginationConfig,
     filters: TableFilters,
@@ -545,6 +566,8 @@ export interface TableProps<T> {
   /** How `pagination` is drawn, see `TablePaginationVariant`. @default 'default' */
   paginationVariant?: TablePaginationVariant;
   ref?: Ref<HTMLDivElement> | Ref<TableRef>;
+  /** Replaces the content of a row in the phone list; tap, swipe and selection keep working. */
+  renderListItem?: (record: T, index: number) => ReactNode;
   /** Extra class on the root element, like `className`. */
   rootClassName?: string;
   /** A function also receives the row's tree depth (`indent`). */

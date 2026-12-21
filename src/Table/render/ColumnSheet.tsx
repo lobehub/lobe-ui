@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { ArrowDown, ArrowUp, Check, ChevronDown, ListFilter, RotateCcw } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, EyeOff, ListFilter } from 'lucide-react';
 import { type MouseEvent, type ReactNode, use, useRef } from 'react';
 
 import Button from '@/Button';
@@ -11,20 +11,23 @@ import Icon from '@/Icon';
 import MobileSheet from '@/internal/MobileSheet';
 import { focusRing } from '@/styles/stylex/focusRing';
 
-import type { FilterKeys } from '../pipeline/useFilter';
+import type { FiltersState } from '../pipeline/useFilter';
 import { getNextSortOrder } from '../pipeline/useSorter';
 import { styles } from '../style';
 import type { SortOrder, TableLocale } from '../type';
 import { MeasureRowContext } from './context';
 import { FILTER_CLS, sx } from './filterUtils';
 import { sheetStyles } from './sheetStyle';
+import { SortOptions } from './SortOptions';
 import { type ColumnFilterOptions, useColumnFilter } from './useColumnFilter';
+import { useFilterConfirmText } from './useFilterConfirmText';
 
 interface ColumnSheetProps<T> extends ColumnFilterOptions<T> {
-  countFiltered: (columnKey: string, filteredKeys: FilterKeys) => number | undefined;
+  countFiltered: (changes: FiltersState) => number | undefined;
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   label: string;
   locale: TableLocale;
+  onHide?: () => void;
   onSort: (order: SortOrder | undefined) => void;
   order?: SortOrder;
   sheetTitle: ReactNode;
@@ -36,6 +39,7 @@ const ColumnSheet = <T,>({
   countFiltered,
   getPopupContainer,
   label,
+  onHide,
   onSort,
   order,
   sheetTitle,
@@ -58,6 +62,7 @@ const ColumnSheet = <T,>({
   const inMeasureRow = use(MeasureRowContext);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const filter = useColumnFilter(options);
+  const confirmText = useFilterConfirmText(locale, countFiltered);
   const { filtered, open } = filter;
 
   const openSheet = (event: MouseEvent<HTMLElement>) => {
@@ -72,7 +77,20 @@ const ColumnSheet = <T,>({
   const filterGlyph = typeof filterIcon === 'function' ? filterIcon(filtered) : filterIcon;
   const filteredCount = filters ? filterState?.filteredKeys?.length : undefined;
 
-  const trigger = (
+  const plain = !sorter && !filterable;
+  const trigger = plain ? (
+    <button
+      aria-expanded={open}
+      aria-haspopup="dialog"
+      aria-label={`${label}: ${t('table.columnOptions')}`}
+      className={sx(sheetStyles.headerPlain, focusRing.info)}
+      ref={triggerRef}
+      type="button"
+      onClick={openSheet}
+    >
+      {title}
+    </button>
+  ) : (
     <>
       <span className={sx(sheetStyles.headerTitle)} onClick={openSheet}>
         {title}
@@ -104,52 +122,22 @@ const ColumnSheet = <T,>({
   );
   if (inMeasureRow) return trigger;
 
-  const renderSort = () => {
-    const directions = [...new Set(sortDirections.filter(Boolean))];
-    const clearable = getNextSortOrder(sortDirections, sortDirections.at(-1)) === undefined;
-    const choices: { icon: typeof ArrowUp; label: string; order: SortOrder | undefined }[] =
-      directions.map((direction) => ({
-        icon: direction === 'ascend' ? ArrowUp : ArrowDown,
-        label: t(direction === 'ascend' ? 'table.sortAscending' : 'table.sortDescending'),
-        order: direction,
-      }));
-    if (clearable)
-      choices.push({ icon: RotateCcw, label: t('table.sortDefault'), order: undefined });
-    return (
-      <div aria-label={locale.sortTitle} role="radiogroup">
-        {filterable && <div className={sx(sheetStyles.sectionTitle)}>{locale.sortTitle}</div>}
-        {choices.map((choice) => {
-          const checked = (order ?? undefined) === choice.order;
-          return (
-            <button
-              aria-checked={checked}
-              className={sx(sheetStyles.option, focusRing.info)}
-              key={choice.order ?? 'none'}
-              role="radio"
-              type="button"
-              onClick={() => {
-                if (!checked) onSort(choice.order);
-                // A filter draft may still be open below, so only a sort-only sheet closes itself.
-                if (!filterable) filter.onOpenChange(false);
-              }}
-            >
-              <Icon className={sx(sheetStyles.optionIcon)} icon={choice.icon} size={18} />
-              <span className={sx(sheetStyles.optionLabel)}>{choice.label}</span>
-              {checked && <Icon icon={Check} size={18} />}
-            </button>
-          );
-        })}
-      </div>
-    );
-  };
-
-  const confirmText = () => {
-    if (locale.filterConfirm !== t('table.filterConfirm')) return locale.filterConfirm;
-    const count = countFiltered(columnKey, filter.selectedKeys);
-    return count === undefined
-      ? t('table.filterApply')
-      : t('table.filterShowCount').replace('{count}', count.toLocaleString());
-  };
+  const renderSort = () => (
+    <>
+      {filterable && <div className={sx(sheetStyles.sectionTitle)}>{locale.sortTitle}</div>}
+      <SortOptions
+        clearable={getNextSortOrder(sortDirections, sortDirections.at(-1)) === undefined}
+        directions={sortDirections}
+        label={locale.sortTitle}
+        order={order}
+        onSelect={(next) => {
+          if (next !== (order ?? undefined)) onSort(next);
+          // A filter draft may still be open below, so only a sort-only sheet closes itself.
+          if (!filterable) filter.onOpenChange(false);
+        }}
+      />
+    </>
+  );
 
   const resolveContainer = filterDropdownProps.getPopupContainer ?? getPopupContainer;
   const container =
@@ -185,7 +173,7 @@ const ColumnSheet = <T,>({
                 variant="primary"
                 onClick={filter.onConfirm}
               >
-                {confirmText()}
+                {confirmText({ [columnKey]: filter.selectedKeys })}
               </Button>
             </>
           )
@@ -205,6 +193,24 @@ const ColumnSheet = <T,>({
             >
               {filter.renderContent(true)}
             </div>
+          </>
+        )}
+        {open && onHide && !filter.searching && (
+          <>
+            {(sorter || filterable) && (
+              <div className={sx(sheetStyles.sectionTitle)}>{t('table.column')}</div>
+            )}
+            <button
+              className={sx(sheetStyles.option, focusRing.info)}
+              type="button"
+              onClick={() => {
+                filter.onOpenChange(false);
+                onHide();
+              }}
+            >
+              <Icon className={sx(sheetStyles.optionIcon)} icon={EyeOff} size={18} />
+              <span className={sx(sheetStyles.optionLabel)}>{t('table.hideColumn')}</span>
+            </button>
           </>
         )}
       </MobileSheet>

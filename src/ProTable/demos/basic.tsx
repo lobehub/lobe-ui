@@ -62,6 +62,7 @@ export default () => {
       actionRef={actionRef}
       columns={columns}
       headerTitle="Model routes"
+      mobileView="auto"
       request={mockRequest}
       rowKey="id"
       tooltip="Every route the gateway serves"
