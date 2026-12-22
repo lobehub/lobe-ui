@@ -20,11 +20,19 @@ interface Rail {
 
 const px = (value: string) => Number.parseFloat(value) || 0;
 
+// A fixed cell merged across later columns (a group / section row with `colSpan`) still carries
+// the fix class but is as wide as the whole span; measuring it would stretch the pane over the
+// scrolling columns and frost the entire table. Native cells report the span in `colSpan`;
+// virtual cells render `colSpan=1` and pull the overflow back with a negative inline-end margin.
+const isSpanning = (cell: HTMLElement) =>
+  (cell as HTMLTableCellElement).colSpan > 1 || px(cell.style.marginInlineEnd) < 0;
+
 const measureSides = (rows: Element[]) => {
   let start = 0;
   let end = 0;
   for (const row of rows) {
     for (const cell of Array.from(row.children) as HTMLElement[]) {
+      if (isSpanning(cell)) continue;
       if (cell.classList.contains(`${PREFIX_CLS}-cell-fix-start`)) {
         start = Math.max(
           start,

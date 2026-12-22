@@ -58,6 +58,60 @@ it('portals one frost rail with a pane per fixed side into the scroll host', asy
   expect(panes.map((pane) => pane.style.width)).toEqual(['120px', '120px']);
 });
 
+it('sizes the start pane by the fixed column, not a section row merged across the table', async () => {
+  // A merged cell is as wide as every column it spans.
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return 120 * Math.max(1, (this as HTMLTableCellElement).colSpan || 1);
+  });
+  const rows: (Row & { section?: boolean })[] = [
+    { id: 'section', model: 'Basics', provider: '', section: true, vendor: '' },
+    ...dataSource,
+  ];
+  const { container } = render(
+    <ConfigProvider motion={motion}>
+      <Table
+        dataSource={rows}
+        rowKey="id"
+        scroll={{ x: 800 }}
+        columns={[
+          {
+            dataIndex: 'model',
+            fixed: 'start',
+            onCell: (row) => ({ colSpan: row.section ? 3 : 1 }),
+            title: 'Model',
+            width: 120,
+          },
+          {
+            dataIndex: 'provider',
+            onCell: (row) => ({ colSpan: row.section ? 0 : 1 }),
+            title: 'Provider',
+          },
+          {
+            dataIndex: 'vendor',
+            onCell: (row) => ({ colSpan: row.section ? 0 : 1 }),
+            title: 'Vendor',
+          },
+        ]}
+      />
+    </ConfigProvider>,
+  );
+  await scrollUnder(container, 'start');
+
+  await waitFor(() => {
+    expect(container.querySelector('[data-table-frost]')).toBeTruthy();
+  });
+  const merged = container.querySelector<HTMLTableCellElement>(
+    '.lobe-table-tbody .lobe-table-cell-fix-start[colspan="3"]',
+  );
+  expect(merged).toBeTruthy();
+  const panes = Array.from(
+    container.querySelector('[data-table-frost]')!.children,
+  ) as HTMLElement[];
+  expect(panes.map((pane) => pane.style.width)).toEqual(['120px']);
+});
+
 it('renders no frost rail without fixed columns', async () => {
   const { container } = renderTable([
     { dataIndex: 'model', title: 'Model' },
