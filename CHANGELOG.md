@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.32.1](https://github.com/lobehub/lobe-ui/compare/v6.32.0...v6.32.1)
+
+<sup>Released on **2026-12-22**</sup>
+
+#### 🐛 Bug Fixes
+
+- **table**: Keep frost pane to fixed columns when a row merges across them.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **table**: Keep frost pane to fixed columns when a row merges across them ([270555c](https://github.com/lobehub/lobe-ui/commit/270555c))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ## [Version&nbsp;6.32.0](https://github.com/lobehub/lobe-ui/compare/v6.31.0...v6.32.0)
 
 <sup>Released on **2026-12-21**</sup>
