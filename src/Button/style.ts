@@ -52,7 +52,8 @@ export const styles = stylex.create({
     display: 'inline-flex',
     fontWeight: 500,
     justifyContent: 'center',
-    lineHeight: 1,
+    // Keep line height above 1em so truncated children (`overflow: hidden`) don't clip descenders.
+    lineHeight: 1.5,
     opacity: { default: null, [disabled]: 0.5 },
     pointerEvents: { default: null, [disabled]: 'none' },
     position: 'relative',
