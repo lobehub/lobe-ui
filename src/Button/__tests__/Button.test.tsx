@@ -444,6 +444,26 @@ describe('Button', () => {
 
     expect(style.backgroundColor).toBe(cssVar.colorPrimaryActive);
   });
+
+  test('sets a line height above 1em so overflowing ellipsis labels do not clip descenders', () => {
+    renderButton(
+      <Button size={'small'} variant={'ghost'}>
+        <span
+          data-testid={'truncated-label'}
+          style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+        >
+          Antigravity · Typing
+        </span>
+      </Button>,
+    );
+
+    const button = screen.getByRole('button', { name: 'Antigravity · Typing' });
+    const label = screen.getByTestId('truncated-label');
+    const buttonLineHeight = Number.parseFloat(getComputedStyle(button).lineHeight);
+
+    expect(buttonLineHeight).toBe(1.5);
+    expect(getComputedStyle(label).lineHeight).toBe('1.5');
+  });
 });
 
 {
