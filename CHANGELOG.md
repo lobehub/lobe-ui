@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.32.2](https://github.com/lobehub/lobe-ui/compare/v6.32.1...v6.32.2)
+
+<sup>Released on **2026-12-23**</sup>
+
+#### 🐛 Bug Fixes
+
+- **button**: Raise line-height to 1.5 so truncated labels do not clip descenders.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **button**: Raise line-height to 1.5 so truncated labels do not clip descenders, closes [#869](https://github.com/lobehub/lobe-ui/issues/869) ([e5f8141](https://github.com/lobehub/lobe-ui/commit/e5f8141))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.32.1](https://github.com/lobehub/lobe-ui/compare/v6.32.0...v6.32.1)
 
 <sup>Released on **2026-12-22**</sup>
