@@ -114,16 +114,41 @@ const sharedVars = {
   ...seriesVars,
 };
 
+// The lobe theme softens each preset colour a step into the page so charts sit
+// at the same weight as the role-tinted nodes.
+const LOBE_SERIES = ['blue', 'purple', 'gold', 'green', 'red', 'cyan', 'orange', 'magenta'];
+
+const onPage = (color: string, percent: number) =>
+  `color-mix(in srgb, ${color} ${percent}%, var(--lobe-color-bg-container))`;
+
 const LOBE_THEME_VARS = {
   ...sharedVars,
+  ...Object.fromEntries(
+    LOBE_SERIES.map((color, index) => [
+      `--pele-series-${index + 1}`,
+      onPage(`var(--lobe-${color})`, 88),
+    ]),
+  ),
   '--pele-accent': 'var(--lobe-color-primary)',
   '--pele-bg': 'var(--lobe-color-bg-container)',
   '--pele-border': 'var(--lobe-color-border)',
   '--pele-fg': 'var(--lobe-color-text)',
-  '--pele-line': 'var(--lobe-color-text-secondary)',
+  '--pele-fg-on-dark': '#ffffff',
+  '--pele-fg-on-light': '#1f1f1f',
+  '--pele-line': onPage('var(--lobe-color-text)', 35),
   '--pele-muted': 'var(--lobe-color-text-description)',
   '--pele-surface': 'var(--lobe-color-fill-tertiary)',
   '--pele-surface-alt': 'var(--lobe-color-fill-secondary)',
+  // Read by lobeStyle.ts.
+  '--lobe-mermaid-arrow': 'var(--lobe-blue)',
+  '--lobe-mermaid-data': 'var(--lobe-purple)',
+  '--lobe-mermaid-decision': 'var(--lobe-gold)',
+  '--lobe-mermaid-label-bg': onPage('var(--lobe-color-text)', 6),
+  '--lobe-mermaid-label-fg': 'var(--lobe-color-text-secondary)',
+  // Dark ink reads on every softened series colour in both modes.
+  '--lobe-mermaid-slice-fg': '#0d0d0d',
+  '--lobe-mermaid-state': 'var(--lobe-blue)',
+  '--lobe-mermaid-terminal': 'var(--lobe-green)',
 } as CSSProperties;
 
 const mix = ({ bg, fg }: MermaidPalette, percent: number) =>

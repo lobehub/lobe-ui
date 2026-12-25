@@ -9,6 +9,7 @@ import { useMermaid } from '@/hooks/useMermaid';
 import { mermaidThemes } from '../const';
 import { getMermaidThemeVars } from '../themes';
 import { type SyntaxMermaidProps } from '../type';
+import { applyLobeStyle } from './lobeStyle';
 import MermaidFallback from './MermaidFallback';
 import MermaidSvg from './MermaidSvg';
 import { styles } from './style';
@@ -43,7 +44,11 @@ const StaticMermaid = memo<StaticMermaidProps>(
       return mermaidThemes.find((item) => item.id === customTheme)?.background;
     }, [isDefaultTheme, customTheme]);
 
-    const { svg, error, loading } = useMermaid(safeChildren);
+    const { svg: rawSvg, error, loading } = useMermaid(safeChildren);
+    const svg = useMemo(
+      () => (isDefaultTheme ? applyLobeStyle(rawSvg) : rawSvg),
+      [isDefaultTheme, rawSvg],
+    );
 
     const containerStyle = {
       ...getMermaidThemeVars(customTheme),

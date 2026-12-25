@@ -12,7 +12,17 @@ const PELE_VARS = [
   '--pele-font',
   '--pele-font-mono',
   '--pele-radius',
+  '--pele-fg-on-dark',
+  '--pele-fg-on-light',
   ...Array.from({ length: 8 }, (_, index) => `--pele-series-${index + 1}`),
+  '--lobe-mermaid-arrow',
+  '--lobe-mermaid-data',
+  '--lobe-mermaid-decision',
+  '--lobe-mermaid-label-bg',
+  '--lobe-mermaid-label-fg',
+  '--lobe-mermaid-slice-fg',
+  '--lobe-mermaid-state',
+  '--lobe-mermaid-terminal',
 ];
 
 // A Blob-loaded copy is an isolated document with no access to the page's theme
