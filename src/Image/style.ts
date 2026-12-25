@@ -132,7 +132,7 @@ export const styles = stylex.create({
     borderRadius: 999,
     backdropFilter: 'blur(20px) saturate(1.6)',
     backgroundColor: `color-mix(in srgb, ${cssVar.colorBgElevated} 86%, transparent)`,
-    boxShadow: `inset 0 0 0 1px ${cssVar.colorFillSecondary}, 0 6px 20px rgba(0, 0, 0, 0.16)`,
+    boxShadow: '0 6px 20px rgba(0, 0, 0, 0.16)',
     color: cssVar.colorText,
     insetBlockStart: '50%',
     pointerEvents: 'auto',
