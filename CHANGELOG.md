@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.32.4](https://github.com/lobehub/lobe-ui/compare/v6.32.3...v6.32.4)
+
+<sup>Released on **2026-12-25**</sup>
+
+#### 💄 Styles
+
+- **mermaid**: Give the default lobe theme its own look.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### Styles
+
+- **mermaid**: Give the default lobe theme its own look, closes [#870](https://github.com/lobehub/lobe-ui/issues/870) ([3525d44](https://github.com/lobehub/lobe-ui/commit/3525d44))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.32.3](https://github.com/lobehub/lobe-ui/compare/v6.32.2...v6.32.3)
 
 <sup>Released on **2026-12-25**</sup>
