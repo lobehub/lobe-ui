@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.32.3](https://github.com/lobehub/lobe-ui/compare/v6.32.2...v6.32.3)
+
+<sup>Released on **2026-12-25**</sup>
+
+#### 💄 Styles
+
+- **image**: Remove border on lightbox nav buttons.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### Styles
+
+- **image**: Remove border on lightbox nav buttons ([e5ac2fd](https://github.com/lobehub/lobe-ui/commit/e5ac2fd))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.32.2](https://github.com/lobehub/lobe-ui/compare/v6.32.1...v6.32.2)
 
 <sup>Released on **2026-12-23**</sup>
