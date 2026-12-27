@@ -359,7 +359,7 @@ export const styles = stylex.create({
     animationTimingFunction: 'linear',
     borderBlockStartColor: 'transparent',
     boxSizing: 'border-box',
-    display: 'inline-block',
+    display: 'block',
     flexShrink: 0,
     height: 12,
     width: 12,
