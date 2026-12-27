@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@babel/parser": "^8.0.7",
-    "diff": "^9.0.0",
+    "diff": "^10.0.0",
     "magic-string": "^1.4.3",
     "tinyglobby": "^0.2.17"
   },
