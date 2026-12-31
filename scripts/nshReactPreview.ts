@@ -113,7 +113,8 @@ export async function compareFrame(
 async function stableFrame(page: Page, id: string, width: number) {
   const frame = () => page.screenshot({ animations: 'disabled', caret: 'hide' });
   let previous = await frame();
-  for (let attempt = 0; attempt < 5; attempt++) {
+  // At 2×, icons in tags and action menus can take over two seconds to settle.
+  for (let attempt = 0; attempt < 12; attempt++) {
     await page.waitForTimeout(350);
     const current = await frame();
     // Chrome's translucent avatars and shadows vary by up to three RGB

@@ -14,6 +14,8 @@ Link directly to a still with `/nsh/button?preview=gpui` or to the comparison wi
 
 `pnpm run docs:build` packages the previews and builds the entire site. Both dev and production use NSH 0.12.0. If that version is missing, the build downloads a checksum-verified CLI into the project cache on Linux and macOS, with support for x64 and arm64. On other platforms install the CLI first. NSH downloads its web component on first use.
 
+If the Linux CLI requires a newer glibc than the build host provides, as on [Vercel’s Amazon Linux 2023 image](https://vercel.com/docs/builds/build-image), the build uses `bsdtar` to unpack a pinned, checksum-verified Debian runtime into the CLI cache. Only NSH uses that loader. The system libraries and the published preview stay unchanged.
+
 Keep each [NSH example](./docs/examples) paired with a [React example](../../docs/nsh/react) of the same filename and initial state. Export a named `Example` function from both files. After editing either example or the NSH library, run `pnpm run docs:nsh` to regenerate the MDX under `docs/nsh/pages` and the shared runtime under `public/nsh-preview`. Restart the docs server when adding or removing pages. Both generated directories are ignored by Git.
 
 ### Refresh GPUI screenshots
