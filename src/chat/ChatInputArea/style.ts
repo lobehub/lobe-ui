@@ -34,6 +34,11 @@ export const styles = stylex.create({
 export const sendButtonStyles = stylex.create({
   hint: {
     color: cssVar.colorTextDescription,
+    display: {
+      'default': 'flex',
+      '@container chat-actions (width < 260px)': 'none',
+      '@container chat-tools (width < 360px)': 'none',
+    },
     fontSize: 12,
     marginRight: 12,
   },
@@ -50,8 +55,13 @@ export const actionBarStyles = stylex.create({
       width: 0,
     },
   },
+  withTools: {
+    containerName: 'chat-tools',
+  },
   root: {
     overflow: 'hidden',
+    containerName: 'chat-actions',
+    containerType: 'inline-size',
     position: 'relative',
     width: '100%',
   },

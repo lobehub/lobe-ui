@@ -52,7 +52,8 @@ export const styles = stylex.create({
     backgroundColor: cssVar.colorFillSecondary,
   },
   panel: {
-    overflow: 'hidden',
+    // The nested row's focus outline extends past both sides of the panel.
+    overflow: { 'default': 'hidden', ':focus-within': 'visible' },
     transition: `height 200ms ${cssVar.motionEaseOut}`,
     transitionDuration: { 'default': null, '@media (prefers-reduced-motion: reduce)': '0s' },
     height: {

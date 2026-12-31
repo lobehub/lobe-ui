@@ -1,0 +1,25 @@
+diff --git a/site/app/routes/docs-layout.tsx b/site/app/routes/docs-layout.tsx
+--- a/site/app/routes/docs-layout.tsx
++++ b/site/app/routes/docs-layout.tsx
+@@ -38,6 +38,8 @@ export default function DocsRouteLayout() {
+         searchTriggerRef.current?.focus();
+         return;
+       }
++      if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey) return;
++      if (event.target instanceof Element && event.target.closest('[data-recording]')) return;
+       if (event.key.toLocaleLowerCase() !== 'k' || (!event.metaKey && !event.ctrlKey)) return;
+       event.preventDefault();
+       const activeElement = document.activeElement;
+diff --git a/site/components/DocsShell/DocsShell.tsx b/site/components/DocsShell/DocsShell.tsx
+--- a/site/components/DocsShell/DocsShell.tsx
++++ b/site/components/DocsShell/DocsShell.tsx
+@@ -14,3 +14,4 @@
+ import { getScrollContainer } from '../../lib/scroller';
++import { canonicalizePathname } from '../../content/pathname';
+ import type { DocumentManifestEntry, NavigationSection } from '../../types/content';
+ import { buildBreadcrumb, buildNavGroups, buildNavItems } from './navigation';
+@@ -77,3 +78,3 @@
+ export function DocsShell({ children, documents, navigation, onSearchOpen }: DocsShellProps) {
+-  const { pathname } = useLocation();
++  const pathname = canonicalizePathname(useLocation().pathname);
+   const [isAppleShortcut, setIsAppleShortcut] = useState(false);

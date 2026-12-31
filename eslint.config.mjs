@@ -14,6 +14,7 @@ export default defineConfig(
       'es',
       'lib',
       'logs',
+      'packages/nsh/src/vendor/**',
     ],
     regexp: false,
     react: true,
@@ -95,6 +96,16 @@ export default defineConfig(
         },
       ],
       'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
+    // NSH TSX uses signals and <Each> for reconciliation. These React
+    // checks assume React's component lifecycle and JSX key semantics.
+    files: ['packages/nsh/{src,docs,gallery}/**/*.{ts,tsx}'],
+    rules: {
+      '@eslint-react/no-missing-key': 'off',
+      'react-hooks/immutability': 'off',
+      'react-hooks/refs': 'off',
     },
   },
   {

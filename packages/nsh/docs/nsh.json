@@ -1,0 +1,19 @@
+{
+  "build": 1,
+  "capabilities": {
+    "clipboard": true,
+    "host": ["preview.resize", "preview.component"]
+  },
+  "dependencies": {
+    "lobe-ui": {
+      "path": ".."
+    }
+  },
+  "id": "com.lobehub.ui.docs",
+  "name": "Lobe UI Docs",
+  "version": "0.1.0",
+  "web": {
+    "host": "./host.js",
+    "history": false
+  }
+}

@@ -92,6 +92,8 @@ export default () => (
 
 Theming, i18n, CSS layers and framework setup are covered in the [documentation](https://ui.lobehub.com). Upgrading from 5.x? v6 drops Ant Design; follow the [v6 migration guide](https://ui.lobehub.com/migration-v6).
 
+Explore the [NSH components](./packages/nsh/README.md#preview-in-the-docs-site) in your browser, compare React with native GPUI screenshots, or run the GPUI gallery locally.
+
 <div align="right">
 
 [![][back-to-top]](#readme-top)

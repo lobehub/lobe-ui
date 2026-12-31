@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "lobe-ui",
+      "version": "0.1.0",
+      "path": "..",
+      "exports": {
+        "lobe-ui": "src/index.ts",
+        "lobe-ui/chat": "src/chat.tsx",
+        "lobe-ui/lucide": "src/lucide.ts"
+      }
+    }
+  ]
+}

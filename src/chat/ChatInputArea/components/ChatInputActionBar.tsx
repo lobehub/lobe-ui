@@ -24,7 +24,10 @@ const ChatInputActionBar: FC<ChatInputActionBarProps> = ({
     <Flexbox
       horizontal
       align={'center'}
-      {...styleProps(styles.root, clsx(chatChatInputActionBarClasses(), className))}
+      {...styleProps(
+        [styles.root, !!leftAddons && styles.withTools],
+        clsx(chatChatInputActionBarClasses(), className),
+      )}
       flex={'none'}
       justify={'space-between'}
       padding={padding}

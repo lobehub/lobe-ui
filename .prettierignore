@@ -55,3 +55,4 @@ Dockerfile*
 # misc
 # add other ignore file below
 ./src/icons/MaterialFileTypeIcon/icon-map.json
+packages/nsh/src/vendor/

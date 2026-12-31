@@ -1,0 +1,121 @@
+import { writeFileSync } from 'node:fs';
+
+import chroma from 'chroma-js';
+import { format, resolveConfig } from 'prettier';
+
+import { AVATAR_FALLBACK_COLORS } from '../src/Avatar/utils';
+import { createLobeToken } from '../src/styles/theme/createLobeToken';
+
+// NSH modules must be self-contained. Export the native subset at development time.
+const file = new URL('../packages/nsh/src/tokens.ts', import.meta.url);
+const palette = (appearance: 'light' | 'dark') => {
+  const t = createLobeToken({ appearance });
+  const status = (name: 'Error' | 'Info' | 'Success' | 'Warning') => ({
+    alert: chroma.mix(t.colorBgContainer, t[`color${name}`], 0.05, 'rgb').hex(),
+    alertBorder: chroma(t[`color${name}`]).alpha(0.14).hex('rgba'),
+    base: t[`color${name}`],
+    bg: t[`color${name}Bg`],
+    border: t[`color${name}Border`],
+    fill: t[`color${name}FillSecondary`],
+    fillTertiary: t[`color${name}FillTertiary`],
+    fillQuaternary: t[`color${name}FillQuaternary`],
+    text: t[`color${name}Text`],
+  });
+  const error = chroma(t.colorError);
+  // The outlined variant puts a neutral wash over its existing background.
+  const wash = (overlay: string) => {
+    const base = chroma(t.colorFillTertiary);
+    const alpha = chroma(overlay).alpha();
+    return appearance === 'dark'
+      ? base.alpha(alpha + base.alpha() * (1 - alpha)).hex('rgba')
+      : overlay;
+  };
+  const added = chroma(appearance === 'light' ? t.colorSuccessHover : t.colorSuccessBorderHover);
+  const deleted = chroma(appearance === 'light' ? t.colorErrorHover : t.colorErrorBorderHover);
+  return {
+    // Native equivalents of the color-mix expressions in src/Button/style.ts.
+    button: {
+      outlineHover: wash(t.colorFillTertiary),
+      outlineActive: wash(t.colorFillSecondary),
+      borderHover: chroma.mix(t.colorFill, t.colorText, 0.08, 'rgb').hex('rgba'),
+      dangerActive: chroma.mix(error, 'black', 0.12, 'rgb').hex(),
+      dangerHover: chroma.mix(error, 'white', 0.12, 'rgb').hex(),
+      dangerBorder: error.alpha(0.4).hex('rgba'),
+      dangerBorderHover: error.alpha(0.65).hex('rgba'),
+      dangerFill: error.alpha(0.12).hex('rgba'),
+      dangerFillHover: error.alpha(0.18).hex('rgba'),
+      dangerFillActive: error.alpha(0.22).hex('rgba'),
+      dangerGhostHover: error.alpha(0.1).hex('rgba'),
+      dangerGhostActive: error.alpha(0.16).hex('rgba'),
+      dangerOutlinedHover: chroma.mix(t.colorBgContainer, error, 0.08, 'rgb').hex(),
+      dangerOutlinedActive: chroma.mix(t.colorBgContainer, error, 0.14, 'rgb').hex(),
+    },
+    // Match the semantic scopes from src/Highlighter/theme/lobe-highlights-theme.ts.
+    syntax: {
+      comment: t.colorTextQuaternary,
+      declaration: t.purple10,
+      function: t.geekblue10,
+      number: t.volcano10,
+      operator: t.colorInfo,
+      string: t.colorSuccess,
+      type: t.colorWarning,
+      variable: t.colorText,
+    },
+    diff: {
+      added: added.alpha(appearance === 'light' ? 0.12 : 0.2).hex('rgba'),
+      deleted: deleted.alpha(appearance === 'light' ? 0.12 : 0.2).hex('rgba'),
+      numberAdded: added.hex(),
+      numberDeleted: deleted.hex(),
+      wordAdded: added.alpha(appearance === 'light' ? 0.15 : 0.2).hex('rgba'),
+      wordDeleted: deleted.alpha(appearance === 'light' ? 0.15 : 0.2).hex('rgba'),
+    },
+    primaryBg: t.colorPrimaryBg,
+    primaryBorder: t.colorPrimaryBorder,
+    shadow: t.boxShadow,
+    shadowSecondary: t.boxShadowSecondary,
+    // --lobe-ring in themeCss.ts sits outside the surface's layout box.
+    ring: appearance === 'dark' ? '0 0 0 1px rgba(255,255,255,0.18)' : '0 0 0 1px rgba(0,0,0,0.05)',
+    shadowTertiary: t.boxShadowTertiary,
+    background: t.colorBgLayout,
+    border: t.colorBorder,
+    borderSecondary: t.colorBorderSecondary,
+    disabled: t.colorTextDisabled,
+    fillQuaternary: t.colorFillQuaternary,
+    lineHeight: t.lineHeight,
+    container: t.colorBgContainer,
+    outlined: appearance === 'dark' ? t.colorFillTertiary : t.colorBgContainer,
+    placeholder: t.colorTextPlaceholder,
+    bubbleBorder: chroma(t.colorBorderSecondary).alpha(0.66).hex('rgba'),
+    elevated: t.colorBgElevated,
+    fill: t.colorFill,
+    fillBorder: appearance === 'light' ? t.colorFill : t.colorFillSecondary,
+    fillSecondary: t.colorFillSecondary,
+    fillTertiary: t.colorFillTertiary,
+    link: t.colorLink,
+    mask: t.colorBgMask,
+    muted: t.colorTextTertiary,
+    onPrimary: t.colorBgBase,
+    primary: t.colorPrimary,
+    primaryActive: t.colorPrimaryActive,
+    primaryHover: t.colorPrimaryHover,
+    radius: t.borderRadius,
+    radiusLG: t.borderRadiusLG,
+    radiusSM: t.borderRadiusSM,
+    secondary: t.colorTextSecondary,
+    solid: t.colorTextLightSolid,
+    text: t.colorText,
+    error: status('Error'),
+    info: status('Info'),
+    success: status('Success'),
+    warning: status('Warning'),
+  };
+};
+
+const tokens = { dark: palette('dark'), light: palette('light') };
+const source = `// Generated by scripts/generateNshTokens.ts. Do not edit.
+export const fontFamilyCode = ${JSON.stringify(createLobeToken({ appearance: 'light' }).fontFamilyCode)};
+export const fontFamily = ${JSON.stringify(createLobeToken({ appearance: 'light' }).fontFamily)};
+export const avatarColors = ${JSON.stringify(AVATAR_FALLBACK_COLORS)};
+export const tokens = ${JSON.stringify(tokens)};
+`;
+writeFileSync(file, await format(source, { ...(await resolveConfig(file)), parser: 'typescript' }));

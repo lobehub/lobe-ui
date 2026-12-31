@@ -23,6 +23,7 @@ overrides:
   katex: ^0.19.0
 
 patchedDependencies:
+  '@lobehub/docs-kit@6.5.0': patches/@lobehub__docs-kit@6.5.0.patch
   conventional-changelog-gitmoji-config@1.5.2: patches/conventional-changelog-gitmoji-config@1.5.2.patch
 
 allowBuilds:
