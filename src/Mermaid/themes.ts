@@ -137,7 +137,10 @@ const LOBE_THEME_VARS = {
   '--pele-fg-on-light': '#1f1f1f',
   '--pele-line': onPage('var(--lobe-color-text)', 35),
   '--pele-muted': 'var(--lobe-color-text-description)',
-  '--pele-surface': 'var(--lobe-color-fill-tertiary)',
+  // Nodes are drawn over the edges, so their fill must be opaque: a translucent
+  // fill token lets edges routed under a node, and the dot each edge starts
+  // from, show through it.
+  '--pele-surface': onPage('var(--lobe-color-text)', 5),
   '--pele-surface-alt': 'var(--lobe-color-fill-secondary)',
   // Read by lobeStyle.ts.
   '--lobe-mermaid-arrow': 'var(--lobe-blue)',

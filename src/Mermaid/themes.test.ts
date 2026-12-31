@@ -11,6 +11,12 @@ describe('getMermaidThemeVars', () => {
     expect(getMermaidThemeVars('lobe-theme')).toBe(getMermaidThemeVars());
   });
 
+  it('gives default-theme nodes an opaque fill so edges routed under them stay hidden', () => {
+    const surface = (getMermaidThemeVars() as Record<string, string>)['--pele-surface'];
+    expect(surface).not.toMatch(/fill/);
+    expect(surface).toContain('var(--lobe-color-bg-container)');
+  });
+
   it('maps a preset palette and derives the colors it leaves out', () => {
     const vars = getMermaidThemeVars('zinc-dark') as Record<string, string>;
 

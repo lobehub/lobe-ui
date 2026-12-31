@@ -49,6 +49,19 @@ const LAST_COMMAND = /([A-Za-z])([^A-Za-z]*)$/;
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
+const TAIL_RADIUS = 2.6;
+
+// The unit vector along which a path leaves its first point: towards the first
+// point (or curve control point) that differs from it.
+const directionOf = (d: string, [sx, sy]: [number, number]): [number, number] => {
+  const values = d.match(/-?[\d.]+/g)?.map(Number) ?? [];
+  for (let i = 2; i + 1 < values.length; i += 2) {
+    const length = Math.hypot(values[i] - sx, values[i + 1] - sy);
+    if (length > 0.01) return [(values[i] - sx) / length, (values[i + 1] - sy) / length];
+  }
+  return [0, 0];
+};
+
 // Where a path ends, for the M/L/C/H/V commands pele writes.
 const endOf = (d: string): [number, number] => {
   let x = 0;
@@ -79,6 +92,7 @@ const restyleEdges = (svg: string, withTail: boolean) =>
       let d = shaft;
       const start = (FIRST_POINT.exec(d)?.slice(1).map(Number) ?? [0, 0]) as [number, number];
       const end = endOf(d);
+      let headAtStart = false;
 
       const head = (...points: string[]) => {
         const [tx, ty, ax, ay, bx, by] = points.map(Number) as [
@@ -98,6 +112,7 @@ const restyleEdges = (svg: string, withTail: boolean) =>
         const vy = round(ty - 0.9 * uy);
         const atStart =
           Math.hypot(tx - start[0], ty - start[1]) < Math.hypot(tx - end[0], ty - end[1]);
+        if (atStart) headAtStart = true;
         d = atStart ? d.replace(FIRST_POINT, `M${vx},${vy}`) : withEnd(d, vx, vy);
         const wing = (side: number) =>
           `${round(vx - 7.5 * ux - side * 4.6 * uy)},${round(vy - 7.5 * uy + side * 4.6 * ux)}`;
@@ -107,9 +122,15 @@ const restyleEdges = (svg: string, withTail: boolean) =>
       const heads = rest
         .replaceAll(SOLID_HEAD, (_m, tx, ty, ax, ay, bx, by) => head(tx, ty, ax, ay, bx, by))
         .replaceAll(OPEN_HEAD, (_m, ax, ay, tx, ty, bx, by) => head(tx, ty, ax, ay, bx, by));
-      const tail = withTail
-        ? `<circle class="lobe-tail" cx="${start[0]}" cy="${start[1]}" r="2.6" fill="var(--pele-line)"/>`
-        : '';
+      // pele starts an edge on its source's border; the dot sits just past it,
+      // clear of the node's stroke, rather than half inside the node. An edge
+      // that already ends in an arrowhead there (A <--> B) gets no dot.
+      const [dx, dy] = directionOf(shaft, start);
+      const offset = TAIL_RADIUS + 0.5;
+      const tail =
+        withTail && !headAtStart
+          ? `<circle class="lobe-tail" cx="${round(start[0] + dx * offset)}" cy="${round(start[1] + dy * offset)}" r="${TAIL_RADIUS}" fill="var(--pele-line)"/>`
+          : '';
       return `<g class="${classes}"${id}>${tail}<path d="${d}"${attrs}/>${heads}</g>`;
     },
   );

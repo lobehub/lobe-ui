@@ -35,6 +35,21 @@ describe('applyLobeStyle', () => {
     expect(applyLobeStyle(draw(SEQUENCE))).not.toContain('lobe-tail');
   });
 
+  it('leaves the dot off an edge that has an arrowhead at its source end', () => {
+    const svg = applyLobeStyle(draw('flowchart TD\n  A <-->|both ways| B'));
+    expect(svg.match(/class="pele-marker lobe-head"/g)).toHaveLength(2);
+    expect(svg).not.toContain('lobe-tail');
+  });
+
+  it('sets the dot just outside the source node instead of on its border', () => {
+    const svg = applyLobeStyle(draw('flowchart TD\n  A --> B'));
+    const start = Number(/<path d="M-?[\d.]+,(-?[\d.]+)/.exec(svg)![1]);
+    const [, cy, r] = /class="lobe-tail" cx="[^"]*" cy="(-?[\d.]+)" r="([\d.]+)"/
+      .exec(svg)!
+      .map(Number);
+    expect(cy - r).toBeGreaterThanOrEqual(start + 0.5);
+  });
+
   it('runs the shaft into the chevron vertex, which sits just inside the old tip', () => {
     const source = draw('flowchart LR\n  A --> B');
     const svg = applyLobeStyle(source);
