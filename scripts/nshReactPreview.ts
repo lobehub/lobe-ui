@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { chromium, type Locator, type Page } from '@playwright/test';
 
-import { captureHeight as height, captureWidths, openState } from '../packages/nsh/docs/openStates';
+import { captureHeight as height, captureWidths, openState } from '../packages/nsh/openStates';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const imageDirectory = path.join(root, 'public/nsh-gpui');

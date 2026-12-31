@@ -1,6 +1,6 @@
 import type { App } from 'nsh/test';
 
-import { openState } from './openStates';
+import { openState } from '../openStates';
 
 // Images can finish decoding after the first layout. The scroll indicator
 // can also still be fading after the initial programmatic scroll.

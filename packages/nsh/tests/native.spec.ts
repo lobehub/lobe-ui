@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { expect, test } from '@playwright/test';
 
-import { captureWidths, openState } from '../docs/openStates';
+import { captureWidths, openState } from '../openStates';
 
 test.use({
   baseURL: process.env.NSH_DOCS_URL ?? 'http://localhost:5173',

@@ -25,7 +25,7 @@ pnpm run docs:nsh:gpui Button Segmented # selected examples
 pnpm run docs:nsh:gpui                  # entire catalog
 ```
 
-The capture runs `nsh test --target gpui --headless` with reduced motion, the default text scale and the en-US locale. It waits for consecutive identical frames, removes unused space below the measured example and encodes lossless WebP files. [Overlay examples](./docs/openStates.ts) also record the full 400 px tall window after a click or hover. Commit the updated files under `public/nsh-gpui/` with the change. Regular docs builds serve these assets without running a native host.
+The capture runs `nsh test --target gpui --headless` with reduced motion, the default text scale and the en-US locale. It waits for consecutive identical frames, removes unused space below the measured example and encodes lossless WebP files. [Overlay examples](./openStates.ts) also record the full 400 px tall window after a click or hover. Commit the updated files under `public/nsh-gpui/` with the change. Regular docs builds serve these assets without running a native host.
 
 When a React overlay changes, run `pnpm run docs:nsh:overlays` against the running docs site to refresh the matching `*-react-open.webp` files in Chrome. Set `NSH_DOCS_URL` to the local docs origin if the server uses a different address from `http://localhost:5173`. The script uses Playwright and `cwebp`. The default comparison renders the React component directly.
 

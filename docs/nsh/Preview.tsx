@@ -14,7 +14,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 
-import { captureWidths, openState } from '../../packages/nsh/docs/openStates';
+import { captureWidths, openState } from '../../packages/nsh/openStates';
 
 // Floating panels render inside the iframe and don't contribute to the trigger's measured height.
 const overlayExamples = new Set([

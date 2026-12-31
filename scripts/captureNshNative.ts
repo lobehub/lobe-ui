@@ -11,7 +11,7 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { captureHeight as height, captureWidths, openState } from '../packages/nsh/docs/openStates';
+import { captureHeight as height, captureWidths, openState } from '../packages/nsh/openStates';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cwd = path.join(root, 'packages/nsh/docs');
