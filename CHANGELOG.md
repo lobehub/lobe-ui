@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.32.6](https://github.com/lobehub/lobe-ui/compare/v6.32.5...v6.32.6)
+
+<sup>Released on **2026-12-31**</sup>
+
+#### 🐛 Bug Fixes
+
+- **mermaid**: Keep edge dots and lines out of default-theme nodes.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **mermaid**: Keep edge dots and lines out of default-theme nodes ([9d1b34c](https://github.com/lobehub/lobe-ui/commit/9d1b34c))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.32.5](https://github.com/lobehub/lobe-ui/compare/v6.32.4...v6.32.5)
 
 <sup>Released on **2026-12-27**</sup>
