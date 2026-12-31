@@ -146,6 +146,22 @@ test('Cancelling an edit discards a draft and saving updates the reply', async (
   expect(app.texts()).toContain('Saved reply');
 });
 
+test('Controlled message editing starts with the current reply and preserves typing', async () => {
+  const app = await open('./Behavior.tsx', { reducedMotion: true, locale: 'en-US' });
+  await app.host.send('reply.value', 'Latest');
+  await app.host.send('reply.edit', true);
+  expect(app.value('id:reply')).toBe('Latest');
+  await app.clear('id:reply');
+  await app.type('id:reply', 'My draft');
+  await app.host.send('reply.value', 'Incoming');
+  expect(app.value('id:reply')).toBe('My draft');
+  await app.press('Confirm');
+  expect(app.texts()).toContain('My draft');
+  await app.host.send('reply.value', 'Next');
+  await app.host.send('reply.edit', true);
+  expect(app.value('id:reply')).toBe('Next');
+});
+
 test('A controlled checkbox only requests changes and a loading button ignores presses', async () => {
   const app = await open('./Behavior.tsx', { reducedMotion: true, locale: 'en-US' });
   expect(app.accessibility('role:button[Publish]')?.busy).toBe(true);

@@ -1,4 +1,13 @@
-import { effect, type InputRef, type JSX, signal, type ViewRef, windowSize } from 'nsh';
+import {
+  effect,
+  type InputRef,
+  type JSX,
+  linkedSignal,
+  signal,
+  untracked,
+  type ViewRef,
+  windowSize,
+} from 'nsh';
 
 import { ActionIcon, Button } from './Button';
 import { Markdown } from './display';
@@ -91,7 +100,8 @@ export function MessageModal(props: MessageModalProps) {
     false,
     (v) => props.onEditingChange?.(v),
   );
-  const draft = signal(props.value);
+  // Snapshot once per edit session, even if the parent opens directly in edit mode.
+  const draft = linkedSignal(() => (props.open && editing() ? untracked(() => props.value) : ''));
   const close = () => {
     setEditing(false);
     props.onOpenChange?.(false);
@@ -122,13 +132,7 @@ export function MessageModal(props: MessageModalProps) {
         ) : (
           <Flexbox horizontal gap={8} justify="flex-end">
             <Button onClick={close}>{props.text?.cancel ?? label('cancel')}</Button>
-            <Button
-              variant="primary"
-              onClick={() => {
-                draft.set(props.value);
-                setEditing(true);
-              }}
-            >
+            <Button variant="primary" onClick={() => setEditing(true)}>
               {props.text?.edit ?? label('edit')}
             </Button>
           </Flexbox>
