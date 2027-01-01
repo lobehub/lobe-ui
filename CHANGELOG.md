@@ -2,6 +2,31 @@
 
 # Changelog
 
+## [Version&nbsp;6.33.0](https://github.com/lobehub/lobe-ui/compare/v6.32.6...v6.33.0)
+
+<sup>Released on **2027-01-01**</sup>
+
+#### ✨ Features
+
+- **nsh**: Port 67 components and compare native GPUI with React in docs.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's improved
+
+- **nsh**: Port 67 components and compare native GPUI with React in docs, closes [#874](https://github.com/lobehub/lobe-ui/issues/874) ([c802eae](https://github.com/lobehub/lobe-ui/commit/c802eae))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ### [Version&nbsp;6.32.6](https://github.com/lobehub/lobe-ui/compare/v6.32.5...v6.32.6)
 
 <sup>Released on **2026-12-31**</sup>
