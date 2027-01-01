@@ -66,13 +66,16 @@ const EditableMessageList = memo<EditableMessageListProps>(
               className={chatEditableMessageListClasses('content')}
               disabled={disabled}
               placeholder={item.role === 'user' ? inputPlaceholderText : outputPlaceholderText}
+              style={{ minWidth: 0 }}
               value={item.content}
               onChange={(e) => {
                 dispatch({ index, message: e, type: 'updateMessage' });
               }}
             />
             <ActionIcon
+              aria-label={deleteText}
               className={chatEditableMessageListClasses('delete')}
+              disabled={disabled}
               icon={Trash}
               title={deleteText}
               variant={'filled'}

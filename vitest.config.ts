@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 
 import stylex from '@stylexjs/unplugin/vite';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 import { stylexOptions } from './config/stylex';
 import { name } from './package.json';
@@ -22,6 +22,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // Native tests use the NSH compiler, globals and host.
+    exclude: [...configDefaults.exclude, 'packages/nsh/**'],
     globals: true,
     hookTimeout: 30_000,
     server: {

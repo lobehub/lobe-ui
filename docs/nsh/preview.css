@@ -1,0 +1,194 @@
+.nsh-preview-stage {
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+
+  border-end-start-radius: 11px;
+  border-end-end-radius: 11px;
+
+  font-size: var(--lobe-font-size);
+  line-height: var(--lobe-line-height);
+  color: var(--lobe-color-text);
+
+  background: var(--lobe-color-bg-container);
+}
+
+.nsh-preview-floating {
+  --gutter: clamp(0px, (100vi - 100cqi) / 2 - 1px, 16px);
+
+  width: calc(100% + 2 * var(--gutter));
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+/* Match PreviewContent's column, including inline triggers like Tag.
+   A block with an anonymous text line adds baseline space in Chromium. */
+.nsh-preview-react {
+  position: relative;
+
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  justify-self: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 620px;
+  padding: 28px;
+}
+
+/* A standalone trigger keeps its intrinsic width in the column. */
+.nsh-preview-react > button {
+  align-self: flex-start;
+}
+
+@container (width < 480px) {
+  .nsh-preview-react {
+    padding: 16px;
+  }
+}
+
+.nsh-preview-window {
+  position: absolute;
+  inset: 0;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+}
+
+.nsh-preview-window:modal {
+  position: fixed;
+}
+
+.nsh-preview-window::backdrop {
+  background: transparent;
+}
+
+html:has(.nsh-preview-window:modal) {
+  overflow: hidden;
+}
+
+.nsh-preview-toolbar {
+  container-type: inline-size;
+}
+
+.nsh-capture-states {
+  padding-block: 6px;
+  border-block-start: 1px solid var(--lobe-fill-border);
+}
+
+.nsh-capture-label {
+  display: flex;
+  gap: 12px;
+
+  padding-inline-end: 6px;
+
+  font-size: 12px;
+  color: var(--lobe-color-text-secondary);
+  white-space: nowrap;
+}
+
+@container (width < 470px) {
+  .nsh-capture-label {
+    flex-basis: 100%;
+    justify-content: space-between;
+    order: 1;
+
+    padding-block: 2px;
+    padding-inline: 4px;
+
+    font-size: 11px;
+  }
+}
+
+.nsh-capture {
+  isolation: isolate;
+  position: relative;
+
+  container-type: inline-size;
+  overflow: hidden;
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  justify-self: center;
+}
+
+.nsh-capture > * {
+  grid-area: 1 / 1;
+}
+
+.nsh-capture > img {
+  user-select: none;
+
+  display: block;
+  align-self: start;
+
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.nsh-capture > .nsh-preview-react {
+  align-self: stretch;
+  background: var(--lobe-color-bg-container);
+}
+
+.nsh-capture > input {
+  touch-action: pan-y;
+  cursor: ew-resize;
+
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+
+  direction: ltr;
+
+  width: 100%;
+  height: 100%;
+  margin: 0;
+
+  opacity: 0;
+}
+
+.nsh-divider {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  transform: translateX(-50%);
+
+  width: 2px;
+
+  background: var(--lobe-color-text);
+}
+
+.nsh-divider > svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+
+  box-sizing: content-box;
+  padding: 4px;
+  border-radius: 50%;
+
+  color: var(--lobe-color-bg-container);
+
+  background: var(--lobe-color-text);
+}
+
+.nsh-capture:has(> input:focus-visible) .nsh-divider > svg {
+  outline: 2px solid var(--lobe-color-info);
+  outline-offset: 2px;
+}

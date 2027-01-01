@@ -46,7 +46,15 @@ const MessageModal = memo<MessageModalProps>(
       value: open,
     });
 
-    const [temporaryValue, setMessage] = useState(value);
+    // A controlled caller can open directly in edit mode. Capture the latest
+    // value on entry and leave the user's draft alone until the session ends.
+    const editingNow = showModal && isEdit;
+    const [wasEditing, setWasEditing] = useState(editingNow);
+    const [temporaryValue, setTemporaryValue] = useState(value);
+    if (wasEditing !== editingNow) {
+      setWasEditing(editingNow);
+      if (editingNow) setTemporaryValue(value);
+    }
 
     const confirmText = text?.confirm ?? t('messageModal.confirm');
     const cancelText = text?.cancel ?? t('messageModal.cancel');
@@ -64,18 +72,11 @@ const MessageModal = memo<MessageModalProps>(
           onClick={() => {
             setTyping(false);
             onChange?.(temporaryValue);
-            setMessage(value);
           }}
         >
           {confirmText}
         </Button>
-        <Button
-          className={chatMessageModalClasses('cancel')}
-          onClick={() => {
-            setTyping(false);
-            setMessage(value);
-          }}
-        >
+        <Button className={chatMessageModalClasses('cancel')} onClick={() => setTyping(false)}>
           {cancelText}
         </Button>
       </Flexbox>
@@ -98,7 +99,6 @@ const MessageModal = memo<MessageModalProps>(
         onCancel={() => {
           setShowModal(false);
           setTyping(false);
-          setMessage(value);
         }}
       >
         {isEdit ? (
@@ -110,8 +110,8 @@ const MessageModal = memo<MessageModalProps>(
               placeholder={placeholder}
               value={temporaryValue}
               variant={'borderless'}
-              onBlur={(e) => setMessage(e.target.value)}
-              onChange={(value) => setMessage(value.target.value)}
+              onBlur={(e) => setTemporaryValue(e.target.value)}
+              onChange={(e) => setTemporaryValue(e.target.value)}
             />
           ) : (
             <CodeEditor
@@ -121,8 +121,8 @@ const MessageModal = memo<MessageModalProps>(
               placeholder={placeholder}
               value={temporaryValue}
               variant={'borderless'}
-              onBlur={(e) => setMessage(e.target.value)}
-              onValueChange={(value) => setMessage(value)}
+              onBlur={(e) => setTemporaryValue(e.target.value)}
+              onValueChange={setTemporaryValue}
             />
           )
         ) : (

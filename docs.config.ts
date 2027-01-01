@@ -1,6 +1,11 @@
+import { existsSync, readFileSync } from 'node:fs';
+
 import { defineDocsConfig } from '@lobehub/docs-kit/src/config';
 
 import legacyRedirects from './compatibility.json';
+
+const manifest = 'docs/nsh/pages/manifest.json';
+const nshPages: string[] = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : [];
 
 export default defineDocsConfig({
   alias: {
@@ -25,7 +30,13 @@ export default defineDocsConfig({
   },
   homePage: './docs/home/home.tsx',
   legacyRedirects,
-  publicDocs: ['docs/design-tokens.mdx', 'docs/migration-v6.mdx', 'docs/styling-overrides.mdx'],
+  publicDocs: [
+    'docs/design-tokens.mdx',
+    'docs/migration-v6.mdx',
+    'docs/nsh/getting-started.mdx',
+    'docs/styling-overrides.mdx',
+    ...nshPages.map((slug) => 'docs/nsh/pages/' + slug + '.mdx'),
+  ],
   siteUrl: 'https://ui.lobehub.com',
   stylex: './config/stylex.ts',
   themeConfig: {
@@ -53,12 +64,16 @@ export default defineDocsConfig({
       },
     },
     navItems: [
+      { href: '/nsh/getting-started', icon: 'monitor', label: 'NSH' },
       { href: '/design-tokens', icon: 'swatch-book', label: 'Design Tokens' },
       { href: '/migration-v6', icon: 'milestone', label: 'Migrating to v6' },
       { href: '/styling-overrides', icon: 'paintbrush', label: 'Styling Overrides' },
     ],
     prefersColor: 'auto',
-    sidebarGroups: [{ dir: 'src/a2ui', icon: 'bot', order: 0.5, title: 'A2UI' }],
+    sidebarGroups: [
+      { dir: 'docs/nsh', icon: 'monitor', order: 0.25, title: 'NSH' },
+      { dir: 'src/a2ui', icon: 'bot', order: 0.5, title: 'A2UI' },
+    ],
     socialLinks: [
       { href: 'https://github.com/lobehub/lobe-ui', icon: 'github', label: 'GitHub' },
       { href: 'https://www.npmjs.com/package/@lobehub/ui', icon: 'npm', label: 'NPM' },

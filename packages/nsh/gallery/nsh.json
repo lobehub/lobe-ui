@@ -1,0 +1,9 @@
+{
+  "build": 1,
+  "dependencies": {
+    "lobe-ui": { "path": ".." }
+  },
+  "id": "com.lobehub.ui.gallery",
+  "name": "Lobe UI",
+  "version": "0.1.0"
+}
