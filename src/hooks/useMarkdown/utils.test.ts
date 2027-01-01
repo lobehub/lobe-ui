@@ -124,6 +124,21 @@ describe('transformCitations', () => {
     const content = 'Values [9][1]';
     expect(transformCitations(content, 1)).toBe('Values [9] [#citation-1](citation-1)');
   });
+
+  it.each([
+    ['escaped prices', String.raw`From \$5M [1] to \$8M`],
+    ['variables in inline code', 'Set `$HOME` [1] and `$PATH`'],
+    ['dollar signs in different paragraphs', '$AAPL rose [1]\n\n$MSFT fell'],
+  ])('should transform a citation between %s', (_, content) => {
+    expect(transformCitations(content, 1)).toBe(
+      content.replace('[1]', '[#citation-1](citation-1)'),
+    );
+  });
+
+  it('should not transform citations inside LaTeX with an escaped dollar', () => {
+    const content = String.raw`$a\$ [1]$ and $$\$ [1]$$`;
+    expect(transformCitations(content, 1)).toBe(content);
+  });
 });
 
 describe('preprocessMarkdownContent', () => {
@@ -148,6 +163,18 @@ describe('preprocessMarkdownContent', () => {
 
     // Expect citation transformation followed by bold fixing
     expect(result).toBe('Citation [#citation-1](citation-1) reference');
+  });
+
+  it('should transform citations between prices when LaTeX is enabled', () => {
+    const result = preprocessMarkdownContent('Revenue grew from $5M [1] to $8M [2].', {
+      citationsLength: 2,
+      enableCustomFootnotes: true,
+      enableLatex: true,
+    });
+
+    expect(result).toBe(
+      String.raw`Revenue grew from \$5M [#citation-1](citation-1) to \$8M [#citation-2](citation-2).`,
+    );
   });
 
   it('should apply multiple transformations when multiple options are enabled', () => {

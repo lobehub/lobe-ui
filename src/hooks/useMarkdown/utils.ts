@@ -55,36 +55,11 @@ export const transformCitations = (rawContent: string, length: number = 0) => {
   // 识别所有需要排除的区域
   const excludedRanges: { end: number; start: number }[] = [];
 
-  // 查找LaTeX块 $$...$$
-  const latexBlockRegex = /\$\$([\s\S]*?)\$\$/g;
-  while ((match = latexBlockRegex.exec(rawContent)) !== null) {
-    excludedRanges.push({
-      end: match.index + match[0].length - 1,
-      start: match.index,
-    });
-  }
-
-  // 查找行内LaTeX $...$
-  const inlineLatexRegex = /\$([^$]*)\$/g;
-  while ((match = inlineLatexRegex.exec(rawContent)) !== null) {
-    excludedRanges.push({
-      end: match.index + match[0].length - 1,
-      start: match.index,
-    });
-  }
-
-  // 查找代码块 ```...```
-  const codeBlockRegex = /```([\s\S]*?)```/g;
-  while ((match = codeBlockRegex.exec(rawContent)) !== null) {
-    excludedRanges.push({
-      end: match.index + match[0].length - 1,
-      start: match.index,
-    });
-  }
-
-  // 查找行内代码 `...`
-  const inlineCodeRegex = /`([^`]*)`/g;
-  while ((match = inlineCodeRegex.exec(rawContent)) !== null) {
+  // 从左到右依次匹配：代码块、行内代码、转义字符、LaTeX块 $$...$$、行内LaTeX $...$（不跨段落）
+  // 合并为一个正则，避免把 `\$5` 或代码中的 `$` 当作公式的分隔符
+  const excludedRegex =
+    /```[\S\s]*?```|`[^`]*`|\\[\S\s]|\$\$[\S\s]*?\$\$|\$(?:\\[\S\s]|(?!\n[\t ]*\n)[^$\\])*\$/g;
+  while ((match = excludedRegex.exec(rawContent)) !== null) {
     excludedRanges.push({
       end: match.index + match[0].length - 1,
       start: match.index,
