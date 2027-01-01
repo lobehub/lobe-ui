@@ -1,5 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
+
+import ConfigProvider from '@/ConfigProvider';
+import * as zhCnResources from '@/i18n/resources/zhCn';
 
 import Input from '../Input';
 import InputNumber from '../InputNumber';
@@ -113,6 +117,30 @@ describe('InputNumber gaps', () => {
     expect(screen.getByText('tokens')).toBeTruthy();
     fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter' });
     expect(onPressEnter).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('InputNumber stepper labels', () => {
+  afterEach(cleanup);
+
+  test('default to Increase and Decrease without a locale provider', () => {
+    render(<InputNumber aria-label="n" defaultValue={1} />);
+
+    expect(screen.getByRole('button', { name: 'Increase' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Decrease' })).toBeTruthy();
+  });
+
+  test('follow the ConfigProvider locale resources (zh-CN)', () => {
+    render(
+      <ConfigProvider locale="zh-CN" motion={motion} resources={zhCnResources}>
+        <InputNumber aria-label="n" defaultValue={1} />
+      </ConfigProvider>,
+    );
+
+    expect(screen.getByRole('button', { name: '增加' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '减少' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Increase' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Decrease' })).toBeNull();
   });
 });
 

@@ -6,6 +6,8 @@ import clsx from 'clsx';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { memo } from 'react';
 
+import common from '@/i18n/resources/en/common';
+import { useTranslation } from '@/i18n/useTranslation';
 import Icon from '@/Icon';
 import { styleProps } from '@/styles/stylex/props';
 import { useThemeMode } from '@/styles/theme/scope';
@@ -39,6 +41,7 @@ const InputNumber = memo<InputNumberProps>(
     onPressEnter,
     ...rest
   }) => {
+    const { t } = useTranslation(common);
     const { isDarkMode } = useThemeMode();
     const mergedVariant = variant || (isDarkMode ? 'filled' : 'outlined');
     const controlProps = stylex.props(
@@ -88,12 +91,14 @@ const InputNumber = memo<InputNumberProps>(
           >
             <NumberField.Increment
               {...controlProps}
+              aria-label={t('common.increase')}
               className={clsx(controlProps.className, inputNumberClasses('increment'))}
             >
               <Icon icon={ChevronUp} size={controlIconSize[size]} />
             </NumberField.Increment>
             <NumberField.Decrement
               {...controlProps}
+              aria-label={t('common.decrease')}
               className={clsx(controlProps.className, inputNumberClasses('decrement'))}
             >
               <Icon icon={ChevronDown} size={controlIconSize[size]} />
