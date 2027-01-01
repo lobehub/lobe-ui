@@ -4,7 +4,7 @@ This experimental [NSH module](https://github.com/longbridge/nsh/blob/v0.12.0/we
 
 ## Preview in the docs site
 
-Run `pnpm run docs:dev` from the repository root. Open **NSH** in the docs-kit sidebar or go to `/nsh/button` on the local site. Each component has a separate page with an interactive preview, TSX source and a props table. Switch between **NSH** and **React** to compare the live examples and their TSX source. Each version retains its state while you switch. **Reset preview** restarts the selected version. **Open standalone preview** opens the NSH example in its own window. The props table describes the NSH API.
+Run `pnpm run docs:dev` from the repository root. Open **NSH** in the docs-kit sidebar for the [setup guide](../../docs/nsh/getting-started.mdx) at `/nsh/getting-started` or go to `/nsh/button` for a component example. Each component has a separate page with an interactive preview, TSX source and a props table. Switch between **NSH** and **React** to compare the live examples and their TSX source. Each version retains its state while you switch. **Reset preview** restarts the selected version. **Open standalone preview** opens the NSH example in its own window. The props table describes the NSH API.
 
 The [web entry](./docs/Web.tsx) loads one example in an iframe. The [NSH Web runtime](https://nsh.dev/docs/web/) handles layout and controls in WebAssembly, runs TSX compiled to JavaScript and displays the result in the browser DOM. It follows the docs theme. The React components and the NSH examples use separate runtimes.
 
@@ -79,17 +79,22 @@ Try the form and theme switch in **Controls**, open a disclosure in **Display**,
 
 ## Use in an NSH app
 
-From your app directory, add the module by its local path. Keep the checkout available while developing.
+Install the [NSH CLI](https://nsh.dev/docs/installation/) (0.12 or later). For an existing app, run only the last command from the app directory.
 
 ```sh
-nsh add --path /path/to/lobe-ui/packages/nsh
+nsh init my-app --template ts
+cd my-app
+nsh add github:lobehub/lobe-ui --rev master
 ```
 
-In `App.tsx`, import the components directly.
+NSH reads the [repository manifest](../../nsh.json) and caches the module automatically. Use `--rev master` because the repository's release tags track the React package. Commit your app's `nsh.json` and `nsh.lock` so other machines fetch the same commit. Run `nsh update lobe-ui` to update the pinned commit.
+
+In `App.tsx`, import core components from `lobe-ui`, chat components from `lobe-ui/chat` and bundled icons from `lobe-ui/lucide`.
 
 ```tsx
 import { Button, Flexbox, Text } from 'lobe-ui';
 import { ChatItem } from 'lobe-ui/chat';
+import { Plus } from 'lobe-ui/lucide';
 import { mount, signal } from 'nsh';
 
 function App() {
@@ -97,7 +102,7 @@ function App() {
   return (
     <Flexbox gap={12} padding={16}>
       <ChatItem avatar={{ title: 'Lobe' }} message="**Hello**" />
-      <Button variant="primary" onClick={() => count.update((n) => n + 1)}>
+      <Button icon={Plus} variant="primary" onClick={() => count.update((n) => n + 1)}>
         Tap
       </Button>
       <Text>{count()}</Text>
@@ -107,6 +112,16 @@ function App() {
 
 mount(App);
 ```
+
+Check the app and run it on GPUI. Skip the component installation if GPUI is already available.
+
+```sh
+nsh check
+nsh component add gpui
+nsh run --target gpui
+```
+
+Press **Tap** twice to change the count from 0 to 2.
 
 ## Syntax highlighting
 
@@ -171,6 +186,8 @@ Component names and common props follow Lobe UI where possible. See the exported
 
 ## Development
 
+To test uncommitted changes in your own app, run `nsh add --path ../lobe-ui/packages/nsh` from the app directory, adjusting the path to your checkout. NSH reads that directory directly. The docs and gallery already use this local module. When changing exports or the module version, keep the [local manifest](./nsh.json) and [Git entry point](../../nsh.json) in sync.
+
 Run the native checks inside `packages/nsh/docs` and `packages/nsh/gallery`.
 
 ```sh
@@ -180,7 +197,7 @@ nsh test
 nsh test --target gpui --headless
 ```
 
-Both apps depend on the parent module by path. Their local `package.json` files keep test registration side effects during bundling. Vitest skips this package because its tests require the NSH compiler and host.
+The apps' local `package.json` files keep test registration side effects during bundling. Vitest skips this package because its tests require the NSH compiler and host.
 
 With the docs server running, run `pnpm exec playwright test packages/nsh/tests --output=test-output/nsh` from the repository root to check button presses, selection motion, mobile sorting, highlighting and line wrapping in the WebAssembly examples. The suite also checks all the GPUI images, theme and layout switching, and the React comparison. Set `NSH_DOCS_URL` for a different server address or `PLAYWRIGHT_CHANNEL=chrome` to use installed Chrome.
 

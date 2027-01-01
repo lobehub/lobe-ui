@@ -132,6 +132,9 @@ for (const group of groups) {
         ].flatMap(([renderer, code]) => [
           '<PreviewSource renderer="' + renderer + '">',
           '',
+          ...(renderer === 'NSH'
+            ? ['[Install Lobe UI and run this example](/nsh/getting-started)', '']
+            : []),
           '```tsx',
           code,
           '```',

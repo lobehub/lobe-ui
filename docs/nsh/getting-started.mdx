@@ -1,0 +1,81 @@
+---
+title: Getting started with NSH
+description: Add Lobe UI to a Native Shell app, import components and icons, and run a TSX example on GPUI.
+category: General
+order: -1
+---
+
+Lobe UI for Native Shell (NSH) is an experimental module named `lobe-ui`. It uses NSH signals and native controls. You can skip the React package `@lobehub/ui`, its CSS imports and `ConfigProvider`.
+
+## Installation
+
+Install the [NSH CLI](https://nsh.dev/docs/installation/) (0.12 or later). Create a TSX app, or run just the last command from an existing app's directory.
+
+```sh
+nsh init my-app --template ts
+cd my-app
+nsh add github:lobehub/lobe-ui --rev master
+```
+
+NSH downloads Lobe UI from GitHub and caches it for you. The `--rev master` flag selects the main development branch explicitly because the repository's release tags track the React package.
+
+Commit both `nsh.json` and `nsh.lock` with your app. The first records the GitHub dependency. The second pins the exact commit so teammates and CI use the same code. To pick up a newer commit, run `nsh update lobe-ui` and commit the updated lockfile.
+
+## Imports
+
+| Module | What to import |
+| --- | --- |
+| `lobe-ui` | Core components such as [Button](/nsh/button), [Flexbox](/nsh/flexbox) and [Input](/nsh/input), plus helpers such as `getToken` |
+| `lobe-ui/chat` | Chat components such as [ChatItem](/nsh/chat-item) and [ChatList](/nsh/chat-list) |
+| `lobe-ui/lucide` | Bundled SVG icons such as `Plus` and `Search` for [Icon](/nsh/icon) and button icon slots |
+| `nsh` | Runtime functions such as `mount` and `signal` |
+
+## First app
+
+Use this as `App.tsx` in the new app. In an existing app, render the components inside your current root and keep a single `mount` call.
+
+```tsx
+import { Button, Flexbox, Text } from 'lobe-ui';
+import { ChatItem } from 'lobe-ui/chat';
+import { Plus } from 'lobe-ui/lucide';
+import { mount, signal } from 'nsh';
+
+function App() {
+  const count = signal(0);
+  return (
+    <Flexbox gap={12} padding={16}>
+      <ChatItem avatar={{ title: 'Lobe' }} message="**Hello**" />
+      <Button icon={Plus} variant="primary" onClick={() => count.update((n) => n + 1)}>
+        Tap
+      </Button>
+      <Text>{count()}</Text>
+    </Flexbox>
+  );
+}
+
+mount(App);
+```
+
+Run these commands in the app directory. You only need to add the GPUI runtime once.
+
+```sh
+nsh check
+nsh component add gpui
+nsh run --target gpui
+```
+
+Press **Tap** twice. The number below the button changes from 0 to 2. Reading `count()` in JSX subscribes the text to updates. For a controlled [Input](/nsh/input), use `const draft = signal('')` and `<Input value={draft()} onChange={draft.set} />`. The callback receives the new string directly.
+
+## Run a component example
+
+Open [Button](/nsh/button) or [ChatItem](/nsh/chat-item), select **NSH** and copy the full **Example** into `Example.tsx` next to `App.tsx`. Each example exports a named function. To run it on its own, use this entry point in `App.tsx`.
+
+```tsx
+import { mount } from 'nsh';
+
+import { Example } from './Example';
+
+mount(Example);
+```
+
+Run `nsh run --target gpui` again. The **NSH** tab runs the example in the browser, **GPUI** shows a native screenshot and **React** shows the web implementation. The props table describes the NSH component.

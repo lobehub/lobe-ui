@@ -33,6 +33,7 @@ export default defineDocsConfig({
   publicDocs: [
     'docs/design-tokens.mdx',
     'docs/migration-v6.mdx',
+    'docs/nsh/getting-started.mdx',
     'docs/styling-overrides.mdx',
     ...nshPages.map((slug) => 'docs/nsh/pages/' + slug + '.mdx'),
   ],
@@ -63,14 +64,14 @@ export default defineDocsConfig({
       },
     },
     navItems: [
-      { href: '/nsh/button', icon: 'monitor', label: 'NSH' },
+      { href: '/nsh/getting-started', icon: 'monitor', label: 'NSH' },
       { href: '/design-tokens', icon: 'swatch-book', label: 'Design Tokens' },
       { href: '/migration-v6', icon: 'milestone', label: 'Migrating to v6' },
       { href: '/styling-overrides', icon: 'paintbrush', label: 'Styling Overrides' },
     ],
     prefersColor: 'auto',
     sidebarGroups: [
-      { dir: 'docs/nsh/pages', icon: 'monitor', order: 0.25, title: 'NSH' },
+      { dir: 'docs/nsh', icon: 'monitor', order: 0.25, title: 'NSH' },
       { dir: 'src/a2ui', icon: 'bot', order: 0.5, title: 'A2UI' },
     ],
     socialLinks: [

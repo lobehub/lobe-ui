@@ -1,0 +1,10 @@
+{
+  "exports": {
+    "lobe-ui": "packages/nsh/src/index.ts",
+    "lobe-ui/chat": "packages/nsh/src/chat.tsx",
+    "lobe-ui/lucide": "packages/nsh/src/lucide.ts"
+  },
+  "name": "lobe-ui",
+  "nsh": ">=0.12",
+  "version": "0.1.0"
+}
