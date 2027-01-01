@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { defineConfig } from 'tsdown';
+import { defineConfig, type DtsOptions } from 'tsdown';
 
 import { componentStylesheets } from './config/componentStylesheets.ts';
 import { lobeUiStylex } from './config/lobeUiCss.ts';
@@ -35,8 +35,13 @@ const { css, transform } = lobeUiStylex({
   stylex: { ...stylexOptions, dev: false },
 });
 
+// TypeScript 6 option omitted from get-tsconfig types (enabled by default in TypeScript 7).
+const dtsCompilerOptions: NonNullable<DtsOptions['compilerOptions']> & {
+  stableTypeOrdering: true;
+} = { stableTypeOrdering: true };
+
 export default defineConfig({
-  dts: true,
+  dts: { compilerOptions: dtsCompilerOptions },
   entry: [
     'src/index.ts',
     // packages
