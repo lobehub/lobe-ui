@@ -40,6 +40,20 @@ describe.each([
 
     expect(container.querySelector('.katex')).not.toBeNull();
   });
+
+  it.each([
+    '<video src="https://example.com/a.mp4" controls></video>',
+    '<video src="https://example.com/a.mp4" controls>\n\n</video>',
+  ])('renders a paired video tag without leaving the closing tag behind', async (markdown) => {
+    const { container } = render(
+      <MarkdownProvider enableLatex={false}>
+        <Renderer>{markdown}</Renderer>
+      </MarkdownProvider>,
+    );
+
+    await vi.waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    expect(container.textContent).not.toContain('</video>');
+  });
 });
 
 describe('MarkdownRender parse cache', () => {

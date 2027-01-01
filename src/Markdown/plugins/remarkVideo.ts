@@ -7,6 +7,41 @@ interface RemarkVideoOptions {
   videoTags?: string[];
 }
 
+const parseAttributes = (value: string) => {
+  const properties: Record<string, string> = {};
+  for (const [, name, attrValue] of value.matchAll(/(\w+)=["']([^"']*)["']/g)) {
+    properties[name] = attrValue;
+  }
+  return properties;
+};
+
+/** `<video><source src="..." /></video>`: the player takes a single `src`, so use the first source */
+const withSourceFallback = (properties: Record<string, string>, content: string) => {
+  if (properties.src) return properties;
+  const source = content.match(/<source\b([^>]*)>/i);
+  const src = source && parseAttributes(source[1]).src;
+  return src ? { ...properties, src } : properties;
+};
+
+const isClosingTag = (value: string, tagName: string) =>
+  new RegExp(`^<\\/${tagName}\\s*>$`, 'i').test(value.trim());
+
+/**
+ * Markdown splits `<video src="..."></video>` on one line (or around a blank line) into an opening
+ * and a closing html node. Returns the index of the closing one, or -1 when the tag is never closed.
+ */
+const findClosingIndex = (siblings: any[], openIndex: number, tagName: string) => {
+  const opening = new RegExp(`^<${tagName}\\b`, 'i');
+
+  for (let i = openIndex + 1; i < siblings.length; i++) {
+    const { type, value } = siblings[i];
+    if (type !== 'html' || typeof value !== 'string') continue;
+    if (isClosingTag(value, tagName)) return i;
+    if (opening.test(value.trim())) return -1;
+  }
+  return -1;
+};
+
 /**
  * Remark plugin to handle <video> tags in markdown text
  * This plugin converts <video> tags to proper video elements
@@ -15,6 +50,7 @@ interface RemarkVideoOptions {
  * @example
  * <video src="https://example.com/video.mp4" />
  * <video src="https://example.com/video.mp4" controls width="400" height="300" />
+ * <video src="https://example.com/video.mp4"></video>
  */
 export const remarkVideo = (options: RemarkVideoOptions = {}) => {
   const { videoTags = ['video'] } = options;
@@ -30,16 +66,16 @@ export const remarkVideo = (options: RemarkVideoOptions = {}) => {
         const selfClosingMatch = node.value.trim().match(new RegExp(selfClosingPattern, 'i'));
 
         if (selfClosingMatch) {
-          const attributesStr = selfClosingMatch[1]?.trim() || '';
-
-          // 解析属性
-          const properties: Record<string, string> = {};
-          const attrRegex = /(\w+)=["']([^"']*)["']/g;
-          let attrMatch;
-
-          while ((attrMatch = attrRegex.exec(attributesStr)) !== null) {
-            properties[attrMatch[1]] = attrMatch[2];
-          }
+          // 开标签与闭标签被拆成两个节点时，连同中间的降级内容一起替换，避免残留 </video> 文本
+          const isSelfClosed = /\/\s*>$/.test(node.value.trim());
+          const closingIndex = isSelfClosed
+            ? -1
+            : findClosingIndex(parent.children, index, tagName);
+          const inner = closingIndex === -1 ? [] : parent.children.slice(index + 1, closingIndex);
+          const properties = withSourceFallback(
+            parseAttributes(selfClosingMatch[1] || ''),
+            inner.map((item: any) => (item.type === 'html' ? item.value : '')).join(''),
+          );
 
           // 创建video节点
           const newNode = {
@@ -52,7 +88,7 @@ export const remarkVideo = (options: RemarkVideoOptions = {}) => {
           };
 
           // 替换html节点为video节点
-          parent.children.splice(index, 1, newNode);
+          parent.children.splice(index, inner.length + (closingIndex === -1 ? 1 : 2), newNode);
           return index;
         }
 
@@ -61,17 +97,8 @@ export const remarkVideo = (options: RemarkVideoOptions = {}) => {
         const pairedMatch = node.value.trim().match(new RegExp(pairedPattern, 'is'));
 
         if (pairedMatch) {
-          const attributesStr = pairedMatch[1]?.trim() || '';
           const content = pairedMatch[2] || '';
-
-          // 解析属性
-          const properties: Record<string, string> = {};
-          const attrRegex = /(\w+)=["']([^"']*)["']/g;
-          let attrMatch;
-
-          while ((attrMatch = attrRegex.exec(attributesStr)) !== null) {
-            properties[attrMatch[1]] = attrMatch[2];
-          }
+          const properties = withSourceFallback(parseAttributes(pairedMatch[1] || ''), content);
 
           // 创建video节点
           const newNode = {
@@ -85,6 +112,13 @@ export const remarkVideo = (options: RemarkVideoOptions = {}) => {
 
           // 替换html节点为video节点
           parent.children.splice(index, 1, newNode);
+          return index;
+        }
+
+        // The streaming renderer parses each block on its own, so a closing tag after a blank line
+        // arrives without its opening tag. Inside a paragraph it is something the author wrote about.
+        if (parent.type !== 'paragraph' && isClosingTag(node.value, tagName)) {
+          parent.children.splice(index, 1);
           return index;
         }
       }
