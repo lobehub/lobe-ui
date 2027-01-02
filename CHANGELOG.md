@@ -2,6 +2,31 @@
 
 # Changelog
 
+### [Version&nbsp;6.33.1](https://github.com/lobehub/lobe-ui/compare/v6.33.0...v6.33.1)
+
+<sup>Released on **2027-01-02**</sup>
+
+#### 🐛 Bug Fixes
+
+- **focus-ring**: Skip main and non-interactive tabindex=-1 containers.
+
+<br/>
+
+<details>
+<summary><kbd>Improvements and Fixes</kbd></summary>
+
+#### What's fixed
+
+- **focus-ring**: Skip main and non-interactive tabindex=-1 containers, closes [#877](https://github.com/lobehub/lobe-ui/issues/877) ([a801c48](https://github.com/lobehub/lobe-ui/commit/a801c48))
+
+</details>
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
+
 ## [Version&nbsp;6.33.0](https://github.com/lobehub/lobe-ui/compare/v6.32.6...v6.33.0)
 
 <sup>Released on **2027-01-01**</sup>
