@@ -1,5 +1,49 @@
 import { globalFocusRingCSS } from './style';
 
+/**
+ * Controls that stay controls when they carry `tabindex="-1"`: menus, trees and radio groups use
+ * roving focus, so their active item is programmatically focused too.
+ */
+const INTERACTIVE_ROLES = [
+  'button',
+  'checkbox',
+  'combobox',
+  'gridcell',
+  'link',
+  'menuitem',
+  'menuitemcheckbox',
+  'menuitemradio',
+  'option',
+  'radio',
+  'searchbox',
+  'slider',
+  'spinbutton',
+  'switch',
+  'tab',
+  'textbox',
+  'treeitem',
+];
+
+const INTERACTIVE_SELECTOR = [
+  'a[href]',
+  'area[href]',
+  'button',
+  'input',
+  'select',
+  'summary',
+  'textarea',
+  ...INTERACTIVE_ROLES.map((role) => `[role="${role}"]`),
+].join(', ');
+
+/**
+ * `global.css` removes the native outline from every `[tabindex="-1"]` element. That is right for
+ * a landmark or scroll container focused by a skip link or a dialog handoff, so the global ring
+ * must not outline the whole region either; controls inside it keep their own ring.
+ */
+const isProgrammaticFocusContainer = (element: Element): boolean =>
+  (element.matches('main') || element.matches('[tabindex="-1"]')) &&
+  !element.matches(INTERACTIVE_SELECTOR);
+
 const installations = new WeakMap<Document, { dispose: () => void; users: number }>();
 
 /** Install once per document. The returned cleanup is safe for nested providers and Strict Mode. */
@@ -65,6 +109,7 @@ export const installGlobalFocusRing = (doc: Document = document): (() => void) =
       next.shadowRoot ||
       next.closest('[data-lobe-focus-ring="off"]') ||
       next.matches('[data-lobe-focus-ring="self-off"]') ||
+      isProgrammaticFocusContainer(next) ||
       next.matches('textarea') ||
       (next as HTMLElement).isContentEditable ||
       (next.matches('input') &&

@@ -280,6 +280,48 @@ const main = async () => {
       assert(await aligned());
     }
     check('noneditable editor actions and checkbox retain global keyboard ring');
+    await page.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        'beforeend',
+        `
+        <main id="focus-main" tabindex="-1"><button id="in-main" type="button">Action in main</button></main>
+        <div id="focus-container" tabindex="-1"><button id="in-container" type="button">Action in container</button></div>
+        <div id="focus-menuitem" role="menuitem" tabindex="-1">Roving menu item</div>
+        <button id="focus-roving-button" tabindex="-1" type="button">Roving button</button>
+      `,
+      );
+    });
+    for (const selector of ['#focus-main', '#focus-container']) {
+      await page.keyboard.press('Shift');
+      await page.evaluate(
+        (target) => (document.querySelector(target) as HTMLElement).focus(),
+        selector,
+      );
+      await settle();
+      assert.equal(
+        await page.locator(selector).evaluate((e) => e === document.activeElement),
+        true,
+      );
+      assert.equal(await page.locator(selector).evaluate((e) => e.matches(':focus-visible')), true);
+      assert.equal(await page.locator(selector).getAttribute('data-lobe-focus-ring'), null);
+      assert.equal(
+        await page
+          .locator('[data-lobe-global-focus-ring]')
+          .evaluate((e) => e.matches(':popover-open')),
+        false,
+      );
+    }
+    for (const selector of [
+      '#in-main',
+      '#in-container',
+      '#focus-menuitem',
+      '#focus-roving-button',
+    ]) {
+      await page.locator(selector).focus();
+      await settle();
+      assert(await aligned());
+    }
+    check('main and non-interactive tabindex=-1 containers skip the ring; controls inside keep it');
     await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
     await page.evaluate(() => {
       document.body.style.background = '#141414';

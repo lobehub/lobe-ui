@@ -127,6 +127,8 @@ The decorative top-layer ring uses CSS anchors to follow scrolling, resizing and
 
 Text inputs, textareas and contenteditable regions retain their existing focus styles. To opt out another control or an entire region, add `data-lobe-focus-ring="off"` to the element or an ancestor. This only skips the global ring; keep an appropriate local focus indication for keyboard users.
 
+`<main>` and non-interactive `[tabindex="-1"]` containers focused by a skip link or a dialog handoff are skipped as well, matching the suppressed native outline; interactive `[tabindex="-1"]` controls such as roving menu items, tree items and radio options, and controls inside those containers, keep the ring.
+
 Unsupported browsers, fragmented multiline links and shadow-root controls retain their original focus treatment. Install separately in each iframe document. Rotated shapes are not reproduced; the ring follows a rectangular bounding box. Partially clipped controls receive a full ring; fully clipped anchors are hidden by the browser.
 
 ## APIs
