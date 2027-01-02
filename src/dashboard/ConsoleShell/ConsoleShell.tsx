@@ -217,6 +217,7 @@ function ConsoleShell({
         </header>
         <main
           aria-busy={loading || undefined}
+          data-lobe-focus-ring="self-off"
           id={mainId}
           tabIndex={-1}
           {...styleProps(styles.main, dashboardConsoleShellClasses('main'))}

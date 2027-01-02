@@ -45,4 +45,13 @@ describe('ConsoleShell compact drawer', () => {
 
     expect(screen.queryByLabelText('Close navigation')).toBeNull();
   });
+
+  test('the skip-link target opts out of the global focus ring', () => {
+    mockMatchMedia(false);
+    renderShell();
+
+    const main = screen.getByRole('main');
+    expect(main.getAttribute('tabindex')).toBe('-1');
+    expect(main.getAttribute('data-lobe-focus-ring')).toBe('self-off');
+  });
 });
